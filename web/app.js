@@ -273,7 +273,7 @@
         '</h2><p class="dn-desc">' + esc(m.description) + '</p></div><div class="dn-qr"><img src="' + qr(m.url) + '" alt=""><p>' + esc(m.qrLabel) + '</p></div></div>' +
         (body === null ? expCards(menuSections(m)) :
         '<div class="dn-wrap"><div class="dn-body" id="menu-list" data-act="list">' + body + '</div><p class="dn-more" id="dn-more"></p></div>') +
-        '<div class="dn-tax"><p class="dn-scan">' + esc(m.scanHint) + '<span>↗</span></p>' + esc(C.menuTaxNote) + '</div></div>';
+        '<p class="dn-tax">' + esc(C.menuTaxNote) + '</p></div>';
       return '<div class="screen tvx tv-body dining">' + rail + main + '</div>';
     },
 
@@ -293,7 +293,7 @@
   // The serif used on the phone menus at order.theetienne.com. If it can't load, Georgia is used.
   (function () {
     var l = document.createElement('link'); l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css?family=Cormorant+Garamond:300,400,500,300i,400i&display=swap';
+    l.href = 'https://fonts.googleapis.com/css?family=Cormorant+Garamond:300,400,500,600,300i,400i,500i&display=swap';
     document.getElementsByTagName('head')[0].appendChild(l);
   })();
   function findMenu(key) { for (var i = 0; i < C.dining.length; i++) if (C.dining[i].key === key) return C.dining[i]; return null; }
