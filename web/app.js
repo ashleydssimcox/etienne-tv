@@ -273,7 +273,7 @@
         '</h2><p class="dn-desc">' + esc(m.description) + '</p></div><div class="dn-qr"><img src="' + qr(m.url) + '" alt=""><p>' + esc(m.qrLabel) + '</p></div></div>' +
         (body === null ? expCards(menuSections(m)) :
         '<div class="dn-wrap"><div class="dn-body" id="menu-list" data-act="list">' + body + '</div><p class="dn-more" id="dn-more"></p></div>') +
-        '<p class="dn-tax">' + esc(C.menuTaxNote) + '</p></div>';
+        '<div class="dn-tax"><p class="dn-scan">' + esc(m.scanHint) + '<span>↗</span></p>' + esc(C.menuTaxNote) + '</div></div>';
       return '<div class="screen tvx tv-body dining">' + rail + main + '</div>';
     },
 
@@ -326,7 +326,7 @@
   // so a price change or a bottle running out in ops shows here too.
   function loadMenus() {
     var x = new XMLHttpRequest();
-    x.open('GET', C.supabaseUrl + '/rest/v1/menu_items?select=id,name,description,price,category,subcategory,in_stock,show_in_cellar,sort_order,image_url' +
+    x.open('GET', C.supabaseUrl + '/rest/v1/menu_items?select=id,name,description,unit,price,category,subcategory,in_stock,show_in_cellar,sort_order,image_url' +
       '&active=eq.true&order=sort_order.asc,name.asc');
     x.setRequestHeader('apikey', C.supabaseKey);
     x.setRequestHeader('Authorization', 'Bearer ' + C.supabaseKey);
@@ -348,10 +348,17 @@
     moreCue();
   }
   setInterval(function () { if (state.screen === 'dining') loadMenus(); }, 2 * 60000);
-  // One menu row: name and price, with the description underneath.
+  // One menu row: name, then the description (size and format), then the price. The middle column is never
+  // left empty: with no description it shows the unit from the Menu Manager, such as "Per can".
+  function rowDetail(it) {
+    var d = (it.description || '').replace(/^\s+|\s+$/g, '');
+    if (d) return d;
+    var u = (it.unit || '').replace(/^\s+|\s+$/g, '');
+    return u ? u.charAt(0).toUpperCase() + u.slice(1) : '';
+  }
   function menuRow(it) {
     var out = it.in_stock === false;
-    return '<div class="dn-item' + (out ? ' out' : '') + '"><strong>' + esc(it.name) + '</strong><small>' + esc(it.description || '') + '</small>' +
+    return '<div class="dn-item' + (out ? ' out' : '') + '"><strong>' + esc(it.name) + '</strong><small>' + esc(rowDetail(it)) + '</small>' +
       '<span class="dn-price">' + (out ? 'Unavailable' : baht(it.price)) + '</span></div>';
   }
   function menuColumn(groups) {
@@ -387,7 +394,7 @@
         '<span class="ex-price">' + (out ? 'Unavailable' : baht(it.price)) + '</span></div></div>';
     }
     return '<div class="ex-wrap"><div class="ex-track" id="ex-track">' + html + '</div>' +
-      (n > 3 ? '<p class="dn-more show ex-hint"><span class="kbd">◀ ▶</span>Browse</p>' : '') + '</div>';
+      (n > 3 ? '<p class="dn-more show ex-hint"><span class="kbd">◀ ▶</span>Browse experiences<span class="kbd">▲</span>Back to menus</p>' : '') + '</div>';
   }
   // Keeps the focused card in view. offsetLeft is used because the whole stage is scaled.
   function scrollCards(el) {
@@ -416,7 +423,8 @@
     list.className = 'dn-body' + (long ? ' focusable' : '') + (focused === list ? ' focused' : '');
     var inList = focused === list;
     cue.className = 'dn-more' + (long ? ' show' : '') + (below ? ' fade' : '');
-    cue.innerHTML = !long ? '' : inList ? '<span class="kbd">▲ ▼</span>Scroll<span class="kbd">◀</span>Menus' : '<span class="kbd">▶</span>' + (state.screen === 'guide' ? 'Read more' : 'See the full menu');
+    cue.innerHTML = !long ? '' : inList ? '<span class="kbd">▲ ▼</span>Scroll<span class="kbd">◀</span>Back to ' + (state.screen === 'guide' ? 'sections' : 'menus') :
+      '<span class="kbd">▶</span>' + (state.screen === 'guide' ? 'Read more' : 'See the full menu');
   }
 
   // Guide text: escaped, with {phone} replaced by the villa's number.
@@ -512,7 +520,8 @@
         return true;
       }
       if (focused.getAttribute('data-act') === 'exp') {
-        if (dir === 'up' || dir === 'down') return true;
+        if (dir === 'up') { focus(railActive()); return true; }
+        if (dir === 'down') return true;
         if (dir === 'left' && focused.id === 'ex-0') { focus(railActive()); return true; }
         if (dir === 'right' || dir === 'left') { var nx = document.getElementById('ex-' + (+focused.id.slice(3) + (dir === 'right' ? 1 : -1))); if (nx) focus(nx); return true; }
       }

@@ -124,13 +124,13 @@ var ETIENNE_CONFIG = {
   ],
 
   dining: [
-    { key: 'minibar', name: 'Mini Bar', eyebrow: 'In your room', url: 'https://order.theetienne.com/minibar', qrLabel: 'Scan to view',
+    { key: 'minibar', name: 'Mini Bar', eyebrow: 'In your room', url: 'https://order.theetienne.com/minibar', qrLabel: 'Scan to view', scanHint: 'Scan the code with your phone camera to view the menu',
       description: 'Refreshments in your room, replenished daily for your comfort.',
       sections: [['softs', 'Drinks'], ['snacks', 'Snacks']] },
-    { key: 'wine', name: 'The Cellar', eyebrow: 'Wines, spirits & beer', url: 'https://order.theetienne.com/thecellar', qrLabel: 'Scan to order',
+    { key: 'wine', name: 'The Cellar', eyebrow: 'Wines, spirits & beer', url: 'https://order.theetienne.com/thecellar', qrLabel: 'Scan to order', scanHint: 'Scan the code with your phone camera to order',
       description: 'A curated selection of wines, spirits and beers, with mixers.',
       sections: [['wine', 'Wine'], ['spirits', 'Spirits'], ['aperitif', 'Aperitifs'], ['beer', 'Beer'], ['softs', 'Soft Drinks & Mixers']] },
-    { key: 'experiences', name: 'Experiences', eyebrow: 'Discover Koh Samui', url: 'https://order.theetienne.com/experiences', qrLabel: 'Scan to reserve',
+    { key: 'experiences', name: 'Experiences', eyebrow: 'Discover Koh Samui', url: 'https://order.theetienne.com/experiences', qrLabel: 'Scan to reserve', scanHint: 'Scan the code with your phone camera to reserve',
       description: 'Private dining, wellness and days on the water, arranged for you.',
       sections: [['dining', 'Dining'], ['wellness', 'Wellness'], ['water', 'On the Water'], ['transfers', 'Transfers']] }
   ],
