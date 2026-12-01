@@ -17,11 +17,11 @@ var ETIENNE_CONFIG = {
   staffPin: '1042',
 
   homeTiles: [
-    { label: 'Live TV', eyebrow: 'Worldwide channels', screen: 'tv' },
-    { label: 'Streaming', eyebrow: 'Your favourite services', screen: 'streaming' },
-    { label: 'Music', eyebrow: 'Listen & unwind', screen: 'music' },
     { label: 'Villa Guide', eyebrow: 'Everything you need', screen: 'guide' },
     { label: 'Dining & Experiences', eyebrow: 'Menus, drinks & island experiences', screen: 'dining' },
+    { label: 'Live TV', eyebrow: 'Worldwide channels', screen: 'tv' },
+    { label: 'Music', eyebrow: 'Listen & unwind', screen: 'music' },
+    { label: 'Streaming', eyebrow: 'Your favourite services', screen: 'streaming' },
     { label: 'Share Your Screen', eyebrow: 'iPhone, iPad & Android', screen: 'share' }
   ],
 

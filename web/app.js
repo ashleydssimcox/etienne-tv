@@ -149,7 +149,7 @@
         (w ? weatherLabel(w.code) : 'Koh Samui') + '</strong><small class="js-date">' + longDate() + ' · ' + clock() + '</small></span></div></div>' +
         '<div class="welcome">' + welcomeHtml() + '</div>' +
         '<div class="tiles">' + tiles + '</div>' +
-        '<div class="home-footer"><span>Villa assistance</span><span>' + esc(C.villaPhone) + '</span><span>Press Home on your remote to return here</span></div></div>';
+        '<div class="home-footer"><span>Villa assistance</span><span>' + esc(C.villaPhone) + '</span></div></div>';
     },
 
     tv: function () {
