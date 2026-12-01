@@ -514,6 +514,14 @@
         if (dir === 'left') focus(railActive());
         return true;
       }
+      // Sidebar: Left from any menu or section jumps to Back to home, as does Down from the last one.
+      // Up from Back to home returns to the menu or section on screen.
+      var bk = document.getElementById('back');
+      if (bk && focused.getAttribute('data-act') === 'menu') {
+        var nextId = state.screen === 'guide' ? 'gs-' + (+focused.id.slice(3) + 1) : 'menu-' + (+focused.id.slice(5) + 1);
+        if (dir === 'left' || (dir === 'down' && !document.getElementById(nextId))) { focus(bk); return true; }
+      }
+      if (bk && focused === bk && dir === 'up') { focus(railActive()); return true; }
       if (dir === 'right' && focused.getAttribute('data-act') === 'menu') {
         var ex0 = document.getElementById('ex-0');
         if (ex0) focus(ex0); else if (lst && /focusable/.test(lst.className)) focus(lst);
