@@ -270,7 +270,9 @@
         else body = '<div class="dn-col">' + menuColumn(groups) + '</div>';
       }
       var main = '<div class="tv-main"><div class="dn-top"><div class="dn-heading"><p class="kicker">' + esc(m.eyebrow) + '</p><h2 class="dn-title">' + esc(m.name) +
-        '</h2><p class="dn-desc">' + esc(m.description) + '</p></div><div class="dn-qr"><img src="' + qr(m.url) + '" alt=""><p>' + esc(m.qrLabel) + '</p></div></div>' +
+        '</h2><p class="dn-desc">' + esc(m.description) + '</p></div>' +
+        // A menu with no qrLabel (the Mini Bar) shows no QR: it is a price list, nothing is ordered from it.
+        (m.qrLabel ? '<div class="dn-qr"><img src="' + qr(m.url) + '" alt=""><p>' + esc(m.qrLabel) + '</p></div>' : '') + '</div>' +
         (body === null ? expCards(menuSections(m)) :
         '<div class="dn-wrap"><div class="dn-body" id="menu-list" data-act="list">' + body + '</div><p class="dn-more" id="dn-more"></p></div>') +
         '<p class="dn-tax">' + esc(C.menuTaxNote) + '</p></div>';
