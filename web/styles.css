@@ -316,7 +316,8 @@ video.stream { object-fit: cover; }
 .card.focused .app-logo-text { opacity: 1; }
 /* Music: now playing (villa's own tracks, played on the page) */
 .music-card.playing { border-color: #d6c4a5; }
-.soon.now { background: #d6c4a5; color: #050505; }
+/* display: table shrinks the label to its text; the 2017 Samsung stretched the inline-block one across the card */
+.soon.now { display: table; width: auto; background: #d6c4a5; color: #050505; }
 .np { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: center; justify-content: center; -webkit-align-items: center; align-items: center; text-align: center; }
 .np-label { margin: 0 0 18px; color: #d6c4a5; font-size: 14px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; }
 .np-title { margin: 0; font-size: 64px; font-weight: 200; letter-spacing: -.01em; max-width: 1400px; }
