@@ -314,3 +314,14 @@ video.stream { object-fit: cover; }
 .card.focused .app-logo { opacity: 1; }
 .card .app-logo-text { display: block; height: 76px; font: italic 400 46px/76px 'Cormorant Garamond', Georgia, serif; color: #e9dcc4; opacity: .8; }
 .card.focused .app-logo-text { opacity: 1; }
+/* Music: now playing (villa's own tracks, played on the page) */
+.music-card.playing { border-color: #d6c4a5; }
+.soon.now { background: #d6c4a5; color: #050505; }
+.np { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: center; justify-content: center; -webkit-align-items: center; align-items: center; text-align: center; }
+.np-label { margin: 0 0 18px; color: #d6c4a5; font-size: 14px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; }
+.np-title { margin: 0; font-size: 64px; font-weight: 200; letter-spacing: -.01em; max-width: 1400px; }
+.np-count { margin: 18px 0 0; color: rgba(244,242,237,.62); font: italic 22px/1.4 Georgia, serif; }
+.np-controls { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-top: 56px; }
+.np-btn { width: 96px; height: 96px; margin: 0 18px; border: 1px solid rgba(214,196,165,.6); border-radius: 50%; color: #d6c4a5; font-size: 22px; letter-spacing: -.1em; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+.np-main { width: 128px; height: 128px; font-size: 34px; }
+.np-btn.focused { background: #d6c4a5; color: #050505; outline: 3px solid #fff; }

@@ -91,14 +91,16 @@ var ETIENNE_CONFIG = {
       { name: 'Film Asia', detail: 'Asian cinema', short: 'FA' } ] }
   },
 
-  // Villa playlists. Paste each Spotify playlist link into "spotify" once the playlist exists
-  // (Spotify: ⋯ > Share > Copy link). Empty means the card shows "Coming soon".
+  // Villa playlists, played on the page from the villa's own tracks (no Spotify, 03-Dec-2026).
+  // "folder" is the playlist's folder in the private Supabase bucket villa-music; the tv-music
+  // edge function in etienne-deploy lists it and returns signed links. A folder with no tracks
+  // shows "Coming soon". Add tracks in Supabase: Storage > villa-music > folder > Upload files.
   music: [
-    { name: 'The Étienne', eyebrow: 'Signature playlist', description: 'Warm, atmospheric selections curated for the villa.', spotify: 'https://open.spotify.com/playlist/3LkvQD2JPf8VLoQrBq2Knx' },
-    { name: 'Morning', eyebrow: 'Slow mornings', description: 'Gentle acoustic sounds to ease into the day.', spotify: 'https://open.spotify.com/playlist/0w7Ku0rzwGQb9jnLKkvFbW' },
-    { name: 'Poolside', eyebrow: 'Balearic & downtempo', description: 'Unhurried rhythms for long afternoons by the water.', spotify: 'https://open.spotify.com/playlist/6wHI42UbkT9aKLESegneI2' },
-    { name: 'Sunset', eyebrow: 'Golden hour', description: 'Soulful selections as the light softens over Samui.', spotify: 'https://open.spotify.com/playlist/5ETz4oScKYkbiqlicJ0fjx' },
-    { name: 'After Dark', eyebrow: 'Lounge & jazz', description: 'A restrained late-evening soundtrack.', spotify: 'https://open.spotify.com/playlist/3krLgXHpkncQmg1myfHFnn' }
+    { name: 'The Étienne', eyebrow: 'Signature playlist', description: 'Warm, atmospheric selections curated for the villa.', folder: 'the-etienne' },
+    { name: 'Morning', eyebrow: 'Slow mornings', description: 'Gentle acoustic sounds to ease into the day.', folder: 'morning' },
+    { name: 'Poolside', eyebrow: 'Balearic & downtempo', description: 'Unhurried rhythms for long afternoons by the water.', folder: 'poolside' },
+    { name: 'Sunset', eyebrow: 'Golden hour', description: 'Soulful selections as the light softens over Samui.', folder: 'sunset' },
+    { name: 'After Dark', eyebrow: 'Lounge & jazz', description: 'A restrained late-evening soundtrack.', folder: 'after-dark' }
   ],
 
   // Dining & Experiences. The items, prices and stock come live from the Menu Manager in ops.theetienne.com

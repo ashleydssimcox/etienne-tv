@@ -200,16 +200,31 @@
     music: function () {
       var cards = '';
       for (var i = 0; i < C.music.length; i++) {
-        var m = C.music[i];
-        cards += '<div class="card music-card focusable" id="music-' + i + '" data-act="playlist" data-arg="' + i + '">' +
-          '<span class="music-no">0' + (i + 1) + '</span><i>' + (m.spotify ? '▶' : '') + '</i>' +
+        var m = C.music[i], n = tracksOf(i).length, ready = !!music.lists;
+        var playing = np.pl === i && !audio.paused;
+        cards += '<div class="card music-card focusable' + (playing ? ' playing' : '') + '" id="music-' + i + '" data-act="playlist" data-arg="' + i + '">' +
+          '<span class="music-no">0' + (i + 1) + '</span><i>' + (n ? (playing ? '♪' : '▶') : '') + '</i>' +
           '<span><small>' + esc(m.eyebrow) + '</small><strong>' + esc(m.name) + '</strong><p class="card-desc">' + esc(m.description || '') + '</p>' +
-          (m.spotify ? '' : '<em class="soon">Coming soon</em>') + '</span></div>';
+          (playing ? '<em class="soon now">Now playing</em>' : (ready && !n ? '<em class="soon">Coming soon</em>' : '')) + '</span></div>';
       }
       cards += '<div class="card music-card own-card focusable" id="music-own" data-act="go" data-arg="ownmusic"><span class="own-icon">♪</span><i>→</i>' +
         '<span><small>From your phone</small><strong>Play your own music</strong><p class="card-desc">Spotify, Apple Music or anything on your phone.</p></span></div>';
       return '<div class="screen page">' + header() + title('Set the mood', 'Music') + '<div class="cards music-cards">' + cards + '</div>' +
         '<p class="tv-hint"><span class="kbd">OK</span>Play<span class="kbd">BACK</span>Home</p></div>';
+    },
+
+    nowplaying: function () {
+      var m = C.music[np.pl] || {}, list = tracksOf(np.pl), t = list[np.order[np.pos]] || {};
+      return '<div class="screen page">' + header() + title(m.eyebrow || 'Music', m.name || 'Music') +
+        '<div class="np"><p class="np-label">' + (audio.paused ? 'Paused' : 'Now playing') + '</p>' +
+        '<h2 class="np-title" id="np-title">' + esc(t.title || '') + '</h2>' +
+        '<p class="np-count" id="np-count">Track ' + (np.pos + 1) + ' of ' + list.length + '</p>' +
+        '<div class="np-controls">' +
+        '<div class="np-btn focusable" id="np-prev" data-act="mp" data-arg="prev">&#9664;&#9664;</div>' +
+        '<div class="np-btn np-main focusable" id="np-toggle" data-act="mp" data-arg="toggle">' + (audio.paused ? '&#9654;' : '&#10073;&#10073;') + '</div>' +
+        '<div class="np-btn focusable" id="np-next" data-act="mp" data-arg="next">&#9654;&#9654;</div>' +
+        '</div></div>' +
+        '<p class="tv-hint"><span class="kbd">OK</span>Play / pause<span class="kbd">BACK</span>Music keeps playing</p></div>';
     },
 
     ownmusic: function () {
@@ -552,16 +567,67 @@
     return !!best;
   }
 
+  // ---------- villa music: own tracks from the private bucket, through tv-music ----------
+  // One audio element for the whole app, so music carries on while guests browse other pages.
+  // It pauses when Live TV or another app opens. Order is shuffled each time a playlist starts.
+  var audio = new Audio(), music = { lists: null, error: false, loading: false, at: 0 }, np = { pl: -1, order: [], pos: 0, fails: 0 };
+  audio.preload = 'auto';
+  function tracksOf(i) { var m = C.music[i]; return (music.lists && m && music.lists[m.folder]) || []; }
+  function loadMusic(force) {
+    // Signed links last 12 hours; refresh after 6 so a link never runs out mid-stay.
+    if (music.loading || (!force && music.lists && new Date().getTime() - music.at < 6 * 3600000)) return;
+    music.loading = true;
+    var x = new XMLHttpRequest();
+    x.open('GET', C.supabaseUrl + '/functions/v1/tv-music');
+    x.setRequestHeader('apikey', C.supabaseKey);
+    x.setRequestHeader('Authorization', 'Bearer ' + C.supabaseKey);
+    x.timeout = 15000;
+    function done(ok, lists) {
+      music.loading = false;
+      if (ok) { music.lists = lists; music.error = false; music.at = new Date().getTime(); } else music.error = true;
+      if (state.screen === 'music' && !state.staff) render('music', focused && focused.id);
+    }
+    x.onload = function () { var r = null; try { r = JSON.parse(x.responseText); } catch (e) {} done(x.status === 200 && r && r.playlists, r && r.playlists); };
+    x.onerror = function () { done(false); };
+    x.ontimeout = function () { done(false); };
+    x.send();
+  }
+  function shuffled(n) { var a = [], i, j, t; for (i = 0; i < n; i++) a.push(i); for (i = n - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function startPlaylist(i) { np.pl = i; np.order = shuffled(tracksOf(i).length); np.pos = 0; np.fails = 0; playCurrent(); }
+  function playCurrent() {
+    var t = tracksOf(np.pl)[np.order[np.pos]];
+    if (!t) return;
+    audio.src = t.url;
+    var p = audio.play(); if (p && p['catch']) p['catch'](function () {});
+    showNowPlaying();
+  }
+  function skip(step) { var n = np.order.length; if (!n) return; np.pos = (np.pos + step + n) % n; playCurrent(); }
+  function showNowPlaying() {
+    if (state.screen === 'nowplaying' && !state.staff) render('nowplaying', focused && focused.id);
+    else if (state.screen === 'music' && !state.staff) render('music', focused && focused.id);
+  }
+  audio.addEventListener('ended', function () { np.fails = 0; skip(1); });
+  audio.addEventListener('play', showNowPlaying);
+  audio.addEventListener('pause', showNowPlaying);
+  audio.addEventListener('playing', function () { np.fails = 0; });
+  audio.addEventListener('error', function () {
+    // A track that will not play is skipped; if a whole playlist fails, stop and fetch fresh links.
+    np.fails++;
+    if (np.fails >= np.order.length) { audio.pause(); toast('Music is unavailable just now.'); loadMusic(true); return; }
+    skip(1);
+  });
+
   // ---------- actions ----------
   function findApp(key) { for (var i = 0; i < C.apps.length; i++) if (C.apps[i].key === key) return C.apps[i]; return null; }
   function openApp(a) {
     if (!a) return;
+    audio.pause();
     Platform.launchApp(a, function (ok, why) { if (!ok) toast(a.name + ' couldn’t open (' + (why || 'unknown') + ')'); });
   }
   function activate(el) {
     if (!el) return;
     var act = el.getAttribute('data-act'), arg = el.getAttribute('data-arg');
-    if (act === 'go') { state.channel = 0; if (arg === 'dining') { state.menu = null; render('dining', 'menu-0'); loadMenus(); } else if (arg === 'guide') { state.gsec = 0; render('guide', 'gs-0'); } else render(arg); }
+    if (act === 'go') { state.channel = 0; if (arg === 'dining') { state.menu = null; render('dining', 'menu-0'); loadMenus(); } else if (arg === 'guide') { state.gsec = 0; render('guide', 'gs-0'); } else if (arg === 'music') { render('music', np.pl >= 0 ? 'music-' + np.pl : null); loadMusic(false); } else render(arg); }
     else if (act === 'home') render('home', 'tile-' + indexOfTile(state.screen));
     else if (act === 'cat') render('tv', 'ch-0');
     else if (act === 'channel' || act === 'watch') {
@@ -572,9 +638,16 @@
     else if (act === 'app') openApp(C.apps[+arg]);
     else if (act === 'spotify') openApp(findApp('spotify'));
     else if (act === 'playlist') {
-      var pl = C.music[+arg];
-      if (!pl.spotify) { toast(pl.name + ' is coming soon.'); return; }
-      Platform.openSpotify(findApp('spotify'), pl.spotify, function (ok, why) { if (!ok) toast('Spotify couldn’t open (' + (why || 'unknown') + ')'); });
+      var pi = +arg;
+      if (!music.lists) { toast(music.error ? 'Music is unavailable just now.' : 'One moment, the music is loading.'); loadMusic(true); return; }
+      if (!tracksOf(pi).length) { toast(C.music[pi].name + ' is coming soon.'); return; }
+      if (np.pl !== pi) startPlaylist(pi);
+      else if (audio.paused) audio.play();
+      render('nowplaying', 'np-toggle');
+    }
+    else if (act === 'mp') {
+      if (arg === 'toggle') { if (audio.paused) audio.play(); else audio.pause(); }
+      else skip(arg === 'next' ? 1 : -1);
     }
     else if (act === 'menu') { var l = document.getElementById('ex-0') || document.getElementById('menu-list'); if (l && (l.id === 'ex-0' || /focusable/.test(l.className))) focus(l); }
     else if (act === 'pin') pinKey(arg);
@@ -582,6 +655,7 @@
   }
   var bannerTimer;
   function openPlayer() {
+    audio.pause(); // Live TV has its own sound
     render('player');
     playInto(document.querySelector('.player-stream'), currentChannel(), false);
     var b = document.querySelector('.player-banner');
@@ -601,6 +675,7 @@
     if (state.staff) { state.staff = null; render(state.screen); return; }
     if (state.screen === 'player') { render('tv', 'ch-' + state.channel); return; }
     if (state.screen === 'ownmusic') { render('music', 'music-own'); return; }
+    if (state.screen === 'nowplaying') { render('music', 'music-' + np.pl); return; }
     if (state.screen !== 'home') activate(document.getElementById('back'));
     else openStaff(true);
   }
@@ -669,6 +744,8 @@
   document.addEventListener('keydown', function (e) {
     var k = e.keyCode, K = Platform.keys;
     if (k === 403) { openStaff(); e.preventDefault(); return; }
+    // Play / pause on the remote controls the villa music from any screen.
+    if (k === 10252 || k === 179) { if (np.pl >= 0) { if (audio.paused) audio.play(); else audio.pause(); } e.preventDefault(); return; }
     // Number buttons on the remote type straight into the PIN box.
     if (state.staff && !state.staff.ok && ((k >= 48 && k <= 57) || (k >= 96 && k <= 105))) {
       pinKey(String(k >= 96 ? k - 96 : k - 48)); e.preventDefault(); return;
