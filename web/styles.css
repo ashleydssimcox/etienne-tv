@@ -326,3 +326,14 @@ video.stream { object-fit: cover; }
 .np-btn { width: 96px; height: 96px; margin: 0 18px; border: 1px solid rgba(214,196,165,.6); border-radius: 50%; color: #d6c4a5; font-size: 22px; letter-spacing: -.1em; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
 .np-main { width: 128px; height: 128px; font-size: 34px; }
 .np-btn.focused { background: #d6c4a5; color: #050505; outline: 3px solid #fff; }
+
+/* Music as one page (0.3.9): playlists on the left, player on the right */
+.music .side .cat { height: 86px; }
+.music .side .own-item { margin-top: 18px; border-top: 1px solid rgba(214,196,165,.25); border-radius: 0; }
+.music .cat-number { color: #d6c4a5; }
+.mu-main .np { -webkit-align-items: flex-start; align-items: flex-start; text-align: left; -webkit-justify-content: flex-start; justify-content: flex-start; padding-top: 70px; }
+.mu-main .np-controls { margin-top: 44px; }
+.mu-main .np-btn:first-child { margin-left: 0; }
+.mu-share { margin-top: 40px; }
+.np-wide { display: inline-block; margin-top: 26px; padding: 16px 30px; border: 1px solid #d6c4a5; color: #d6c4a5; font-size: 14px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+.np-wide.focused { background: #d6c4a5; color: #050505; outline: 3px solid #fff; }
