@@ -337,3 +337,33 @@ video.stream { object-fit: cover; }
 .mu-share { margin-top: 40px; }
 .np-wide { display: inline-block; margin-top: 26px; padding: 16px 30px; border: 1px solid #d6c4a5; color: #d6c4a5; font-size: 14px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
 .np-wide.focused { background: #d6c4a5; color: #050505; outline: 3px solid #fff; }
+
+/* Music carousel (03-Dec-2026): playlists then Spotify and Apple Music, the selected card in the middle */
+.music-page .title-row { padding: 18px 0 6px; }
+.mc { position: relative; height: 470px; margin: 4px -92px 0; overflow: hidden; outline: none; }
+.mc.focused { outline: none; }
+.mc-card { position: absolute; left: 50%; top: 15px; width: 440px; height: 440px; margin-left: -220px; padding: 40px; box-sizing: border-box; border: 1px solid rgba(214,196,165,.28); background: #0f0e0c; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: space-between; justify-content: space-between; -webkit-transition: -webkit-transform .45s ease, opacity .45s ease; transition: transform .45s ease, opacity .45s ease; }
+.mc-card.p0 { z-index: 5; opacity: 1; -webkit-transform: translateX(0) scale(1); transform: translateX(0) scale(1); background: #17150f; }
+.mc-card.p1 { z-index: 4; opacity: .55; -webkit-transform: translateX(430px) scale(.8); transform: translateX(430px) scale(.8); }
+.mc-card.pm1 { z-index: 4; opacity: .55; -webkit-transform: translateX(-430px) scale(.8); transform: translateX(-430px) scale(.8); }
+.mc-card.p2 { z-index: 3; opacity: .25; -webkit-transform: translateX(780px) scale(.64); transform: translateX(780px) scale(.64); }
+.mc-card.pm2 { z-index: 3; opacity: .25; -webkit-transform: translateX(-780px) scale(.64); transform: translateX(-780px) scale(.64); }
+.mc-card.p3 { z-index: 1; opacity: 0; -webkit-transform: translateX(1050px) scale(.5); transform: translateX(1050px) scale(.5); }
+.mc-card.pm3 { z-index: 1; opacity: 0; -webkit-transform: translateX(-1050px) scale(.5); transform: translateX(-1050px) scale(.5); }
+.mc.focused .mc-card.p0 { border: 2px solid #d6c4a5; box-shadow: 0 0 0 4px rgba(214,196,165,.18); }
+.mc-no { color: #d6c4a5; font-size: 64px; font-weight: 200; letter-spacing: -.03em; line-height: 1; }
+.mc-logo { display: block; width: 88px; height: 88px; }
+.mc-logo-text { display: block; height: 88px; font: italic 500 50px/88px 'Cormorant Garamond', Georgia, serif; color: #e9dcc4; }
+.mc-copy small { display: block; margin-bottom: 10px; color: #d6c4a5; font-size: 14px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; }
+.mc-copy strong { display: block; font: 400 52px/1.05 'Cormorant Garamond', Georgia, serif; color: #f4f2ed; }
+.mc-copy p { margin: 12px 0 0; font: italic 500 24px/1.3 'Cormorant Garamond', Georgia, serif; color: rgba(244,242,237,.85); }
+.mc-copy em { display: block; margin-top: 16px; min-height: 18px; color: #d6c4a5; font-size: 14px; font-style: normal; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+.mbar { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-top: 18px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.1); }
+.mbar-now, .mbar-end { -webkit-flex: 1; flex: 1; min-width: 0; }
+.mbar-now .np-label { margin: 0 0 8px; }
+.mbar-now h2 { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 400 40px/1.15 'Cormorant Garamond', Georgia, serif; color: #f4f2ed; }
+.mbar-now .np-count { margin: 6px 0 0; font-size: 22px; }
+.mbar .np-controls { margin-top: 0; }
+.mbar .np-btn { width: 84px; height: 84px; }
+.mbar .np-main { width: 108px; height: 108px; }
+.music-page .tv-hint { margin-top: 14px; text-align: center; }

@@ -35,8 +35,12 @@ var ETIENNE_CONFIG = {
     { key: 'disney', name: 'Disney+', eyebrow: 'Stories for everyone', tizen: ['fiZNCxMSEA.hotstar', '3201901017640'], android: 'com.disney.disneyplus' },
     { key: 'prime', logo: 'img/logos/prime.svg', name: 'Prime Video', tizenName: 'Amazon', eyebrow: 'Movies & originals', tizen: ['evKhCgZelL.AmazonIgnitionLauncher2', '3201512006785', '3201910019365'], android: 'com.amazon.amazonvideo.livingroom' },
     { key: 'max', logo: 'img/logos/max.svg', name: 'Max', tizenName: 'HBO Max', eyebrow: 'Premium entertainment', tizen: ['5b8c3eb16b.BeamCTVDev'], android: 'com.wbd.stream' },
-    { key: 'spotify', logo: 'img/logos/spotify.svg', name: 'Spotify', eyebrow: 'Your music', tizen: ['3201606009684'], android: 'com.spotify.tv.android' }
+    { key: 'spotify', logo: 'img/logos/spotify.svg', name: 'Spotify', eyebrow: 'Your music', tizen: ['3201606009684'], android: 'com.spotify.tv.android' },
+    // On the Music page only. Apple Music is not offered on every older Samsung; the Sony has it on Google TV.
+    { key: 'applemusic', logo: 'img/logos/applemusic.svg', name: 'Apple Music', eyebrow: 'Your music', tizen: ['3201908019041'], android: 'com.apple.android.music', musicOnly: true }
   ],
+  // The apps at the end of the Music carousel, under "Your own music".
+  ownMusic: ['spotify', 'applemusic'],
 
   // Live TV. Channels with "streams" play inside the screen over the internet (official free streams only).
   // Streams are tried in order: "hls" is a direct stream, "youtube" is the channel's own YouTube live stream.

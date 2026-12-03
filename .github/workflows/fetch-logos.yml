@@ -16,7 +16,7 @@ jobs:
       - name: Download
         run: |
           mkdir -p web/img/logos
-          for pair in netflix:netflix youtube:youtube disney:disneyplus prime:primevideo max:hbomax max:max spotify:spotify; do
+          for pair in netflix:netflix youtube:youtube disney:disneyplus prime:primevideo max:hbomax max:max spotify:spotify applemusic:applemusic; do
             key=${pair%%:*}; slug=${pair##*:}
             [ -s web/img/logos/$key.svg ] && continue
             if curl -fsSL -o /tmp/l.svg "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/$slug.svg"; then
