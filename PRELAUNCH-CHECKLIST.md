@@ -14,11 +14,12 @@ Check each item on the first Sony (Google TV) before the villa opens.
 - [ ] Business music licence for playing music to guests checked
 - [ ] Netflix, YouTube, Disney+, Prime Video, Max and Spotify open from Streaming
 - [ ] Pressing Home inside an app returns to The Étienne
+- [ ] Back from Netflix and Disney+ returns to Streaming (on the 2017 Samsung, Netflix ignores Back and Disney+ does not open, 03-Dec-2026; check both on the Sony)
 - [ ] "Reset for next guest" signs guests out of the streaming apps
 
 ## Dining and Villa Guide
 - [ ] Villa Guide on the TV matches the current Guest Guide wording
-- [ ] Concierge WhatsApp number, check-in / check-out times and Wi-Fi details correct in the guide
+- [ ] Concierge WhatsApp number and Wi-Fi details correct in the guide (check-in 15:00 / check-out 11:00 done 01-Dec-2026)
 - [ ] Each experience has its own photo (or a suitable stock photo)
 
 ## Live TV
