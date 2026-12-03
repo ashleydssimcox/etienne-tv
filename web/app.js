@@ -648,9 +648,11 @@
     audio.pause();
     // Coming back from the app (Back or Home in it) returns to the page it was opened from.
     state.returnTo = state.screen; state.returnFocus = focused && focused.id;
+    // Kept on the TV too: a big app like Netflix can make the TV close this page, which then starts afresh.
+    try { localStorage.setItem('etienne_return', JSON.stringify({ to: state.returnTo, f: state.returnFocus, at: new Date().getTime() })); } catch (e) {}
     Platform.launchApp(a, function (ok, why) {
       if (ok) return;
-      state.returnTo = null;
+      state.returnTo = null; try { localStorage.removeItem('etienne_return'); } catch (e) {}
       toast(/not found/i.test(why || '') ? a.name + ' is not available on this TV.' : a.name + ' couldn’t open (' + (why || 'unknown') + ')');
     });
   }
@@ -841,17 +843,30 @@
     x.send();
   }
 
-  // When the TV comes back to this app (after Netflix, mirroring or live TV), start on the home screen.
+  // Coming back from an app opened on Music or Streaming returns to that page; anything else (mirroring,
+  // live TV, the TV being switched on) starts on the home screen. The page is remembered on the TV as well,
+  // because the TV sometimes closes this page while a big app such as Netflix runs, and it then starts afresh.
+  function takeReturn() {
+    var r = state.returnTo ? { to: state.returnTo, f: state.returnFocus } : null;
+    if (!r) { try { r = JSON.parse(localStorage.getItem('etienne_return') || 'null'); if (r && new Date().getTime() - r.at > 4 * 3600000) r = null; } catch (e) { r = null; } }
+    state.returnTo = state.returnFocus = null;
+    try { localStorage.removeItem('etienne_return'); } catch (e) {}
+    return r && (r.to === 'music' || r.to === 'streaming') ? r : null;
+  }
+  function showStart() {
+    var r = takeReturn();
+    if (!r) { render('home'); return; }
+    if (r.to === 'music') { render('music', r.f || 'mcar'); loadMusic(false); } else render('streaming', r.f);
+  }
   document.addEventListener('visibilitychange', function () {
     if (document.hidden || state.staff) return;
-    var to = state.returnTo, f = state.returnFocus; state.returnTo = state.returnFocus = null;
-    if (to === 'music' || to === 'streaming') render(to, f); else render('home');
+    showStart();
     loadGuest();
   });
 
   Platform.registerKeys();
   fit();
-  render('home');
+  showStart();
   loadWeather();
   setInterval(loadWeather, 30 * 60000);
   loadGuest();

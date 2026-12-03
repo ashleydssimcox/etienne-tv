@@ -9,7 +9,8 @@ Check each item on the first Sony (Google TV) before the villa opens.
 - [ ] "Exit to the TV menu" in the staff menu works with the PIN
 
 ## Apps and music
-- [ ] Each Music playlist plays on the page from the villa's own tracks (no Spotify)
+- [ ] Each Music playlist (Morning, Poolside, Sunset, After Dark) plays on the page from the villa's own tracks. Tested on the Samsung with one test track each, 03-Dec-2026; real tracks still to upload
+- [ ] Spotify and Apple Music open from the Music carousel, and Back returns to Music (Apple Music is not offered on the 2017 Samsung, so check it on the Sony)
 - [ ] Business music licence for playing music to guests checked
 - [ ] Netflix, YouTube, Disney+, Prime Video, Max and Spotify open from Streaming
 - [ ] Pressing Home inside an app returns to The Étienne
