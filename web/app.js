@@ -205,21 +205,21 @@
       var cards = '', i, m, n, on;
       for (i = 0; i < C.music.length; i++) {
         m = C.music[i]; n = tracksOf(i).length; on = np.pl === i;
-        cards += '<div class="mc-card" id="mc-' + i + '"><span class="mc-no">0' + (i + 1) + '</span>' +
+        cards += '<div class="mc-card" id="mc-' + i + '"><div class="mc-img"' + (m.photo ? ' style="background-image:url(' + C.assetBase + m.photo + ')"' : '') + '><span class="mc-no">0' + (i + 1) + '</span></div>' +
           '<div class="mc-copy"><small>' + esc(m.eyebrow) + '</small><strong>' + esc(m.name) + '</strong><p>' + esc(m.description || '') + '</p>' +
           '<em>' + (on ? (audio.paused ? 'Paused' : '♪ Now playing') : !music.lists ? '' : n ? n + (n === 1 ? ' track' : ' tracks') : 'Coming soon') + '</em></div></div>';
       }
       var own = ownApps();
       for (i = 0; i < own.length; i++) {
         var a = own[i];
-        cards += '<div class="mc-card mc-app" id="mc-' + (C.music.length + i) + '">' +
-          (a.logo ? '<img class="mc-logo" src="' + C.assetBase + a.logo + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<span class="mc-logo-text">' + esc(a.name) + '</span>') +
+        cards += '<div class="mc-card mc-app" id="mc-' + (C.music.length + i) + '"><div class="mc-img mc-img-logo">' +
+          (a.logo ? '<img class="mc-logo" src="' + C.assetBase + a.logo + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<span class="mc-logo-text">' + esc(a.name) + '</span>') + '</div>' +
           '<div class="mc-copy"><small>Your own music</small><strong>' + esc(a.name) + '</strong><p>Opens ' + esc(a.name) + '. Sign in with your own account.</p><em>↗ Open</em></div></div>';
       }
       return '<div class="screen page music-page">' + header() + title('Listen & unwind', 'Music') +
         '<div class="mc focusable" id="mcar" data-act="mcar">' + cards + '</div>' +
         '<div class="mbar" id="mbar">' + barHtml() + '</div>' +
-        '<p class="tv-hint"><span class="kbd">◀ ▶</span>Choose<span class="kbd">OK</span>Play or open<span class="kbd">▼</span>Player<span class="kbd">BACK</span>Home, music keeps playing</p></div>';
+        '<p class="tv-hint mu-hint"><span class="kbd">◀ ▶</span>Choose<span class="kbd">OK</span>Play or open' + (np.pl >= 0 ? '<span class="kbd">▼</span>Player' : '') + '<span class="kbd">BACK</span>Home, music keeps playing</p></div>';
     },
 
     player: function () {
@@ -539,7 +539,7 @@
     if (state.screen === 'music' && !state.staff) {
       if (focused.id === 'mcar') {
         if (dir === 'left' || dir === 'right') { var mn = musicCount(); state.msel = ((state.msel || 0) + (dir === 'right' ? 1 : -1) + mn) % mn; placeCarousel(); updateBar(); return true; }
-        if (dir === 'down') { focus(document.getElementById('np-toggle')); return true; }
+        if (dir === 'down') { var tg = document.getElementById('np-toggle'); if (tg) focus(tg); return true; }
         if (dir === 'up') { focus(document.getElementById('back')); return true; }
       } else if (focused.getAttribute('data-act') === 'mp') {
         if (dir === 'up') { focus(document.getElementById('mcar')); return true; }
@@ -580,23 +580,16 @@
       el.className = el.className.replace(/ p-?m?\d/g, '') + ' p' + (off < 0 ? 'm' : '') + Math.abs(off);
     }
   }
-  // Player bar: what is playing, or what OK would play, with Previous, Play / pause and Next.
+  // Player bar: only once a playlist is playing. The track, the playlist, then Previous, Play / pause and Next.
   function barHtml() {
-    var sel = state.msel || 0, label, name, detail;
-    if (np.pl >= 0) {
-      var t = tracksOf(np.pl)[np.order[np.pos]] || {};
-      label = audio.paused ? 'Paused' : 'Now playing'; name = t.title || '';
-      detail = C.music[np.pl].name + ' · Track ' + (np.pos + 1) + ' of ' + np.order.length;
-    } else if (sel < C.music.length) {
-      var k = tracksOf(sel).length;
-      label = 'Ready to play'; name = C.music[sel].name;
-      detail = !music.lists ? (music.error ? 'Music is unavailable just now' : 'Loading…') : k ? k + (k === 1 ? ' track' : ' tracks') : 'Coming soon';
-    } else { label = 'Your own music'; name = ownApps()[sel - C.music.length].name; detail = 'Press OK to open the app'; }
-    return '<div class="mbar-now"><p class="np-label">' + esc(label) + '</p><h2>' + esc(name) + '</h2><p class="np-count">' + esc(detail) + '</p></div>' +
+    if (np.pl < 0) return '';
+    var t = tracksOf(np.pl)[np.order[np.pos]] || {};
+    return '<div class="mbar-now"><p class="np-label">' + (audio.paused ? 'Paused' : 'Now playing') + ' · ' + esc(C.music[np.pl].name) + '</p>' +
+      '<h2>' + esc(t.title || '') + '</h2><p class="np-count">Track ' + (np.pos + 1) + ' of ' + np.order.length + '</p></div>' +
       '<div class="np-controls">' +
       '<div class="np-btn focusable" id="np-prev" data-act="mp" data-arg="prev">&#9664;&#9664;</div>' +
-      '<div class="np-btn np-main focusable" id="np-toggle" data-act="mp" data-arg="toggle">' + (np.pl >= 0 && !audio.paused ? '&#10073;&#10073;' : '&#9654;') + '</div>' +
-      '<div class="np-btn focusable" id="np-next" data-act="mp" data-arg="next">&#9654;&#9654;</div></div><div class="mbar-end"></div>';
+      '<div class="np-btn np-main focusable" id="np-toggle" data-act="mp" data-arg="toggle">' + (audio.paused ? '&#9654;' : '&#10073;&#10073;') + '</div>' +
+      '<div class="np-btn focusable" id="np-next" data-act="mp" data-arg="next">&#9654;&#9654;</div></div>';
   }
   function updateBar() { var b = document.getElementById('mbar'); if (b && (!focused || focused.id === 'mcar')) b.innerHTML = barHtml(); }
   // Starts a playlist if it has tracks, otherwise says why not. Returns true when it started.
@@ -653,7 +646,13 @@
   function openApp(a) {
     if (!a) return;
     audio.pause();
-    Platform.launchApp(a, function (ok, why) { if (!ok) toast(a.name + ' couldn’t open (' + (why || 'unknown') + ')'); });
+    // Coming back from the app (Back or Home in it) returns to the page it was opened from.
+    state.returnTo = state.screen; state.returnFocus = focused && focused.id;
+    Platform.launchApp(a, function (ok, why) {
+      if (ok) return;
+      state.returnTo = null;
+      toast(/not found/i.test(why || '') ? a.name + ' is not available on this TV.' : a.name + ' couldn’t open (' + (why || 'unknown') + ')');
+    });
   }
   function activate(el) {
     if (!el) return;
@@ -675,8 +674,8 @@
       else if (audio.paused) audio.play(); else audio.pause();
     }
     else if (act === 'mp') {
-      if (np.pl < 0) { var si = state.msel || 0; if (si < C.music.length && tryStart(si)) render('music', 'np-toggle'); else if (si >= C.music.length) toast('Choose a playlist first.'); }
-      else if (arg === 'toggle') { if (audio.paused) audio.play(); else audio.pause(); }
+      if (np.pl < 0) return;
+      if (arg === 'toggle') { if (audio.paused) audio.play(); else audio.pause(); }
       else skip(arg === 'next' ? 1 : -1);
     }
     else if (act === 'menu') { var l = document.getElementById('ex-0') || document.getElementById('menu-list'); if (l && (l.id === 'ex-0' || /focusable/.test(l.className))) focus(l); }
@@ -843,7 +842,12 @@
   }
 
   // When the TV comes back to this app (after Netflix, mirroring or live TV), start on the home screen.
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && !state.staff) { render('home'); loadGuest(); } });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden || state.staff) return;
+    var to = state.returnTo, f = state.returnFocus; state.returnTo = state.returnFocus = null;
+    if (to === 'music' || to === 'streaming') render(to, f); else render('home');
+    loadGuest();
+  });
 
   Platform.registerKeys();
   fit();

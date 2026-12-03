@@ -367,3 +367,19 @@ video.stream { object-fit: cover; }
 .mbar .np-btn { width: 84px; height: 84px; }
 .mbar .np-main { width: 108px; height: 108px; }
 .music-page .tv-hint { margin-top: 14px; text-align: center; }
+/* 03-Dec-2026: the player bar only appears once a playlist plays; the key hints sit at the foot of the screen */
+.mbar { -webkit-flex-direction: column; flex-direction: column; border-top: 0; margin-top: 6px; padding-top: 0; min-height: 0; }
+.mbar-now { -webkit-flex: none; flex: none; text-align: center; }
+.mbar-now h2 { max-width: 1200px; }
+.mbar-now .np-count { display: none; }
+.mbar .np-controls { margin-top: 18px; }
+.music-page .mu-hint { margin-top: auto; padding-top: 10px; }
+/* Playlist cards with a photo on top, like the Experience cards */
+.mc-card { padding: 0; -webkit-justify-content: flex-start; justify-content: flex-start; overflow: hidden; }
+.mc-img { position: relative; height: 200px; -webkit-flex-shrink: 0; flex-shrink: 0; background: #1b1915 center / cover no-repeat; }
+.mc-img .mc-no { position: absolute; left: 28px; bottom: 16px; font-size: 44px; color: #f4f2ed; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+.mc-img-logo { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+.mc-copy { padding: 24px 32px 0; }
+.mc-copy strong { font-size: 44px; }
+.mc-copy p { font-size: 22px; }
+.mc-copy em { margin-top: 12px; }

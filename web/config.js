@@ -95,16 +95,16 @@ var ETIENNE_CONFIG = {
       { name: 'Film Asia', detail: 'Asian cinema', short: 'FA' } ] }
   },
 
+  // photo: the card picture, a free Unsplash photo downloaded by .github/workflows/fetch-photos.yml.
   // Villa playlists, played on the page from the villa's own tracks (no Spotify, 03-Dec-2026).
   // "folder" is the playlist's folder in the private Supabase bucket villa-music; the tv-music
   // edge function in etienne-deploy lists it and returns signed links. A folder with no tracks
   // shows "Coming soon". Add tracks in Supabase: Storage > villa-music > folder > Upload files.
   music: [
-    { name: 'The Étienne', eyebrow: 'Signature playlist', description: 'Warm, atmospheric selections curated for the villa.', folder: 'the-etienne' },
-    { name: 'Morning', eyebrow: 'Slow mornings', description: 'Gentle acoustic sounds to ease into the day.', folder: 'morning' },
-    { name: 'Poolside', eyebrow: 'Balearic & downtempo', description: 'Unhurried rhythms for long afternoons by the water.', folder: 'poolside' },
-    { name: 'Sunset', eyebrow: 'Golden hour', description: 'Soulful selections as the light softens over Samui.', folder: 'sunset' },
-    { name: 'After Dark', eyebrow: 'Lounge & jazz', description: 'A restrained late-evening soundtrack.', folder: 'after-dark' }
+    { name: 'Morning', eyebrow: 'Slow mornings', description: 'Gentle acoustic sounds to ease into the day.', folder: 'morning', photo: 'img/music-morning.jpg' },
+    { name: 'Poolside', eyebrow: 'Balearic & downtempo', description: 'Unhurried rhythms for long afternoons by the water.', folder: 'poolside', photo: 'img/music-poolside.jpg' },
+    { name: 'Sunset', eyebrow: 'Golden hour', description: 'Soulful selections as the light softens over Samui.', folder: 'sunset', photo: 'img/music-sunset.jpg' },
+    { name: 'After Dark', eyebrow: 'Lounge & jazz', description: 'A restrained late-evening soundtrack.', folder: 'after-dark', photo: 'img/music-afterdark.jpg' }
   ],
 
   // Dining & Experiences. The items, prices and stock come live from the Menu Manager in ops.theetienne.com
