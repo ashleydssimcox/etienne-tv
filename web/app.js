@@ -643,15 +643,28 @@
 
   // ---------- actions ----------
   function findApp(key) { for (var i = 0; i < C.apps.length; i++) if (C.apps[i].key === key) return C.apps[i]; return null; }
+  // "Opening Netflix" with a spinner while the TV starts the app, which can take several seconds. It clears
+  // when the app takes over the screen, when the app fails to open, or after 25 seconds at the most.
+  var openingTimer;
+  function showOpening(name) {
+    var o = document.getElementById('opening');
+    if (!o) { o = document.createElement('div'); o.id = 'opening'; document.getElementById('stage').appendChild(o); }
+    o.innerHTML = '<div class="op-box"><span class="op-spin"></span><p class="np-label">One moment</p><h2>Opening ' + esc(name) + '</h2></div>';
+    o.className = 'show';
+    clearTimeout(openingTimer); openingTimer = setTimeout(hideOpening, 25000);
+  }
+  function hideOpening() { clearTimeout(openingTimer); var o = document.getElementById('opening'); if (o) o.className = ''; }
   function openApp(a) {
     if (!a) return;
     audio.pause();
+    showOpening(a.name);
     // Coming back from the app (Back or Home in it) returns to the page it was opened from.
     state.returnTo = state.screen; state.returnFocus = focused && focused.id;
     // Kept on the TV too: a big app like Netflix can make the TV close this page, which then starts afresh.
     try { localStorage.setItem('etienne_return', JSON.stringify({ to: state.returnTo, f: state.returnFocus, at: new Date().getTime() })); } catch (e) {}
     Platform.launchApp(a, function (ok, why) {
       if (ok) return;
+      hideOpening();
       state.returnTo = null; try { localStorage.removeItem('etienne_return'); } catch (e) {}
       toast(/not found/i.test(why || '') ? a.name + ' is not available on this TV.' : a.name + ' couldn’t open (' + (why || 'unknown') + ')');
     });
@@ -859,7 +872,8 @@
     if (r.to === 'music') { render('music', r.f || 'mcar'); loadMusic(false); } else render('streaming', r.f);
   }
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden || state.staff) return;
+    if (document.hidden) { hideOpening(); return; }
+    if (state.staff) return;
     showStart();
     loadGuest();
   });

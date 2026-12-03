@@ -383,3 +383,10 @@ video.stream { object-fit: cover; }
 .mc-copy strong { font-size: 44px; }
 .mc-copy p { font-size: 22px; }
 .mc-copy em { margin-top: 12px; }
+/* "Opening Netflix" while the TV starts an app */
+#opening { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 60; background: rgba(3,3,3,.95); display: none; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; text-align: center; }
+#opening.show { display: -webkit-flex; display: flex; }
+#opening h2 { margin: 6px 0 0; font: 400 56px/1.1 'Cormorant Garamond', Georgia, serif; color: #f4f2ed; }
+.op-spin { display: block; width: 72px; height: 72px; margin: 0 auto 34px; border: 3px solid rgba(214,196,165,.2); border-top-color: #d6c4a5; border-radius: 50%; -webkit-animation: op-spin 1s linear infinite; animation: op-spin 1s linear infinite; }
+@-webkit-keyframes op-spin { to { -webkit-transform: rotate(360deg); } }
+@keyframes op-spin { to { transform: rotate(360deg); } }
