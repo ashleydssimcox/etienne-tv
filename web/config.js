@@ -32,7 +32,7 @@ var ETIENNE_CONFIG = {
   apps: [
     { key: 'netflix', logo: 'img/logos/netflix.svg', name: 'Netflix', eyebrow: 'Films & series', tizen: ['11101200001', '3201907018807'], android: 'com.netflix.ninja' },
     { key: 'youtube', logo: 'img/logos/youtube.svg', name: 'YouTube', eyebrow: 'Watch & discover', tizen: ['111299001912'], android: 'com.google.android.youtube.tv' },
-    { key: 'disney', name: 'Disney+', eyebrow: 'Stories for everyone', tizen: ['fiZNCxMSEA.hotstar', '3201901017640'], android: 'com.disney.disneyplus' },
+    { key: 'disney', name: 'Disney+', eyebrow: 'Stories for everyone', tizen: ['3201901017640', 'fiZNCxMSEA.hotstar'], android: 'com.disney.disneyplus' }, // global Disney+ app first (Thailand moved to it in 2026), the old Disney+ Hotstar app as a fallback
     { key: 'prime', logo: 'img/logos/prime.svg', name: 'Prime Video', tizenName: 'Amazon', eyebrow: 'Movies & originals', tizen: ['evKhCgZelL.AmazonIgnitionLauncher2', '3201512006785', '3201910019365'], android: 'com.amazon.amazonvideo.livingroom' },
     { key: 'max', logo: 'img/logos/max.svg', name: 'Max', tizenName: 'HBO Max', eyebrow: 'Premium entertainment', tizen: ['5b8c3eb16b.BeamCTVDev'], android: 'com.wbd.stream' },
     { key: 'spotify', logo: 'img/logos/spotify.svg', name: 'Spotify', eyebrow: 'Your music', tizen: ['3201606009684'], android: 'com.spotify.tv.android' },
