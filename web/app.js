@@ -205,7 +205,7 @@
       var cards = '', i, m, n, on;
       for (i = 0; i < C.music.length; i++) {
         m = C.music[i]; n = tracksOf(i).length; on = np.pl === i;
-        cards += '<div class="mc-card" id="mc-' + i + '"><div class="mc-img"' + (m.photo ? ' style="background-image:url(' + C.assetBase + m.photo + ')"' : '') + '><span class="mc-no">0' + (i + 1) + '</span></div>' +
+        cards += '<div class="mc-card" id="mc-' + i + '"><div class="mc-img"' + (m.photo ? ' style="background-image:url(' + C.assetBase + m.photo + ')"' : '') + '></div>' +
           '<div class="mc-copy"><small>' + esc(m.eyebrow) + '</small><strong>' + esc(m.name) + '</strong><p>' + esc(m.description || '') + '</p>' +
           '<em>' + (on ? (audio.paused ? 'Paused' : '♪ Now playing') : !music.lists ? '' : n ? n + (n === 1 ? ' track' : ' tracks') : 'Coming soon') + '</em></div></div>';
       }
