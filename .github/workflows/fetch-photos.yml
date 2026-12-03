@@ -25,13 +25,11 @@ jobs:
           get exp-sunset    1608480176234-c3fdfe59e988
           get exp-island    1740688244365-e339951acc16
           get exp-transfers 1471174617910-3e9c04f58ff5
-          # Music playlist cards (03-Dec-2026). Unsplash page IDs; the download link gives the full photo,
-          # which is then cut down to 900px wide so the 2017 Samsung loads it quickly.
-          music() { curl -fsSL -o "/tmp/$1.jpg" "https://unsplash.com/photos/$2/download?force=true" && { convert "/tmp/$1.jpg" -resize 900x -quality 72 "web/img/$1.jpg" || cp "/tmp/$1.jpg" "web/img/$1.jpg"; }; }
-          music music-morning   qLQ9hBw-Ioo   # morning coffee, Michelle Li
-          music music-poolside  DgI4oT_eeR4   # pool among palms, Thailand, Alex Block
-          music music-sunset    gOc3VRa-eas   # palms at golden hour
-          music music-afterdark _sa7_nNUIEw   # Tomi Jazz bar, Wei-Cheng Wu
+          # Music playlist cards (03-Dec-2026), same source and size as the Experience photos.
+          get music-morning   1641215336479-33e2c63d0ed0   # morning coffee, Michelle Li
+          get music-poolside  1511265753106-52a8e3488b70   # pool among palms, Thailand, Alex Block
+          get music-sunset    1529348915581-73628f0cf212   # palms at golden hour
+          get music-afterdark 1521583636592-91ad826d0268   # Tomi Jazz bar, Wei-Cheng Wu
           ls -l web/img
       - name: Commit
         run: |
