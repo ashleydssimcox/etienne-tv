@@ -45,7 +45,7 @@ var ETIENNE_CONFIG = {
   // Live TV. Channels with "streams" play inside the screen over the internet.
   // Streams are tried in order: "hls" is a direct stream link (usually ending .m3u8), "youtube" is the
   // channel's own YouTube live stream (the channel ID). Add a second stream line as a backup if you have one.
-  // The channels below are the broadcasters' own free streams (checked 23-Dec-2026). On the 2017 Samsung,
+  // The channels below are the broadcasters' own free streams (checked 24-Dec-2026). On the 2017 Samsung,
   // TNN 16 and Sky News (YouTube streams) do not play; check them on the Sony.
   // A category with no channels in its list is hidden on the TV.
   channels: {
@@ -65,6 +65,9 @@ var ETIENNE_CONFIG = {
       { name: 'Thai Parliament TV', detail: 'Parliament live', short: 'TPC', streams: [
         { type: 'hls', url: 'https://tv-live.tpchannel.org/live/tv.m3u8' } ] } ] },
     'International': { note: 'World news', list: [
+      { name: 'BBC News', detail: 'International news · UK', short: 'BBC', streams: [
+        { type: 'hls', url: 'https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/mobile_wifi_main_hd_abr_v2.m3u8' },
+        { type: 'hls', url: 'https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/mobile_wifi_main_sd_abr_v2.m3u8' } ] },
       { name: 'Al Jazeera English', detail: 'International news · Qatar', short: 'AJ', streams: [
         { type: 'hls', url: 'https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8' },
         { type: 'hls', url: 'https://live-hls-apps-aje-v3-fa.getaj.net/AJE/index.m3u8' },
@@ -80,11 +83,32 @@ var ETIENNE_CONFIG = {
         { type: 'hls', url: 'https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_900.m3u8' },
         { type: 'youtube', channel: 'UCQfwfsi5VrQ8yKZ-UWmAEFg' } ] },
       { name: 'Sky News', detail: 'International news · UK', short: 'SKY', streams: [{ type: 'youtube', channel: 'UCoMdktPbSTixAyNGwb-UYkQ' }] },
+      { name: 'TRT World', detail: 'International news · Türkiye', short: 'TRT', streams: [
+        { type: 'hls', url: 'https://tv-trtworld.medya.trt.com.tr/master.m3u8' } ] },
       { name: 'WION', detail: 'International news · India', short: 'WION', streams: [
         { type: 'hls', url: 'http://vg-zeefta.akamaized.net/ptnr-yupptv/title-wion/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/20c3c0d9-0256-43fe-bca6-70fdd490b957/main.m3u8' } ] },
       { name: 'Sky News Arabia', detail: 'International news · Arabic', short: 'SNA', streams: [
         { type: 'hls', url: 'https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8' },
         { type: 'hls', url: 'https://stream.skynewsarabia.com/ott/ott.m3u8' } ] } ] },
+    'Europe': { note: 'European channels', list: [
+      { name: 'Euronews', detail: 'European news · English', short: 'EN', streams: [
+        { type: 'hls', url: 'https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8' } ] },
+      { name: 'Euronews Français', detail: 'European news · French', short: 'EN', streams: [
+        { type: 'hls', url: 'https://cdn-euronews.akamaized.net/live/eds/euronews-fr/25026/index.m3u8' } ] },
+      { name: 'Euronews Deutsch', detail: 'European news · German', short: 'EN', streams: [
+        { type: 'hls', url: 'https://cdn-euronews.akamaized.net/live/eds/euronews-de/25027/index.m3u8' } ] },
+      { name: 'Euronews Italiano', detail: 'European news · Italian', short: 'EN', streams: [
+        { type: 'hls', url: 'https://cdn-euronews.akamaized.net/live/eds/euronews-it/25085/index.m3u8' } ] },
+      { name: 'Euronews Russian', detail: 'European news · Russian', short: 'EN', streams: [
+        { type: 'hls', url: 'https://cdn-euronews.akamaized.net/live/eds/euronews-ru/25071/index.m3u8' } ] },
+      { name: 'Das Erste', detail: 'General · German', short: 'ARD', streams: [
+        { type: 'hls', url: 'https://daserste-live.ard-mcdn.de/daserste/live/hls/int/master.m3u8' } ] },
+      { name: 'tagesschau24', detail: '24-hour news · German', short: 'T24', streams: [
+        { type: 'hls', url: 'https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8' } ] },
+      { name: 'France 24 Français', detail: 'International news · French', short: 'F24', streams: [
+        { type: 'hls', url: 'https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_2300.m3u8' } ] },
+      { name: 'BFM TV', detail: '24-hour news · French', short: 'BFM', streams: [
+        { type: 'hls', url: 'https://live-cdn-stream-euw1.bfmtv.bct.nextradiotv.com/master.m3u8' } ] } ] },
     'Asia Pacific': { note: 'Regional news', list: [
       { name: 'NHK World', detail: 'International news · Japan', short: 'NHK', streams: [
         { type: 'hls', url: 'https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8' },
@@ -95,23 +119,48 @@ var ETIENNE_CONFIG = {
       { name: 'CGTN', detail: 'International news · China', short: 'CG', streams: [
         { type: 'hls', url: 'https://english-livebkali.cgtn.com/live/encgtn.m3u8' },
         { type: 'hls', url: 'https://news.cgtn.com/resource/live/english/cgtn-news.m3u8' } ] },
+      { name: 'Arirang TV', detail: 'Culture & entertainment · Korea', short: 'ARI', streams: [
+        { type: 'hls', url: 'https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8' } ] },
+      { name: 'CGTN Documentary', detail: 'Documentaries · China', short: 'CGD', streams: [
+        { type: 'hls', url: 'https://english-livebkali.cgtn.com/live/doccgtn.m3u8' } ] },
       { name: 'Bloomberg Asia', detail: 'Business news · Asia', short: 'BBG', streams: [
         { type: 'hls', url: 'https://bloomberg.com/media-manifest/streams/asia.m3u8' } ] } ] },
 
     // ---------------------------------------------------------------------------------------------
-    // YOUR CHANNELS. Add your own channels here. This category stays hidden until it has a channel.
-    // To add one, copy the example below, remove the two slashes at the start of each of its lines,
-    // and paste your stream link between the quotes. Keep the comma at the end of every channel line
-    // except the last one in the list. Rename the category by changing 'More channels'.
-    //
-    //   { name: 'Channel name', detail: 'Short description', short: 'ABC', streams: [
-    //     { type: 'hls', url: 'PASTE-STREAM-LINK-HERE' } ] },
-    //
-    // For more categories, copy this whole block (from 'More channels' down to its closing "] },").
+    // YOUR CHANNELS. Fill in the blank slots below, between the double quotes.
+    //   name:   what guests see
+    //   detail: the small line underneath
+    //   short:  2 to 4 letters for the tile
+    //   url:    the stream link, usually ending in .m3u8
+    // A slot with no link stays hidden, so unused slots can be left as they are. To add more slots,
+    // copy the two lines of a blank one. Rename the category by changing 'More channels'.
     // ---------------------------------------------------------------------------------------------
     'More channels': { note: 'Entertainment & more', list: [
-
-    ] }
+      { name: "", detail: "", short: "", streams: [
+        { type: 'hls', url: "" } ] },
+      { name: "", detail: "", short: "", streams: [
+        { type: 'hls', url: "" } ] },
+      { name: "", detail: "", short: "", streams: [
+        { type: 'hls', url: "" } ] },
+      { name: "", detail: "", short: "", streams: [
+        { type: 'hls', url: "" } ] },
+      { name: "", detail: "", short: "", streams: [
+        { type: 'hls', url: "" } ] },
+      { name: "", detail: "", short: "", streams: [
+        { type: 'hls', url: "" } ] },
+      { name: "", detail: "", short: "", streams: [
+        { type: 'hls', url: "" } ] },
+      { name: "", detail: "", short: "", streams: [
+        { type: 'hls', url: "" } ] },
+      { name: "", detail: "", short: "", streams: [
+        { type: 'hls', url: "" } ] },
+      { name: "", detail: "", short: "", streams: [
+        { type: 'hls', url: "" } ] },
+      { name: "", detail: "", short: "", streams: [
+        { type: 'hls', url: "" } ] },
+      { name: "", detail: "", short: "", streams: [
+        { type: 'hls', url: "" } ] },
+    ].filter(function (c) { return c.streams[0].url; }) }
   },
 
   // photo: the card picture, a free Unsplash photo downloaded by .github/workflows/fetch-photos.yml.
