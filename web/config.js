@@ -135,17 +135,25 @@ var ETIENNE_CONFIG = {
     // A slot with no link stays hidden, so unused slots can be left as they are. To add more slots,
     // copy the two lines of a blank one. Rename the category by changing 'More channels'.
     // ---------------------------------------------------------------------------------------------
-    'More channels': { note: 'Entertainment & more', list: [
-      { name: "", detail: "", short: "", streams: [
-        { type: 'hls', url: "" } ] },
-      { name: "", detail: "", short: "", streams: [
-        { type: 'hls', url: "" } ] },
-      { name: "", detail: "", short: "", streams: [
-        { type: 'hls', url: "" } ] },
-      { name: "", detail: "", short: "", streams: [
-        { type: 'hls', url: "" } ] },
-      { name: "", detail: "", short: "", streams: [
-        { type: 'hls', url: "" } ] },
+    'More channels': { note: 'UK entertainment', list: [
+      { name: 'BBC One', detail: 'General entertainment · UK', short: 'BBC1', streams: [
+        { type: 'hls', url: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8' },
+        { type: 'hls', url: 'https://vs-hls-push-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_one_london/mobile_wifi_main_hd_abr_v2.m3u8' },
+        { type: 'hls', url: 'https://vs-cmaf-push-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_one_london/iptv_hd_abr_v1.mpd' }
+      ] },
+      { name: 'BBC Two', detail: 'General entertainment · UK', short: 'BBC2', streams: [
+        { type: 'hls', url: 'https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_two/live.livx/playlist.m3u8' },
+        { type: 'hls', url: 'https://vs-hls-pushb-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_two_hd/mobile_wifi_main_hd_abr_v2.m3u8' }
+      ] },
+      { name: 'ITV1', detail: 'General entertainment · UK', short: 'ITV', streams: [
+        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/ITV-1/index.m3u8' }
+      ] },
+      { name: 'Channel 4', detail: 'General entertainment · UK', short: 'C4', streams: [
+        { type: 'hls', url: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/channel_4/live.livx/playlist.m3u8' }
+      ] },
+      { name: 'Channel 5', detail: 'General entertainment · UK', short: 'C5', streams: [
+        { type: 'hls', url: 'http://193.46.58.239:8080/Channel5/index.m3u8' }
+      ] },
       { name: "", detail: "", short: "", streams: [
         { type: 'hls', url: "" } ] },
       { name: "", detail: "", short: "", streams: [
