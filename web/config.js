@@ -45,16 +45,14 @@ var ETIENNE_CONFIG = {
   // Live TV. Channels with "streams" play inside the screen over the internet.
   // Streams are tried in order: "hls" is a direct stream link (usually ending .m3u8), "youtube" is the
   // channel's own YouTube live stream (the channel ID). Add a second stream line as a backup if you have one.
-  // The channels below are the broadcasters' own free streams (checked 23-Dec-2026).
+  // The channels below are the broadcasters' own free streams (checked 23-Dec-2026). On the 2017 Samsung,
+  // TNN 16 and Sky News (YouTube streams) do not play; check them on the Sony.
   // A category with no channels in its list is hidden on the TV.
   channels: {
     'Thailand': { note: 'Local & national', list: [
       { name: 'Thai PBS', detail: 'Public service · News & documentary', short: 'TP', streams: [
         { type: 'hls', url: 'https://thaipbs-live.cdn.byteark.com/live/playlist.m3u8' },
         { type: 'youtube', channel: 'UC5TOFhyb_LxL2VG_Zenhpzw' } ] },
-      { name: 'ALTV', detail: 'Thai PBS · Kids & learning', short: 'AL', streams: [
-        { type: 'hls', url: 'https://thaipbs-ujxrch.cdn.byteark.com/live/playlist.m3u8' },
-        { type: 'hls', url: 'https://thaipbs-ujxrch.cdn.byteark.com/live/playlist_1080p/index.m3u8' } ] },
       { name: 'MCOT HD', detail: 'News & entertainment', short: 'MC', streams: [
         { type: 'hls', url: 'https://mcothd-streaming-edge-cdn.mcot.net/tencentmcot/smil:tencentmcot.smil/playlist.m3u8' } ] },
       { name: 'TNN 16', detail: '24-hour news', short: 'TNN', streams: [{ type: 'youtube', channel: 'UCN-5TkXd9PVabsRecrMSfWg' }] },
@@ -62,10 +60,6 @@ var ETIENNE_CONFIG = {
         { type: 'hls', url: 'https://nodelive.thaitv5hd.com/hls/tv5hdlive-for-thaitv5hdcom/master.m3u8' } ] },
       { name: 'Channel 7', detail: 'Drama & entertainment', short: '7', streams: [
         { type: 'hls', url: 'https://live-cdn.ch7.com/out/v1/eafeb02c55b64a15b278b1e66c7fc776/playlist_10.m3u8' } ] },
-      { name: 'Channel 8', detail: 'Drama & entertainment', short: '8', streams: [
-        { type: 'hls', url: 'https://prsmedia-mykojh.cdn.byteark.com/fleetstream/live/720p/index.m3u8' } ] },
-      { name: 'Nation TV', detail: '24-hour news', short: 'NTV', streams: [
-        { type: 'hls', url: 'https://nationtv-1jdcjo.cdn.byteark.com/fleetstream/nationtvlive/index.m3u8' } ] },
       { name: 'Top News', detail: '24-hour news', short: 'TOP', streams: [
         { type: 'hls', url: 'https://live.topnews.co.th/hls/topnews_a_720.m3u8' } ] },
       { name: 'Thai Parliament TV', detail: 'Parliament live', short: 'TPC', streams: [

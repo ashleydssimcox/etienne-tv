@@ -25,7 +25,8 @@ Check each item on the first Sony (Google TV) before the villa opens.
 ## Live TV
 - [ ] The TV's own tuner channels show and play
 - [ ] Check each broadcaster's rules for showing internet streams in a villa
-- [ ] Remove the red status box from Live TV
+- [x] Remove the red status box from Live TV (done 24-Dec-2026; set showStreamLog to true in app.js to see it again)
+- [ ] TNN 16 and Sky News (YouTube streams) play on the Sony; they do not play on the 2017 Samsung
 
 ## Mirroring
 - [ ] Each TV is named by room (for example "Étienne, Bedroom 1")

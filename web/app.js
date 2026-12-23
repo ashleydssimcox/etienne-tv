@@ -56,16 +56,16 @@
       else plan.push({ s: st0, how: 'youtube' });
     }
     var i = 0;
-    // Test build: a status line shows what each stream is doing, so a TV that can't play one tells us why.
-    // Test build: the red box lists every attempt for this channel, so one photo shows why it failed.
-    var log = [];
+    // What each stream attempt did goes to the console only (the red test box was removed 24-Dec-2026).
+    // To see it again while testing, set showStreamLog to true.
+    var showStreamLog = false, log = [];
     function status(msg) {
+      try { console.log('[stream] ' + msg); } catch (e) {}
+      if (!showStreamLog) return;
       var s = document.getElementById('stream-status');
       if (!s) { s = document.createElement('div'); s.id = 'stream-status'; document.getElementById('stage').appendChild(s); }
-      var head = msg.split(' · try ')[1] ? msg.split(') ')[0] + ')' : '';
-      if (log.length && head && log[log.length - 1].indexOf(head) === 0) log[log.length - 1] = msg; else log.push(msg);
-      if (log.length > 10) log.shift();
-      s.innerHTML = 'hls.js: ' + (hlsReady ? 'ready' : 'not loaded') + '<br>' + esc(log.join('\n')).replace(/\n/g, '<br>');
+      log.push(msg); if (log.length > 10) log.shift();
+      s.innerHTML = esc(log.join('\n')).replace(/\n/g, '<br>');
     }
     function attempt() {
       stopHls();
