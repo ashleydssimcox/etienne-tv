@@ -42,19 +42,34 @@ var ETIENNE_CONFIG = {
   // The apps at the end of the Music carousel, under "Your own music".
   ownMusic: ['spotify', 'applemusic'],
 
-  // Live TV. Channels with "streams" play inside the screen over the internet (official free streams only).
-  // Streams are tried in order: "hls" is a direct stream, "youtube" is the channel's own YouTube live stream.
-  // Channels without streams are placeholders until the Sony's tuner channels replace them.
+  // Live TV. Channels with "streams" play inside the screen over the internet.
+  // Streams are tried in order: "hls" is a direct stream link (usually ending .m3u8), "youtube" is the
+  // channel's own YouTube live stream (the channel ID). Add a second stream line as a backup if you have one.
+  // The channels below are the broadcasters' own free streams (checked 23-Dec-2026).
+  // A category with no channels in its list is hidden on the TV.
   channels: {
     'Thailand': { note: 'Local & national', list: [
       { name: 'Thai PBS', detail: 'Public service · News & documentary', short: 'TP', streams: [
         { type: 'hls', url: 'https://thaipbs-live.cdn.byteark.com/live/playlist.m3u8' },
         { type: 'youtube', channel: 'UC5TOFhyb_LxL2VG_Zenhpzw' } ] },
+      { name: 'ALTV', detail: 'Thai PBS · Kids & learning', short: 'AL', streams: [
+        { type: 'hls', url: 'https://thaipbs-ujxrch.cdn.byteark.com/live/playlist.m3u8' },
+        { type: 'hls', url: 'https://thaipbs-ujxrch.cdn.byteark.com/live/playlist_1080p/index.m3u8' } ] },
       { name: 'MCOT HD', detail: 'News & entertainment', short: 'MC', streams: [
         { type: 'hls', url: 'https://mcothd-streaming-edge-cdn.mcot.net/tencentmcot/smil:tencentmcot.smil/playlist.m3u8' } ] },
       { name: 'TNN 16', detail: '24-hour news', short: 'TNN', streams: [{ type: 'youtube', channel: 'UCN-5TkXd9PVabsRecrMSfWg' }] },
-      { name: 'Channel 3', detail: 'Drama & entertainment', short: '3' },
-      { name: 'One 31', detail: 'Drama & entertainment', short: '31' } ] },
+      { name: 'Channel 5', detail: 'News & general', short: '5', streams: [
+        { type: 'hls', url: 'https://nodelive.thaitv5hd.com/hls/tv5hdlive-for-thaitv5hdcom/master.m3u8' } ] },
+      { name: 'Channel 7', detail: 'Drama & entertainment', short: '7', streams: [
+        { type: 'hls', url: 'https://live-cdn.ch7.com/out/v1/eafeb02c55b64a15b278b1e66c7fc776/playlist_10.m3u8' } ] },
+      { name: 'Channel 8', detail: 'Drama & entertainment', short: '8', streams: [
+        { type: 'hls', url: 'https://prsmedia-mykojh.cdn.byteark.com/fleetstream/live/720p/index.m3u8' } ] },
+      { name: 'Nation TV', detail: '24-hour news', short: 'NTV', streams: [
+        { type: 'hls', url: 'https://nationtv-1jdcjo.cdn.byteark.com/fleetstream/nationtvlive/index.m3u8' } ] },
+      { name: 'Top News', detail: '24-hour news', short: 'TOP', streams: [
+        { type: 'hls', url: 'https://live.topnews.co.th/hls/topnews_a_720.m3u8' } ] },
+      { name: 'Thai Parliament TV', detail: 'Parliament live', short: 'TPC', streams: [
+        { type: 'hls', url: 'https://tv-live.tpchannel.org/live/tv.m3u8' } ] } ] },
     'International': { note: 'World news', list: [
       { name: 'Al Jazeera English', detail: 'International news · Qatar', short: 'AJ', streams: [
         { type: 'hls', url: 'https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8' },
@@ -70,7 +85,12 @@ var ETIENNE_CONFIG = {
         { type: 'hls', url: 'https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_2300.m3u8' },
         { type: 'hls', url: 'https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_900.m3u8' },
         { type: 'youtube', channel: 'UCQfwfsi5VrQ8yKZ-UWmAEFg' } ] },
-      { name: 'Sky News', detail: 'International news · UK', short: 'SKY', streams: [{ type: 'youtube', channel: 'UCoMdktPbSTixAyNGwb-UYkQ' }] } ] },
+      { name: 'Sky News', detail: 'International news · UK', short: 'SKY', streams: [{ type: 'youtube', channel: 'UCoMdktPbSTixAyNGwb-UYkQ' }] },
+      { name: 'WION', detail: 'International news · India', short: 'WION', streams: [
+        { type: 'hls', url: 'http://vg-zeefta.akamaized.net/ptnr-yupptv/title-wion/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/20c3c0d9-0256-43fe-bca6-70fdd490b957/main.m3u8' } ] },
+      { name: 'Sky News Arabia', detail: 'International news · Arabic', short: 'SNA', streams: [
+        { type: 'hls', url: 'https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8' },
+        { type: 'hls', url: 'https://stream.skynewsarabia.com/ott/ott.m3u8' } ] } ] },
     'Asia Pacific': { note: 'Regional news', list: [
       { name: 'NHK World', detail: 'International news · Japan', short: 'NHK', streams: [
         { type: 'hls', url: 'https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8' },
@@ -83,16 +103,21 @@ var ETIENNE_CONFIG = {
         { type: 'hls', url: 'https://news.cgtn.com/resource/live/english/cgtn-news.m3u8' } ] },
       { name: 'Bloomberg Asia', detail: 'Business news · Asia', short: 'BBG', streams: [
         { type: 'hls', url: 'https://bloomberg.com/media-manifest/streams/asia.m3u8' } ] } ] },
-    'Sport': { note: 'Live sport', list: [
-      { name: 'beIN Sports 1', detail: 'Football', short: 'beIN' },
-      { name: 'True Sports', detail: 'Thai & international sport', short: 'TS' },
-      { name: 'Eurosport', detail: 'Multi-sport', short: 'EU' },
-      { name: 'Golf Channel', detail: 'Golf', short: 'GC' } ] },
-    'Movies': { note: 'Films & cinema', list: [
-      { name: 'HBO', detail: 'Hollywood films & series', short: 'HBO' },
-      { name: 'Cinemax', detail: 'Action & thriller films', short: 'MAX' },
-      { name: 'Paramount', detail: 'Films & series', short: 'P+' },
-      { name: 'Film Asia', detail: 'Asian cinema', short: 'FA' } ] }
+
+    // ---------------------------------------------------------------------------------------------
+    // YOUR CHANNELS. Add your own channels here. This category stays hidden until it has a channel.
+    // To add one, copy the example below, remove the two slashes at the start of each of its lines,
+    // and paste your stream link between the quotes. Keep the comma at the end of every channel line
+    // except the last one in the list. Rename the category by changing 'More channels'.
+    //
+    //   { name: 'Channel name', detail: 'Short description', short: 'ABC', streams: [
+    //     { type: 'hls', url: 'PASTE-STREAM-LINK-HERE' } ] },
+    //
+    // For more categories, copy this whole block (from 'More channels' down to its closing "] },").
+    // ---------------------------------------------------------------------------------------------
+    'More channels': { note: 'Entertainment & more', list: [
+
+    ] }
   },
 
   // photo: the card picture, a free Unsplash photo downloaded by .github/workflows/fetch-photos.yml.

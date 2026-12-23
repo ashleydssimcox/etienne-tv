@@ -116,7 +116,10 @@
   function channels() {
     var real = Platform.getChannels();
     if (real) return { 'All channels': { note: 'From this TV', list: real } };
-    return C.channels;
+    // Categories with no channels yet (such as an empty "More channels") are left out.
+    var out = {}, k;
+    for (k in C.channels) if (C.channels.hasOwnProperty(k) && C.channels[k].list && C.channels[k].list.length) out[k] = C.channels[k];
+    return out;
   }
 
   // ---------- scaling: the layout is 1920 x 1080, scaled to whatever the screen is ----------
@@ -481,6 +484,12 @@
     if (body) {
       var act0 = el.getAttribute('data-act');
       body.setAttribute('data-col', act0 === 'cat' || act0 === 'menu' || act0 === 'home' ? 'cats' : 'channels');
+    }
+    // Live TV: a long channel list scrolls so the focused channel stays in view.
+    if (/(^| )channel( |$)/.test(el.className) && el.parentNode && el.parentNode.className === 'channels') {
+      var cl = el.parentNode, top = el.offsetTop - cl.offsetTop, bottom = top + el.offsetHeight;
+      if (top < cl.scrollTop) cl.scrollTop = top;
+      else if (bottom > cl.scrollTop + cl.clientHeight) cl.scrollTop = bottom - cl.clientHeight;
     }
     // Live TV: moving onto a channel updates "Now selected"; onto a category switches the list.
     if (state.screen === 'tv' && !state.staff) {
