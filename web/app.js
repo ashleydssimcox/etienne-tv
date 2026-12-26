@@ -74,11 +74,15 @@
       var step = plan[i++], tries = i, label = ch.name + ' · try ' + tries + ' (' + step.how + ') ';
       if (step.how === 'hls.js' && !hlsReady) { attempt(); return; }
       if (step.how === 'youtube') { el.innerHTML = streamHtml(step.s, muted); status(label + 'loading'); return; }
-      el.innerHTML = '<video class="stream" autoplay playsinline' + (muted ? ' muted' : '') + '></video>';
+      el.innerHTML = '<div class="stream-loader"><div class="stream-spinner"></div><span>Loading…</span></div><video class="stream" autoplay playsinline' + (muted ? ' muted' : '') + '></video>';
       var v = el.querySelector('video'), playing = false, done = false;
+      function hideLoader() {
+        var ldr = el.querySelector('.stream-loader');
+        if (ldr && ldr.parentNode) ldr.parentNode.removeChild(ldr);
+      }
       function fail(why) { if (done) return; done = true; clearTimeout(guard); status(label + why); setTimeout(attempt, 500); }
       var guard = setTimeout(function () { if (!playing) fail('timed out'); }, 8000);
-      v.addEventListener('playing', function () { playing = true; clearTimeout(guard); status(label + 'playing'); });
+      v.addEventListener('playing', function () { playing = true; clearTimeout(guard); hideLoader(); status(label + 'playing'); });
       v.addEventListener('error', function () { fail('error ' + (v.error ? v.error.code : '?')); });
       if (step.how === 'hls.js') {
         var h = new window.Hls({ enableWorker: false, lowLatencyMode: false });
@@ -178,7 +182,7 @@
           '<span class="mark">' + esc(ch.short || '') + '</span><span class="channel-copy"><strong>' + esc(ch.name) + '</strong><small>' + esc(ch.detail || '') + '</small></span><span class="play">' + (ch.streams ? '▶' : '') + '</span></div>';
       }
       rows += '</div>';
-      var now = '<div class="now"><div class="preview preview-static">' + (sel.streams ? '<span class="live">Live</span>' : '') +
+      var now = '<div class="now"><div class="preview preview-static">' +
         (sel.logo ? '<img class="preview-logo" src="' + esc(sel.logo) + '" alt="">' : '<span class="preview-mark">' + esc(sel.short || '') + '</span>') + '</div>' +
         '<p class="kicker">Now selected</p><h2>' + esc(sel.name) + '</h2><p class="now-detail">' + esc(sel.detail || '') + '</p>' +
         '<div class="button focusable" id="watch" data-act="watch">' + (sel.streams ? 'Watch channel' : 'Coming soon') + ' <span>→</span></div></div>';
