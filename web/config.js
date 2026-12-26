@@ -107,12 +107,6 @@ var ETIENNE_CONFIG = {
     ] },
 
     'Entertainment': { note: 'Series, comedy & variety', list: [
-      { name: 'Comedy Central', detail: 'Comedy · UK', short: 'CC', streams: [
-        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Comedy-Central-HD/index.m3u8' }
-      ] },
-      { name: 'MTV', detail: 'Music & entertainment', short: 'MTV', streams: [
-        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/MTV-Music/index.m3u8' }
-      ] },
       { name: 'Pluto Sitcoms', detail: 'Classic sitcoms', short: 'PSIT', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-62f53dc6ee9a0400071dc22b.m3u8' }
       ] },
@@ -125,21 +119,21 @@ var ETIENNE_CONFIG = {
       { name: 'Pluto Crime', detail: 'Crime series', short: 'PCRI', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5d767790d0438aceb41d03ae.m3u8' }
       ] },
+      { name: 'Pluto Investigation', detail: 'True investigation', short: 'PINV', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-63808dc806aa4700075f319a.m3u8' }
+      ] },
       { name: 'Pluto Sci-fi', detail: 'Sci-fi series', short: 'PSCI', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-619247c34a270700077c8415.m3u8' }
       ] },
       { name: 'Pluto Animation', detail: 'Animation', short: 'PANI', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-612f761008a9e50007984ba0.m3u8' }
+      ] },
+      { name: 'Pluto Retro Toons', detail: 'Classic cartoons', short: 'PTOON', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-5c5c2b9d8002db3c3e0b1c6d.m3u8' }
       ] }
     ] },
 
     'Lifestyle': { note: 'Travel, food, nature & culture', list: [
-      { name: 'Discovery Channel', detail: 'Documentaries', short: 'DISC', streams: [
-        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Discovery-Channel/index.m3u8' }
-      ] },
-      { name: 'Animal Planet', detail: 'Nature', short: 'AP', streams: [
-        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Animal-Planet-HD/index.m3u8' }
-      ] },
       { name: 'Autentic Travel', detail: 'Travel documentaries', short: 'AUTT', streams: [
         { type: 'hls', url: 'https://cb0c87cc605942ff9766a4e6744bbadc.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticTravel/playlist.m3u8' }
       ] },
@@ -155,8 +149,11 @@ var ETIENNE_CONFIG = {
       { name: 'Pluto Animals', detail: 'Nature', short: 'PANIM', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5ddf8ea0d000120009bcad83.m3u8' }
       ] },
-      { name: 'Pluto PetrolHeads', detail: 'Cars & motors', short: 'PCAR', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-65a7b0814a10d800085ff2df.m3u8' }
+      { name: 'Pluto Britain at War', detail: 'History', short: 'PWAR', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-625e8cb585ef320007806caf.m3u8' }
+      ] },
+      { name: 'Pluto Space', detail: 'Space & science', short: 'PSPC', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-5dbc2f98777f2e0009934ae7.m3u8' }
       ] },
       { name: 'NHK World', detail: 'Japan · culture & news', short: 'NHK', streams: [
         { type: 'hls', url: 'https://media-tyo.hls.nhkworld.jp/hls/wp/live/master.m3u8' },
@@ -192,18 +189,12 @@ var ETIENNE_CONFIG = {
     ] },
 
     'Music': { note: 'Music channels', list: [
-      { name: 'MTV', detail: 'Music & entertainment', short: 'MTV', streams: [
-        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/MTV-Music/index.m3u8' }
-      ] },
       { name: 'Clubbing TV', detail: 'Electronic & club', short: 'CLUB', streams: [
         { type: 'hls', url: 'https://a-cdn.klowdtv.com/live3/clubbingtv_720p/playlist.m3u8' }
       ] }
     ] },
 
-    // TEMPORARY – personal / home-use channels from iptv-org.
-    // Remove this entire category before guest launch.
-    // ---------------------------------------------------------------------------------------------
-    'Home Use [To be removed before launch]': { note: 'Personal channels · remove before guests', list: [
+    'Home Use': { note: 'Removed before launch', list: [
       // --- UK main ---
       { name: 'BBC One', detail: 'General entertainment · UK', short: 'BBC1', streams: [
         { type: 'hls', url: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8' },
