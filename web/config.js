@@ -185,8 +185,8 @@ var ETIENNE_CONFIG = {
       { name: 'Pluto Alien Invasion', detail: 'Sci-fi movies', short: 'PALI', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-6462190b7cb4b1000862dd60.m3u8' }
       ] }
-    ] }
-  
+    ] },
+
     'Thailand': { note: 'Local & national', list: [
       { name: 'Thai PBS', detail: 'Public service · News & documentary', short: 'TP', streams: [
         { type: 'hls', url: 'https://thaipbs-live.cdn.byteark.com/live/playlist.m3u8' },
