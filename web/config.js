@@ -137,10 +137,11 @@ var ETIENNE_CONFIG = {
     ] },
 
     // ---------------------------------------------------------------------------------------------
-    // UK channels – curated from iptv-org (checked Dec 2026). Many UK streams are geo-blocked;
-    // the redge / public mirrors listed first are the ones most likely to work from Thailand.
+    // TEMPORARY – personal / home-use channels from iptv-org.
+    // Remove this entire category before guest launch.
     // ---------------------------------------------------------------------------------------------
-    'UK': { note: 'UK entertainment & news', list: [
+    'Home Use [To be removed before launch]': { note: 'Personal channels · remove before guests', list: [
+      // --- UK main ---
       { name: 'BBC One', detail: 'General entertainment · UK', short: 'BBC1', streams: [
         { type: 'hls', url: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8' },
         { type: 'hls', url: 'https://vs-hls-push-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_one_london/mobile_wifi_main_hd_abr_v2.m3u8' }
@@ -187,10 +188,8 @@ var ETIENNE_CONFIG = {
       ] },
       { name: 'Horse & Country', detail: 'Equestrian & rural · UK', short: 'H&C', streams: [
         { type: 'hls', url: 'https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8' }
-      ] }
-    ] },
-
-    'Documentaries': { note: 'Factual & lifestyle', list: [
+      ] },
+      // --- Documentaries ---
       { name: 'Discovery Channel', detail: 'Documentaries · UK', short: 'DISC', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Discovery-Channel/index.m3u8' }
       ] },
@@ -202,10 +201,8 @@ var ETIENNE_CONFIG = {
       ] },
       { name: 'Autentic Travel', detail: 'Travel documentaries', short: 'AUTT', streams: [
         { type: 'hls', url: 'https://cb0c87cc605942ff9766a4e6744bbadc.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticTravel/playlist.m3u8' }
-      ] }
-    ] },
-
-    'Pluto TV': { note: 'Free movies, series & more', list: [
+      ] },
+      // --- Pluto TV ---
       { name: 'Pluto Movies', detail: 'Movies', short: 'PMOV', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5ad8d3a31b95267e225e4e09.m3u8' }
       ] },
