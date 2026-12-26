@@ -4,6 +4,33 @@
   var app = document.getElementById('app');
   var stage = document.getElementById('stage');
   var state = { surname: null, screen: 'home', category: null, channel: 0, weather: null, upCount: 0, staff: null, menu: null, menuItems: null, menuError: false };
+  // Slim EPG (Now playing) from same-origin epg.json
+  var epgCache = null, epgLoading = false;
+  function epgFor(ch) {
+    if (!epgCache || !ch || !ch.epgId) return null;
+    return epgCache[ch.epgId] || null;
+  }
+  function loadEpg() {
+    if (epgCache || epgLoading) return;
+    epgLoading = true;
+    var x = new XMLHttpRequest();
+    x.open('GET', (C.assetBase || '') + 'epg.json', true);
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4) return;
+      epgLoading = false;
+      try {
+        if (x.status >= 200 && x.status < 300) {
+          var data = JSON.parse(x.responseText);
+          epgCache = (data && data.channels) ? data.channels : data;
+        } else {
+          epgCache = {};
+        }
+      } catch (e) { epgCache = {}; }
+      if (state.screen === 'tv') render();
+    };
+    try { x.send(); } catch (e) { epgLoading = false; epgCache = {}; }
+  }
+
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -160,6 +187,7 @@
     },
 
     tv: function () {
+      loadEpg();
       var cats = channels(), names = [], k;
       for (k in cats) if (cats.hasOwnProperty(k)) names.push(k);
       if (!state.category || !cats[state.category]) state.category = names[0];
@@ -178,13 +206,23 @@
       var rows = '<div class="channels">';
       for (var j = 0; j < list.length; j++) {
         var ch = list[j];
+        var ep = epgFor(ch), line = ch.detail || '';
+        if (ep && ep.now) line = 'Now: ' + ep.now + (ep.until ? ' · until ' + ep.until : '');
         rows += '<div class="channel focusable' + (j === state.channel ? ' selected' : '') + '" id="ch-' + j + '" data-act="channel" data-arg="' + j + '">' +
-          '<span class="mark">' + esc(ch.short || '') + '</span><span class="channel-copy"><strong>' + esc(ch.name) + '</strong><small>' + esc(ch.detail || '') + '</small></span><span class="play">' + (ch.streams ? '▶' : '') + '</span></div>';
+          '<span class="mark">' + esc(ch.short || '') + '</span><span class="channel-copy"><strong>' + esc(ch.name) + '</strong><small>' + esc(line) + '</small></span><span class="play">' + (ch.streams ? '▶' : '') + '</span></div>';
       }
       rows += '</div>';
       var now = '<div class="now"><div class="preview preview-static">' +
         (sel.logo ? '<img class="preview-logo" src="' + esc(sel.logo) + '" alt="">' : '<span class="preview-mark">' + esc(sel.short || '') + '</span>') + '</div>' +
-        '<p class="kicker">Now selected</p><h2>' + esc(sel.name) + '</h2><p class="now-detail">' + esc(sel.detail || '') + '</p>' +
+        '<p class="kicker">Now selected</p><h2>' + esc(sel.name) + '</h2><p class="now-detail">' + (function () {
+          var ep = epgFor(sel);
+          if (ep && ep.now) {
+            var s = 'Now: ' + ep.now + (ep.until ? ' · until ' + ep.until : '');
+            if (ep.next) s += ' · Next: ' + ep.next + (ep.nextAt ? ' at ' + ep.nextAt : '');
+            return esc(s);
+          }
+          return esc(sel.detail || '');
+        })() + '</p>' +
         '<div class="button focusable" id="watch" data-act="watch">' + (sel.streams ? 'Watch channel' : 'Coming soon') + ' <span>→</span></div></div>';
       var main = '<div class="tv-main"><div class="tv-top"><div><p class="kicker">' + esc(cats[state.category].note) + '</p><h2 class="cat-title">' + esc(state.category) +
         '</h2></div><div class="clock"><span class="js-clock">' + clock() + '</span><small>Koh Samui</small></div></div>' +

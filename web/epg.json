@@ -1,0 +1,103 @@
+{
+  "generated": "2026-12-26T16:53:53Z",
+  "source": "dp247/Freeview-EPG (filtered)",
+  "channels": {
+    "BBCOneLondonHD.uk": {
+      "now": "The Sound of Music",
+      "until": "18:15",
+      "desc": "Classic film version of the Rodgers and Hammerstein musical in which a novice nun leaves her convent to accept a position as governess to a large family. [1965]",
+      "next": "BBC News",
+      "nextAt": "18:15"
+    },
+    "BBCTwoHD.uk": {
+      "now": "Final Score",
+      "until": "17:20",
+      "desc": "The latest news and analysis from a packed afternoon of Boxing Day football action.",
+      "next": "Dad's Army: The Love of Three Oranges",
+      "nextAt": "17:20"
+    },
+    "BBCFourHD.uk": {
+      "now": "..programmes start at 7.00pm",
+      "until": "17:30",
+      "next": "..programmes start at 7.00pm",
+      "nextAt": "17:30"
+    },
+    "ITV1London.uk": {
+      "now": "Harry Potter and the Chamber of Secrets",
+      "until": "18:30",
+      "desc": "Fantasy film sequel starring Daniel Radcliffe, 2002. Harry Potter begins his second year at Hogwarts School of Wizardry, but danger is predicted to await him there...",
+      "next": "New: The Masked Singer Christmas Special",
+      "nextAt": "18:30"
+    },
+    "Channel4London.uk": {
+      "now": "Channel 4 News",
+      "until": "16:55",
+      "desc": "Channel 4's flagship news programme. Including the weather.",
+      "next": "Mulan",
+      "nextAt": "16:55"
+    },
+    "E4.uk": {
+      "now": "The Simpsons",
+      "until": "17:00",
+      "desc": "To Cur with Love: Homer loses Santa's Little Helper but doesn't seem to care, until Grampa tells the story of Homer's long-lost childhood pup Bongo.",
+      "next": "The Simpsons",
+      "nextAt": "17:00"
+    },
+    "Film4.uk": {
+      "now": "Goosebumps",
+      "until": "18:50",
+      "desc": "(2015) Riotous comedy. Teenager Zach (Dylan Minnette) moves next door to eccentric writer R.L. Stine (Jack Black). And then the monsters in Stine's books start to escape...",
+      "next": "The Devil Wears Prada",
+      "nextAt": "18:50"
+    },
+    "5.uk": {
+      "now": "The Second Best Exotic Marigold Hotel",
+      "until": "16:55",
+      "desc": "Starring Judi Dench, Dev Patel and Maggie Smith. As the Best Exotic Marigold Hotel only has one remaining vacancy, Sonny pursues his expansionist dream of opening another hotel. (2",
+      "next": "Crocodile Dundee II",
+      "nextAt": "16:55"
+    },
+    "GBNews.uk": {
+      "now": "Nana Akua",
+      "until": "18:00",
+      "desc": "Join Nana Akua for a fun and feisty romp through the news. She'll be getting the inside scoop on the stories that matter to you and she'll be taking on the big debates of the day.",
+      "next": "The Saturday Five Christmas Special",
+      "nextAt": "18:00"
+    },
+    "BBCNews.uk": {
+      "now": "Talking Movies",
+      "until": "17:00",
+      "desc": "Talking Movies looks back at the year's cinematic trends and assesses how the industry has responded to the challenges of artificial intelligence and increased studio consolidation",
+      "next": "BBC News",
+      "nextAt": "17:00"
+    },
+    "AlJazeeraEnglish.qa": {
+      "now": "People and Power",
+      "until": "17:00",
+      "desc": "Forever Chemicals - A Toxic Legacy: Pervasive and permanent, Forever Chemicals have poisoned the planet. We meet those fighting to hold someone to account.",
+      "next": "News Live",
+      "nextAt": "17:00"
+    },
+    "France24English.fr": {
+      "now": "Tete a tete",
+      "until": "17:00",
+      "desc": "An interview with a personality from the world of economics politics culture or diplomacy.",
+      "next": "News",
+      "nextAt": "17:00"
+    },
+    "EuronewsEnglish.fr": {
+      "now": "Made in europe",
+      "until": "17:00",
+      "desc": "'Made in Europe' asks if European firms still lead the world - going inside the factories to find out.",
+      "next": "5 Minutes",
+      "nextAt": "17:00"
+    },
+    "NHKWorldJapan.jp": {
+      "now": "My Street Piano",
+      "until": "17:00",
+      "desc": "In Sendai, Tohoku's largest city, a piano sits along a tree-lined avenue for a jazz festival, where passersby stop to play from the hear.",
+      "next": "NHK Newsline",
+      "nextAt": "17:00"
+    }
+  }
+}

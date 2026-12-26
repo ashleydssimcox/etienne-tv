@@ -49,165 +49,21 @@ var ETIENNE_CONFIG = {
   // TNN 16 and Sky News (YouTube streams) do not play; check them on the Sony.
   // A category with no channels in its list is hidden on the TV.
   channels: {
-    'Thailand': { note: 'Local & national', list: [
-      { name: 'Thai PBS', detail: 'Public service · News & documentary', short: 'TP', streams: [
-        { type: 'hls', url: 'https://thaipbs-live.cdn.byteark.com/live/playlist.m3u8' },
-        { type: 'youtube', channel: 'UC5TOFhyb_LxL2VG_Zenhpzw' } ] },
-      { name: 'MCOT HD', detail: 'News & entertainment', short: 'MC', streams: [
-        { type: 'hls', url: 'https://mcothd-streaming-edge-cdn.mcot.net/tencentmcot/smil:tencentmcot.smil/playlist.m3u8' } ] },
-      { name: 'TNN 16', detail: '24-hour news', short: 'TNN', streams: [{ type: 'youtube', channel: 'UCN-5TkXd9PVabsRecrMSfWg' }] },
-      { name: 'Channel 5', detail: 'News & general', short: '5', streams: [
-        { type: 'hls', url: 'https://nodelive.thaitv5hd.com/hls/tv5hdlive-for-thaitv5hdcom/master.m3u8' } ] },
-      { name: 'Channel 7', detail: 'Drama & entertainment', short: '7', streams: [
-        { type: 'hls', url: 'https://live-cdn.ch7.com/out/v1/eafeb02c55b64a15b278b1e66c7fc776/playlist_10.m3u8' } ] },
-      { name: 'Top News', detail: '24-hour news', short: 'TOP', streams: [
-        { type: 'hls', url: 'https://live.topnews.co.th/hls/topnews_a_720.m3u8' } ] },
-      { name: 'Thai Parliament TV', detail: 'Parliament live', short: 'TPC', streams: [
-        { type: 'hls', url: 'https://tv-live.tpchannel.org/live/tv.m3u8' } ] } ] },
-
-    'News': { note: 'World news', list: [
-      { name: 'BBC News', detail: 'International news · UK', short: 'BBC', streams: [
-        { type: 'hls', url: 'https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/mobile_wifi_main_hd_abr_v2.m3u8' },
-        { type: 'hls', url: 'https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/mobile_wifi_main_sd_abr_v2.m3u8' }
-      ] },
-      { name: 'Al Jazeera English', detail: 'International news · Qatar', short: 'AJ', streams: [
-        { type: 'hls', url: 'https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8' },
-        { type: 'hls', url: 'https://live-hls-apps-aje-v3-fa.getaj.net/AJE/index.m3u8' },
-        { type: 'youtube', channel: 'UCNye-wNBqNL5ZzHSJj3l8Bg' }
-      ] },
-      { name: 'France 24 English', detail: 'International news · France', short: 'F24', streams: [
-        { type: 'hls', url: 'https://france24.lls.pbs.org/index.m3u8' },
-        { type: 'youtube', channel: 'UCQfwfsi5VrQ8yKZ-UWmAEFg' }
-      ] },
-      { name: 'DW News', detail: 'International news · Germany', short: 'DW', streams: [
-        { type: 'hls', url: 'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8' },
-        { type: 'youtube', channel: 'UCknLrEdhRCp1aegoMqRaCZg' }
-      ] },
-      { name: 'Euronews English', detail: 'European news', short: 'EN', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-61de96114757070008d33cae.m3u8' }
-      ] },
-      { name: 'ABC News Live', detail: 'US news', short: 'ABC', streams: [
-        { type: 'hls', url: 'https://abcnews-livestreams.akamaized.net/out/v1/42a9b78d0a1f4b6599bbdfb1ae512bc4/abcn-live-01-cmaf-manifest/abcn-live-01-index.m3u8' }
-      ] },
-      { name: 'ABC News Australia', detail: 'Australian news', short: 'ABCA', streams: [
-        { type: 'hls', url: 'https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8' }
-      ] },
-      { name: 'CBS News 24/7', detail: 'US news', short: 'CBS', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-6350fdd266e9ea0007bedec5.m3u8' }
-      ] },
-      { name: 'CGTN', detail: 'Chinese international news', short: 'CGTN', streams: [
-        { type: 'hls', url: 'https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv/master.m3u8' }
-      ] },
-      { name: 'Al Arabiya English', detail: 'Middle East news', short: 'AA', streams: [
-        { type: 'hls', url: 'https://live.alarabiya.net/alarabiapublish/english/playlist_dvr.m3u8' }
-      ] },
-      { name: 'Bloomberg TV Asia', detail: 'Business news', short: 'BBG', streams: [
-        { type: 'hls', url: 'https://bloomberg.com/media-manifest/streams/asia.m3u8' }
-      ] }
-    ] },
-
-    'Entertainment': { note: 'Series, comedy & variety', list: [
-      { name: 'Pluto Sitcoms', detail: 'Classic sitcoms', short: 'PSIT', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-62f53dc6ee9a0400071dc22b.m3u8' }
-      ] },
-      { name: 'Pluto Classic TV', detail: 'Classic series', short: 'PCLA', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-5d134a74ca91eedee1630faa.m3u8' }
-      ] },
-      { name: 'Pluto Sherlock', detail: 'Sherlock Holmes', short: 'PSHE', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-5dc2c00abfed110009d97243.m3u8' }
-      ] },
-      { name: 'Pluto Crime', detail: 'Crime series', short: 'PCRI', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-5d767790d0438aceb41d03ae.m3u8' }
-      ] },
-      { name: 'Pluto Investigation', detail: 'True investigation', short: 'PINV', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-63808dc806aa4700075f319a.m3u8' }
-      ] },
-      { name: 'Pluto Sci-fi', detail: 'Sci-fi series', short: 'PSCI', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-619247c34a270700077c8415.m3u8' }
-      ] },
-      { name: 'Pluto Animation', detail: 'Animation', short: 'PANI', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-612f761008a9e50007984ba0.m3u8' }
-      ] },
-      { name: 'Pluto Retro Toons', detail: 'Classic cartoons', short: 'PTOON', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-5c5c2b9d8002db3c3e0b1c6d.m3u8' }
-      ] }
-    ] },
-
-    'Lifestyle': { note: 'Travel, food, nature & culture', list: [
-      { name: 'Autentic Travel', detail: 'Travel documentaries', short: 'AUTT', streams: [
-        { type: 'hls', url: 'https://cb0c87cc605942ff9766a4e6744bbadc.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticTravel/playlist.m3u8' }
-      ] },
-      { name: 'Autentic History', detail: 'History documentaries', short: 'AUTH', streams: [
-        { type: 'hls', url: 'https://9e754fa707344ccca6d84955c8fcaf36.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticHistory/playlist.m3u8' }
-      ] },
-      { name: 'Horse & Country', detail: 'Equestrian & rural', short: 'H&C', streams: [
-        { type: 'hls', url: 'https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8' }
-      ] },
-      { name: 'Pluto Food', detail: 'Food & cooking', short: 'PFOOD', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-5ddf930548ff9b00090d5686.m3u8' }
-      ] },
-      { name: 'Pluto Animals', detail: 'Nature', short: 'PANIM', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-5ddf8ea0d000120009bcad83.m3u8' }
-      ] },
-      { name: 'Pluto Britain at War', detail: 'History', short: 'PWAR', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-625e8cb585ef320007806caf.m3u8' }
-      ] },
-      { name: 'Pluto Space', detail: 'Space & science', short: 'PSPC', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-5dbc2f98777f2e0009934ae7.m3u8' }
-      ] },
-      { name: 'NHK World', detail: 'Japan · culture & news', short: 'NHK', streams: [
-        { type: 'hls', url: 'https://media-tyo.hls.nhkworld.jp/hls/wp/live/master.m3u8' },
-        { type: 'youtube', channel: 'UCSPEjw8F2nQDtmUKPFNF7_A' }
-      ] },
-      { name: 'CGTN Documentary', detail: 'Documentaries · China', short: 'CGD', streams: [
-        { type: 'hls', url: 'https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8' }
-      ] }
-    ] },
-
-    'Movies': { note: 'Films & cinema', list: [
-      { name: 'GREAT! movies', detail: 'Movies', short: 'GMOV', streams: [
-        { type: 'hls', url: 'https://amg01753-narrativeentert-greatmovies-samsunguk-7z6eh.amagi.tv/playlist/amg01753-narrativeentert-greatmovies-samsunguk/playlist.m3u8' }
-      ] },
-      { name: 'GREAT! romance', detail: 'Romance movies', short: 'GROM', streams: [
-        { type: 'hls', url: 'https://amg01753-narrativeentert-greatchristmas-samsunguk-8atls.amagi.tv/playlist/amg01753-narrativeentert-greatchristmas-samsunguk/playlist.m3u8' }
-      ] },
-      { name: 'Pluto Movies', detail: 'Movies', short: 'PMOV', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-5ad8d3a31b95267e225e4e09.m3u8' }
-      ] },
-      { name: 'Pluto Cult Films', detail: 'Cult movies', short: 'PCUL', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-5c5c31f2f21b553c1f673fb0.m3u8' }
-      ] },
-      { name: 'Pluto Family Movies', detail: 'Family films', short: 'PFAM', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-5dc3fc6b9133f500099c7d98.m3u8' }
-      ] },
-      { name: 'Pluto Fantasy & Horror', detail: 'Fantasy & horror', short: 'PHOR', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-685041d936c9361b1921c26c.m3u8' }
-      ] },
-      { name: 'Pluto Alien Invasion', detail: 'Sci-fi movies', short: 'PALI', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-6462190b7cb4b1000862dd60.m3u8' }
-      ] }
-    ] },
-
-    'Music': { note: 'Music channels', list: [
-      { name: 'Clubbing TV', detail: 'Electronic & club', short: 'CLUB', streams: [
-        { type: 'hls', url: 'https://a-cdn.klowdtv.com/live3/clubbingtv_720p/playlist.m3u8' }
-      ] }
-    ] },
 
     'Home Use': { note: 'Removed before launch', list: [
       // --- UK main ---
-      { name: 'BBC One', detail: 'General entertainment · UK', short: 'BBC1', streams: [
+      { name: 'BBC One', detail: 'General entertainment · UK', short: 'BBC1', epgId: 'BBCOneLondonHD.uk', streams: [
         { type: 'hls', url: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8' },
         { type: 'hls', url: 'https://vs-hls-push-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_one_london/mobile_wifi_main_hd_abr_v2.m3u8' }
       ] },
-      { name: 'BBC Two', detail: 'General entertainment · UK', short: 'BBC2', streams: [
+      { name: 'BBC Two', detail: 'General entertainment · UK', short: 'BBC2', epgId: 'BBCTwoHD.uk', streams: [
         { type: 'hls', url: 'https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_two/live.livx/playlist.m3u8' },
         { type: 'hls', url: 'https://vs-hls-pushb-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_two_hd/mobile_wifi_main_hd_abr_v2.m3u8' }
       ] },
-      { name: 'BBC Four', detail: 'Culture & documentaries · UK', short: 'BBC4', streams: [
+      { name: 'BBC Four', detail: 'Culture & documentaries · UK', short: 'BBC4', epgId: 'BBCFourHD.uk', streams: [
         { type: 'hls', url: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_four/live.livx/playlist.m3u8' }
       ] },
-      { name: 'ITV1', detail: 'General entertainment · UK', short: 'ITV', streams: [
+      { name: 'ITV1', detail: 'General entertainment · UK', short: 'ITV', epgId: 'ITV1London.uk', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/ITV-1/index.m3u8' }
       ] },
       { name: 'ITV2', detail: 'Entertainment · UK', short: 'ITV2', streams: [
@@ -219,10 +75,19 @@ var ETIENNE_CONFIG = {
       { name: 'ITV4', detail: 'Sport & entertainment · UK', short: 'ITV4', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/ITV-4/index.m3u8' }
       ] },
-      { name: 'Channel 4', detail: 'General entertainment · UK', short: 'C4', streams: [
+      { name: 'Channel 4', detail: 'General entertainment · UK', short: 'C4', epgId: 'Channel4London.uk', streams: [
         { type: 'hls', url: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/channel_4/live.livx/playlist.m3u8' }
       ] },
-      { name: 'GB News', detail: 'News · UK', short: 'GBN', streams: [
+      { name: 'E4', detail: 'Entertainment · UK (Home test)', short: 'E4', epgId: 'E4.uk', streams: [
+        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/E4/index.m3u8' }
+      ] },
+      { name: 'Film4', detail: 'Movies · UK (stream may be offline)', short: 'F4', epgId: 'Film4.uk', streams: [
+        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Film4/index.m3u8' }
+      ] },
+      { name: 'Channel 5', detail: 'General entertainment · UK (Home test)', short: 'C5', epgId: '5.uk', streams: [
+        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Channel-5/index.m3u8' }
+      ] },
+      { name: 'GB News', detail: 'News · UK', short: 'GBN', epgId: 'GBNews.uk', streams: [
         { type: 'hls', url: 'https://amg01076-lightningintern-gbnewsau-samsungau-et7fz.amagi.tv/playlist/amg01076-lightningintern-gbnewsau-samsungau/playlist.m3u8' }
       ] },
       { name: 'CNBC UK', detail: 'Business news · UK', short: 'CNBC', streams: [
@@ -321,7 +186,151 @@ var ETIENNE_CONFIG = {
         { type: 'hls', url: 'https://jmp2.uk/plu-6462190b7cb4b1000862dd60.m3u8' }
       ] }
     ] }
-  },
+  
+    'Thailand': { note: 'Local & national', list: [
+      { name: 'Thai PBS', detail: 'Public service · News & documentary', short: 'TP', streams: [
+        { type: 'hls', url: 'https://thaipbs-live.cdn.byteark.com/live/playlist.m3u8' },
+        { type: 'youtube', channel: 'UC5TOFhyb_LxL2VG_Zenhpzw' } ] },
+      { name: 'MCOT HD', detail: 'News & entertainment', short: 'MC', streams: [
+        { type: 'hls', url: 'https://mcothd-streaming-edge-cdn.mcot.net/tencentmcot/smil:tencentmcot.smil/playlist.m3u8' } ] },
+      { name: 'TNN 16', detail: '24-hour news', short: 'TNN', streams: [{ type: 'youtube', channel: 'UCN-5TkXd9PVabsRecrMSfWg' }] },
+      { name: 'Channel 5', detail: 'News & general', short: '5', streams: [
+        { type: 'hls', url: 'https://nodelive.thaitv5hd.com/hls/tv5hdlive-for-thaitv5hdcom/master.m3u8' } ] },
+      { name: 'Channel 7', detail: 'Drama & entertainment', short: '7', streams: [
+        { type: 'hls', url: 'https://live-cdn.ch7.com/out/v1/eafeb02c55b64a15b278b1e66c7fc776/playlist_10.m3u8' } ] },
+      { name: 'Top News', detail: '24-hour news', short: 'TOP', streams: [
+        { type: 'hls', url: 'https://live.topnews.co.th/hls/topnews_a_720.m3u8' } ] },
+      { name: 'Thai Parliament TV', detail: 'Parliament live', short: 'TPC', streams: [
+        { type: 'hls', url: 'https://tv-live.tpchannel.org/live/tv.m3u8' } ] } ] },
+
+    'News': { note: 'World news', list: [
+      { name: 'BBC News', detail: 'International news · UK', short: 'BBC', epgId: 'BBCNews.uk', streams: [
+        { type: 'hls', url: 'https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/mobile_wifi_main_hd_abr_v2.m3u8' },
+        { type: 'hls', url: 'https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/mobile_wifi_main_sd_abr_v2.m3u8' }
+      ] },
+      { name: 'Al Jazeera English', detail: 'International news · Qatar', short: 'AJ', epgId: 'AlJazeeraEnglish.qa', streams: [
+        { type: 'hls', url: 'https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8' },
+        { type: 'hls', url: 'https://live-hls-apps-aje-v3-fa.getaj.net/AJE/index.m3u8' },
+        { type: 'youtube', channel: 'UCNye-wNBqNL5ZzHSJj3l8Bg' }
+      ] },
+      { name: 'France 24 English', detail: 'International news · France', short: 'F24', epgId: 'France24English.fr', streams: [
+        { type: 'hls', url: 'https://france24.lls.pbs.org/index.m3u8' },
+        { type: 'youtube', channel: 'UCQfwfsi5VrQ8yKZ-UWmAEFg' }
+      ] },
+      { name: 'DW News', detail: 'International news · Germany', short: 'DW', streams: [
+        { type: 'hls', url: 'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8' },
+        { type: 'youtube', channel: 'UCknLrEdhRCp1aegoMqRaCZg' }
+      ] },
+      { name: 'Euronews English', detail: 'European news', short: 'EN', epgId: 'EuronewsEnglish.fr', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-61de96114757070008d33cae.m3u8' }
+      ] },
+      { name: 'ABC News Live', detail: 'US news', short: 'ABC', streams: [
+        { type: 'hls', url: 'https://abcnews-livestreams.akamaized.net/out/v1/42a9b78d0a1f4b6599bbdfb1ae512bc4/abcn-live-01-cmaf-manifest/abcn-live-01-index.m3u8' }
+      ] },
+      { name: 'ABC News Australia', detail: 'Australian news', short: 'ABCA', streams: [
+        { type: 'hls', url: 'https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8' }
+      ] },
+      { name: 'CBS News 24/7', detail: 'US news', short: 'CBS', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-6350fdd266e9ea0007bedec5.m3u8' }
+      ] },
+      { name: 'CGTN', detail: 'Chinese international news', short: 'CGTN', streams: [
+        { type: 'hls', url: 'https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv/master.m3u8' }
+      ] },
+      { name: 'Al Arabiya English', detail: 'Middle East news', short: 'AA', streams: [
+        { type: 'hls', url: 'https://live.alarabiya.net/alarabiapublish/english/playlist_dvr.m3u8' }
+      ] },
+      { name: 'Bloomberg TV Asia', detail: 'Business news', short: 'BBG', streams: [
+        { type: 'hls', url: 'https://bloomberg.com/media-manifest/streams/asia.m3u8' }
+      ] }
+    ] },
+
+    'Entertainment': { note: 'Series, comedy & variety', list: [
+      { name: 'Pluto Sitcoms', detail: 'Classic sitcoms', short: 'PSIT', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-62f53dc6ee9a0400071dc22b.m3u8' }
+      ] },
+      { name: 'Pluto Classic TV', detail: 'Classic series', short: 'PCLA', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-5d134a74ca91eedee1630faa.m3u8' }
+      ] },
+      { name: 'Pluto Sherlock', detail: 'Sherlock Holmes', short: 'PSHE', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-5dc2c00abfed110009d97243.m3u8' }
+      ] },
+      { name: 'Pluto Crime', detail: 'Crime series', short: 'PCRI', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-5d767790d0438aceb41d03ae.m3u8' }
+      ] },
+      { name: 'Pluto Investigation', detail: 'True investigation', short: 'PINV', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-63808dc806aa4700075f319a.m3u8' }
+      ] },
+      { name: 'Pluto Sci-fi', detail: 'Sci-fi series', short: 'PSCI', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-619247c34a270700077c8415.m3u8' }
+      ] },
+      { name: 'Pluto Animation', detail: 'Animation', short: 'PANI', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-612f761008a9e50007984ba0.m3u8' }
+      ] },
+      { name: 'Pluto Retro Toons', detail: 'Classic cartoons', short: 'PTOON', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-5c5c2b9d8002db3c3e0b1c6d.m3u8' }
+      ] }
+    ] },
+
+    'Lifestyle': { note: 'Travel, food, nature & culture', list: [
+      { name: 'Autentic Travel', detail: 'Travel documentaries', short: 'AUTT', streams: [
+        { type: 'hls', url: 'https://cb0c87cc605942ff9766a4e6744bbadc.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticTravel/playlist.m3u8' }
+      ] },
+      { name: 'Autentic History', detail: 'History documentaries', short: 'AUTH', streams: [
+        { type: 'hls', url: 'https://9e754fa707344ccca6d84955c8fcaf36.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticHistory/playlist.m3u8' }
+      ] },
+      { name: 'Horse & Country', detail: 'Equestrian & rural', short: 'H&C', streams: [
+        { type: 'hls', url: 'https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8' }
+      ] },
+      { name: 'Pluto Food', detail: 'Food & cooking', short: 'PFOOD', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-5ddf930548ff9b00090d5686.m3u8' }
+      ] },
+      { name: 'Pluto Animals', detail: 'Nature', short: 'PANIM', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-5ddf8ea0d000120009bcad83.m3u8' }
+      ] },
+      { name: 'Pluto Britain at War', detail: 'History', short: 'PWAR', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-625e8cb585ef320007806caf.m3u8' }
+      ] },
+      { name: 'Pluto Space', detail: 'Space & science', short: 'PSPC', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-5dbc2f98777f2e0009934ae7.m3u8' }
+      ] },
+      { name: 'NHK World', detail: 'Japan · culture & news', short: 'NHK', epgId: 'NHKWorldJapan.jp', streams: [
+        { type: 'hls', url: 'https://media-tyo.hls.nhkworld.jp/hls/wp/live/master.m3u8' },
+        { type: 'youtube', channel: 'UCSPEjw8F2nQDtmUKPFNF7_A' }
+      ] },
+      { name: 'CGTN Documentary', detail: 'Documentaries · China', short: 'CGD', streams: [
+        { type: 'hls', url: 'https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8' }
+      ] }
+    ] },
+
+    'Movies': { note: 'Films & cinema', list: [
+      { name: 'GREAT! movies', detail: 'Movies', short: 'GMOV', streams: [
+        { type: 'hls', url: 'https://amg01753-narrativeentert-greatmovies-samsunguk-7z6eh.amagi.tv/playlist/amg01753-narrativeentert-greatmovies-samsunguk/playlist.m3u8' }
+      ] },
+      { name: 'GREAT! romance', detail: 'Romance movies', short: 'GROM', streams: [
+        { type: 'hls', url: 'https://amg01753-narrativeentert-greatchristmas-samsunguk-8atls.amagi.tv/playlist/amg01753-narrativeentert-greatchristmas-samsunguk/playlist.m3u8' }
+      ] },
+      { name: 'Pluto Movies', detail: 'Movies', short: 'PMOV', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-5ad8d3a31b95267e225e4e09.m3u8' }
+      ] },
+      { name: 'Pluto Cult Films', detail: 'Cult movies', short: 'PCUL', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-5c5c31f2f21b553c1f673fb0.m3u8' }
+      ] },
+      { name: 'Pluto Family Movies', detail: 'Family films', short: 'PFAM', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-5dc3fc6b9133f500099c7d98.m3u8' }
+      ] },
+      { name: 'Pluto Fantasy & Horror', detail: 'Fantasy & horror', short: 'PHOR', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-685041d936c9361b1921c26c.m3u8' }
+      ] },
+      { name: 'Pluto Alien Invasion', detail: 'Sci-fi movies', short: 'PALI', streams: [
+        { type: 'hls', url: 'https://jmp2.uk/plu-6462190b7cb4b1000862dd60.m3u8' }
+      ] }
+    ] },
+
+    'Music': { note: 'Music channels', list: [
+      { name: 'Clubbing TV', detail: 'Electronic & club', short: 'CLUB', streams: [
+        { type: 'hls', url: 'https://a-cdn.klowdtv.com/live3/clubbingtv_720p/playlist.m3u8' }
+      ] }
+    ] },},
 
   // photo: the card picture, a free Unsplash photo downloaded by .github/workflows/fetch-photos.yml.
   // Villa playlists, played on the page from the villa's own tracks (no Spotify, 03-Dec-2026).
