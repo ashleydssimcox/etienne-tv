@@ -64,6 +64,7 @@ var ETIENNE_CONFIG = {
         { type: 'hls', url: 'https://live.topnews.co.th/hls/topnews_a_720.m3u8' } ] },
       { name: 'Thai Parliament TV', detail: 'Parliament live', short: 'TPC', streams: [
         { type: 'hls', url: 'https://tv-live.tpchannel.org/live/tv.m3u8' } ] } ] },
+
     'International': { note: 'World news', list: [
       { name: 'BBC News', detail: 'International news · UK', short: 'BBC', streams: [
         { type: 'hls', url: 'https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/mobile_wifi_main_hd_abr_v2.m3u8' },
@@ -89,7 +90,13 @@ var ETIENNE_CONFIG = {
         { type: 'hls', url: 'http://vg-zeefta.akamaized.net/ptnr-yupptv/title-wion/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/20c3c0d9-0256-43fe-bca6-70fdd490b957/main.m3u8' } ] },
       { name: 'Sky News Arabia', detail: 'International news · Arabic', short: 'SNA', streams: [
         { type: 'hls', url: 'https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8' },
-        { type: 'hls', url: 'https://stream.skynewsarabia.com/ott/ott.m3u8' } ] } ] },
+        { type: 'hls', url: 'https://stream.skynewsarabia.com/ott/ott.m3u8' } ] },
+      { name: 'GB News', detail: 'News · UK', short: 'GBN', streams: [
+        { type: 'hls', url: 'https://amg01076-lightningintern-gbnewsau-samsungau-et7fz.amagi.tv/playlist/amg01076-lightningintern-gbnewsau-samsungau/playlist.m3u8' } ] },
+      { name: 'ABC News', detail: 'News · Australia', short: 'ABC', streams: [
+        { type: 'hls', url: 'https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8' } ] }
+    ] },
+
     'Europe': { note: 'European channels', list: [
       { name: 'Euronews', detail: 'European news · English', short: 'EN', streams: [
         { type: 'hls', url: 'https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8' } ] },
@@ -108,7 +115,9 @@ var ETIENNE_CONFIG = {
       { name: 'France 24 Français', detail: 'International news · French', short: 'F24', streams: [
         { type: 'hls', url: 'https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_2300.m3u8' } ] },
       { name: 'BFM TV', detail: '24-hour news · French', short: 'BFM', streams: [
-        { type: 'hls', url: 'https://live-cdn-stream-euw1.bfmtv.bct.nextradiotv.com/master.m3u8' } ] } ] },
+        { type: 'hls', url: 'https://live-cdn-stream-euw1.bfmtv.bct.nextradiotv.com/master.m3u8' } ] }
+    ] },
+
     'Asia Pacific': { note: 'Regional news', list: [
       { name: 'NHK World', detail: 'International news · Japan', short: 'NHK', streams: [
         { type: 'hls', url: 'https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8' },
@@ -124,29 +133,36 @@ var ETIENNE_CONFIG = {
       { name: 'CGTN Documentary', detail: 'Documentaries · China', short: 'CGD', streams: [
         { type: 'hls', url: 'https://english-livebkali.cgtn.com/live/doccgtn.m3u8' } ] },
       { name: 'Bloomberg Asia', detail: 'Business news · Asia', short: 'BBG', streams: [
-        { type: 'hls', url: 'https://bloomberg.com/media-manifest/streams/asia.m3u8' } ] } ] },
+        { type: 'hls', url: 'https://bloomberg.com/media-manifest/streams/asia.m3u8' } ] }
+    ] },
 
     // ---------------------------------------------------------------------------------------------
-    // YOUR CHANNELS. Fill in the blank slots below, between the double quotes.
-    //   name:   what guests see
-    //   detail: the small line underneath
-    //   short:  2 to 4 letters for the tile
-    //   url:    the stream link, usually ending in .m3u8
-    // A slot with no link stays hidden, so unused slots can be left as they are. To add more slots,
-    // copy the two lines of a blank one. Rename the category by changing 'More channels'.
+    // UK channels – curated from iptv-org (checked Dec 2026). Many UK streams are geo-blocked;
+    // the redge / public mirrors listed first are the ones most likely to work from Thailand.
     // ---------------------------------------------------------------------------------------------
-    'More channels': { note: 'UK entertainment', list: [
+    'UK': { note: 'UK entertainment & news', list: [
       { name: 'BBC One', detail: 'General entertainment · UK', short: 'BBC1', streams: [
         { type: 'hls', url: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8' },
-        { type: 'hls', url: 'https://vs-hls-push-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_one_london/mobile_wifi_main_hd_abr_v2.m3u8' },
-        { type: 'hls', url: 'https://vs-cmaf-push-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_one_london/iptv_hd_abr_v1.mpd' }
+        { type: 'hls', url: 'https://vs-hls-push-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_one_london/mobile_wifi_main_hd_abr_v2.m3u8' }
       ] },
       { name: 'BBC Two', detail: 'General entertainment · UK', short: 'BBC2', streams: [
         { type: 'hls', url: 'https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_two/live.livx/playlist.m3u8' },
         { type: 'hls', url: 'https://vs-hls-pushb-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_two_hd/mobile_wifi_main_hd_abr_v2.m3u8' }
       ] },
+      { name: 'BBC Four', detail: 'Culture & documentaries · UK', short: 'BBC4', streams: [
+        { type: 'hls', url: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_four/live.livx/playlist.m3u8' }
+      ] },
       { name: 'ITV1', detail: 'General entertainment · UK', short: 'ITV', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/ITV-1/index.m3u8' }
+      ] },
+      { name: 'ITV2', detail: 'Entertainment · UK', short: 'ITV2', streams: [
+        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/ITV-2/index.m3u8' }
+      ] },
+      { name: 'ITV3', detail: 'Drama & entertainment · UK', short: 'ITV3', streams: [
+        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/ITV-3/index.m3u8' }
+      ] },
+      { name: 'ITV4', detail: 'Sport & entertainment · UK', short: 'ITV4', streams: [
+        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/ITV-4/index.m3u8' }
       ] },
       { name: 'Channel 4', detail: 'General entertainment · UK', short: 'C4', streams: [
         { type: 'hls', url: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/channel_4/live.livx/playlist.m3u8' }
@@ -154,20 +170,19 @@ var ETIENNE_CONFIG = {
       { name: 'Channel 5', detail: 'General entertainment · UK', short: 'C5', streams: [
         { type: 'hls', url: 'http://193.46.58.239:8080/Channel5/index.m3u8' }
       ] },
-      { name: "", detail: "", short: "", streams: [
-        { type: 'hls', url: "" } ] },
-      { name: "", detail: "", short: "", streams: [
-        { type: 'hls', url: "" } ] },
-      { name: "", detail: "", short: "", streams: [
-        { type: 'hls', url: "" } ] },
-      { name: "", detail: "", short: "", streams: [
-        { type: 'hls', url: "" } ] },
-      { name: "", detail: "", short: "", streams: [
-        { type: 'hls', url: "" } ] },
-      { name: "", detail: "", short: "", streams: [
-        { type: 'hls', url: "" } ] },
-      { name: "", detail: "", short: "", streams: [
-        { type: 'hls', url: "" } ] },
+      { name: 'GB News', detail: 'News · UK', short: 'GBN', streams: [
+        { type: 'hls', url: 'https://amg01076-lightningintern-gbnewsau-samsungau-et7fz.amagi.tv/playlist/amg01076-lightningintern-gbnewsau-samsungau/playlist.m3u8' }
+      ] }
+    ] },
+
+    // Extra blank slots if you want to add more later
+    'More channels': { note: 'Extra slots', list: [
+      { name: "", detail: "", short: "", streams: [ { type: 'hls', url: "" } ] },
+      { name: "", detail: "", short: "", streams: [ { type: 'hls', url: "" } ] },
+      { name: "", detail: "", short: "", streams: [ { type: 'hls', url: "" } ] },
+      { name: "", detail: "", short: "", streams: [ { type: 'hls', url: "" } ] },
+      { name: "", detail: "", short: "", streams: [ { type: 'hls', url: "" } ] },
+      { name: "", detail: "", short: "", streams: [ { type: 'hls', url: "" } ] }
     ].filter(function (c) { return c.streams[0].url; }) }
   },
 
