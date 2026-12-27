@@ -875,10 +875,11 @@
     }
     state.upCount = 0;
     if (state.screen === 'player' && !state.staff) {
-      if (k === K.up || k === 427) zap(-1);
-      else if (k === K.down || k === 428) zap(1);
+      // 427/428 = ChannelUp/Down (Samsung after registerKey); 33/34 = PageUp/Down on some remotes
+      if (k === K.up || k === 427 || k === 33 || k === 101) zap(-1);
+      else if (k === K.down || k === 428 || k === 34 || k === 102) zap(1);
       else if (K.back.indexOf(k) !== -1) back();
-      else if (k === K.enter || k === 10252 || k === 179) { toggleLivePause(); }
+      else if (k === K.enter || k === 10252 || k === 179 || k === 415 || k === 19) { toggleLivePause(); }
       else return;
       e.preventDefault(); return;
     }

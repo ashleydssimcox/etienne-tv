@@ -43,7 +43,9 @@ var Platform = (function () {
 
     registerKeys: function () {
       if (kind !== 'tizen' || !tizen.tvinputdevice) return;
-      try { tizen.tvinputdevice.registerKey('MediaPlayPause'); } catch (e) {}
+      // Without registerKey, Samsung keeps Channel+/− for the tuner and the page never sees them.
+      var extra = ['MediaPlayPause', 'ChannelUp', 'ChannelDown', 'MediaPlay', 'MediaPause', 'MediaTrackPrevious', 'MediaTrackNext'];
+      for (var i = 0; i < extra.length; i++) { try { tizen.tvinputdevice.registerKey(extra[i]); } catch (e) {} }
       for (var n = 0; n <= 9; n++) { try { tizen.tvinputdevice.registerKey(String(n)); } catch (e) {} }
     },
 

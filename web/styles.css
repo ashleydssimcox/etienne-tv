@@ -418,14 +418,26 @@ video.stream { object-fit: cover; }
   border-color: #d6c4a5;
   background: rgba(214,196,165,.2);
 }
+.channels-wide .channel-copy strong {
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -.01em;
+}
 .channels-wide .channel-copy small {
-  font-size: 14px;
+  font-size: 20px;
   letter-spacing: .02em;
+  line-height: 1.35;
   text-transform: none;
-  color: rgba(244,242,237,.72);
+  color: rgba(244,242,237,.82);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 1100px;
+  max-width: 1400px;
   display: block;
+  margin-top: 4px;
+}
+.channels-wide .channel {
+  min-height: 100px;
+  padding-top: 12px;
+  padding-bottom: 12px;
 }
