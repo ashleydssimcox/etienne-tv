@@ -66,13 +66,13 @@ var ETIENNE_CONFIG = {
       { name: 'ITV1', detail: 'General entertainment · UK', short: 'ITV', epgId: 'ITV1London.uk', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/ITV-1/index.m3u8' }
       ] },
-      { name: 'ITV2', detail: 'Entertainment · UK', short: 'ITV2', streams: [
+      { name: 'ITV2', detail: 'Entertainment · UK', short: 'ITV2', epgId: 'ITV2.uk', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/ITV-2/index.m3u8' }
       ] },
-      { name: 'ITV3', detail: 'Drama & entertainment · UK', short: 'ITV3', streams: [
+      { name: 'ITV3', detail: 'Drama & entertainment · UK', short: 'ITV3', epgId: 'ITV3.uk', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/ITV-3/index.m3u8' }
       ] },
-      { name: 'ITV4', detail: 'Sport & entertainment · UK', short: 'ITV4', streams: [
+      { name: 'ITV4', detail: 'Sport & entertainment · UK', short: 'ITV4', epgId: 'ITV4.uk', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/ITV-4/index.m3u8' }
       ] },
       { name: 'Channel 4', detail: 'General entertainment · UK', short: 'C4', epgId: 'Channel4London.uk', streams: [
@@ -81,16 +81,10 @@ var ETIENNE_CONFIG = {
       { name: 'E4', detail: 'Entertainment · UK (Home test)', short: 'E4', epgId: 'E4.uk', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/E4/index.m3u8' }
       ] },
-      { name: 'Film4', detail: 'Movies · UK (stream may be offline)', short: 'F4', epgId: 'Film4.uk', streams: [
-        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Film4/index.m3u8' }
-      ] },
       { name: 'Channel 5', detail: 'General entertainment · UK (Home test)', short: 'C5', epgId: '5.uk', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Channel-5/index.m3u8' }
       ] },
-      { name: 'GB News', detail: 'News · UK', short: 'GBN', epgId: 'GBNews.uk', streams: [
-        { type: 'hls', url: 'https://amg01076-lightningintern-gbnewsau-samsungau-et7fz.amagi.tv/playlist/amg01076-lightningintern-gbnewsau-samsungau/playlist.m3u8' }
-      ] },
-      { name: 'CNBC UK', detail: 'Business news · UK', short: 'CNBC', streams: [
+      { name: 'CNBC UK', detail: 'Business news · UK', short: 'CNBC', epgId: 'CNBCEurope.uk', streams: [
         { type: 'hls', url: 'https://amg01079-nbcuuk-amg01079c2-samsung-gb-1258.playouts.now.amagi.tv/playlist.m3u8' }
       ] },
       { name: 'Comedy Central', detail: 'Comedy · UK', short: 'CC', streams: [

@@ -402,3 +402,30 @@ video.stream { object-fit: cover; }
 .tvx .tv-content { min-height: 0; }
 .tvx .channels { overflow: hidden; min-height: 0; }
 .tvx .channels .channel { -webkit-flex-shrink: 0; flex-shrink: 0; }
+
+
+/* Full-width channel list (no right-hand preview panel) */
+.tv-content-wide { display: -webkit-flex; display: flex; -webkit-flex: 1; flex: 1; min-height: 0; }
+.channels-wide { -webkit-flex: 1; flex: 1; margin-right: 0 !important; width: 100%; max-width: none; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.channels-wide .channel { -webkit-flex: 0 0 auto; flex: 0 0 auto; min-height: 88px; }
+.channels-wide .channel.selected {
+  border-color: rgba(214,196,165,.85);
+  background: rgba(214,196,165,.14);
+  box-shadow: inset 0 0 0 1px rgba(214,196,165,.35);
+}
+.channels-wide .channel.selected.focused,
+.channels-wide .channel.focused {
+  border-color: #d6c4a5;
+  background: rgba(214,196,165,.2);
+}
+.channels-wide .channel-copy small {
+  font-size: 14px;
+  letter-spacing: .02em;
+  text-transform: none;
+  color: rgba(244,242,237,.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 1100px;
+  display: block;
+}

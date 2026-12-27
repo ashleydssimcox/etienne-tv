@@ -10,11 +10,21 @@
     if (!epgCache || !ch || !ch.epgId) return null;
     return epgCache[ch.epgId] || null;
   }
-  function loadEpg() {
-    if (epgCache || epgLoading) return;
+  // One line under the channel name: "Title - until HH:MM | Next: Title - at HH:MM" (Thailand times from epg.json)
+  function epgLine(ch) {
+    var ep = epgFor(ch);
+    if (!ep || !ep.now) return 'No guide information available';
+    var s = ep.now + (ep.until ? ' - until ' + ep.until : '');
+    if (ep.next) s += ' | Next: ' + ep.next + (ep.nextAt ? ' - at ' + ep.nextAt : '');
+    return s;
+  }
+  function loadEpg(force) {
+    if (epgLoading) return;
+    if (epgCache && !force) return;
     epgLoading = true;
     var x = new XMLHttpRequest();
-    x.open('GET', (C.assetBase || '') + 'epg.json', true);
+    // Cache-bust so the TV does not keep last night's guide after GitHub updates epg.json
+    x.open('GET', (C.assetBase || '') + 'epg.json?t=' + new Date().getTime(), true);
     x.onreadystatechange = function () {
       if (x.readyState !== 4) return;
       epgLoading = false;
@@ -22,14 +32,21 @@
         if (x.status >= 200 && x.status < 300) {
           var data = JSON.parse(x.responseText);
           epgCache = (data && data.channels) ? data.channels : data;
-        } else {
+        } else if (!epgCache) {
           epgCache = {};
         }
-      } catch (e) { epgCache = {}; }
-      if (state.screen === 'tv') render();
+      } catch (e) { if (!epgCache) epgCache = {}; }
+      if (state.screen === 'tv') render('tv', focused && focused.id);
+      if (state.screen === 'player') {
+        var b = document.querySelector('.player-banner small');
+        var ch = currentChannel();
+        if (b && ch) b.innerHTML = esc(epgLine(ch)) + ' · OK pause/resume · Up/Down channel · Back guide';
+      }
     };
-    try { x.send(); } catch (e) { epgLoading = false; epgCache = {}; }
+    try { x.send(); } catch (e) { epgLoading = false; if (!epgCache) epgCache = {}; }
   }
+  // Pull a fresh guide every 30 minutes while the app is open
+  setInterval(function () { loadEpg(true); }, 30 * 60 * 1000);
 
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -203,31 +220,18 @@
           '<span class="cat-copy"><strong>' + esc(names[i]) + '</strong><small>' + c.list.length + ' channels</small></span><span class="cat-arrow">›</span></div>';
       }
       rail += '<div class="side-foot"><div class="back home-btn focusable" id="back" data-act="home"><span>←</span>Back to home</div></div></div>';
-      var rows = '<div class="channels">';
+      var rows = '<div class="channels channels-wide">';
       for (var j = 0; j < list.length; j++) {
         var ch = list[j];
-        var ep = epgFor(ch), line = ch.detail || '';
-        if (ep && ep.now) line = 'Now: ' + ep.now + (ep.until ? ' · until ' + ep.until : '');
+        var line = epgLine(ch);
         rows += '<div class="channel focusable' + (j === state.channel ? ' selected' : '') + '" id="ch-' + j + '" data-act="channel" data-arg="' + j + '">' +
           '<span class="mark">' + esc(ch.short || '') + '</span><span class="channel-copy"><strong>' + esc(ch.name) + '</strong><small>' + esc(line) + '</small></span><span class="play">' + (ch.streams ? '▶' : '') + '</span></div>';
       }
       rows += '</div>';
-      var now = '<div class="now"><div class="preview preview-static">' +
-        (sel.logo ? '<img class="preview-logo" src="' + esc(sel.logo) + '" alt="">' : '<span class="preview-mark">' + esc(sel.short || '') + '</span>') + '</div>' +
-        '<p class="kicker">Now selected</p><h2>' + esc(sel.name) + '</h2><p class="now-detail">' + (function () {
-          var ep = epgFor(sel);
-          if (ep && ep.now) {
-            var s = 'Now: ' + ep.now + (ep.until ? ' · until ' + ep.until : '');
-            if (ep.next) s += ' · Next: ' + ep.next + (ep.nextAt ? ' at ' + ep.nextAt : '');
-            return esc(s);
-          }
-          return esc(sel.detail || '');
-        })() + '</p>' +
-        '<div class="button focusable" id="watch" data-act="watch">' + (sel.streams ? 'Watch channel' : 'Coming soon') + ' <span>→</span></div></div>';
       var main = '<div class="tv-main"><div class="tv-top"><div><p class="kicker">' + esc(cats[state.category].note) + '</p><h2 class="cat-title">' + esc(state.category) +
         '</h2></div><div class="clock"><span class="js-clock">' + clock() + '</span><small>Koh Samui</small></div></div>' +
-        '<div class="tv-content">' + rows + now + '</div>' +
-        '<p class="tv-hint"><span class="kbd">◀ ▶</span>Switch between menu and channels<span class="kbd">OK</span>Watch<span class="kbd">BACK</span>Home</p></div>';
+        '<div class="tv-content tv-content-wide">' + rows + '</div>' +
+        '<p class="tv-hint"><span class="kbd">◀ ▶</span>Categories / channels<span class="kbd">OK</span>Watch<span class="kbd">BACK</span>Home</p></div>';
       return '<div class="screen tvx tv-body">' + rail + main + '</div>';
     },
 
@@ -269,8 +273,9 @@
 
     player: function () {
       var ch = currentChannel();
+      var line = epgLine(ch);
       return '<div class="screen player"><div class="player-stream"></div><div class="player-banner"><span class="mark">' + esc(ch.short || '') + '</span>' +
-        '<span><strong>' + esc(ch.name) + '</strong><small>' + esc(ch.detail || '') + ' · Up / Down to change channel · Back for the guide</small></span></div></div>';
+        '<span><strong>' + esc(ch.name) + '</strong><small>' + esc(line) + ' · OK pause/resume · Up/Down channel · Back guide</small></span></div></div>';
     },
 
     // Villa Guide: the Guest Guide as text. Left: its sections. Right: the section, scrolled with Right then Up / Down.
@@ -756,6 +761,23 @@
     var b = document.querySelector('.player-banner');
     clearTimeout(bannerTimer); bannerTimer = setTimeout(function () { if (b) b.className += ' hide'; }, 5000);
   }
+  // Pause / resume the live video (no true rewind on most free streams).
+  function toggleLivePause() {
+    var v = document.querySelector('.player-stream video');
+    if (!v) { toast('Pause is not available on this stream.'); return; }
+    try {
+      if (v.paused) {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+        toast('Playing');
+      } else {
+        v.pause();
+        toast('Paused');
+      }
+    } catch (e) { toast('Pause is not available on this stream.'); }
+    var b = document.querySelector('.player-banner');
+    if (b) { b.className = b.className.replace(/\s?hide/g, ''); clearTimeout(bannerTimer); bannerTimer = setTimeout(function () { if (b) b.className += ' hide'; }, 4000); }
+  }
   // Up / Down in full screen: next or previous channel that has a stream, across all categories.
   function zap(step) {
     var cats = channels(), flat = [], k, i;
@@ -837,8 +859,12 @@
   document.addEventListener('keydown', function (e) {
     var k = e.keyCode, K = Platform.keys;
     if (k === 403) { openStaff(); e.preventDefault(); return; }
-    // Play / pause on the remote controls the villa music from any screen.
-    if (k === 10252 || k === 179) { if (np.pl >= 0) { if (audio.paused) audio.play(); else audio.pause(); } e.preventDefault(); return; }
+    // Play / pause remote: live TV when watching, otherwise villa music.
+    if (k === 10252 || k === 179) {
+      if (state.screen === 'player' && !state.staff) { toggleLivePause(); e.preventDefault(); return; }
+      if (np.pl >= 0) { if (audio.paused) audio.play(); else audio.pause(); }
+      e.preventDefault(); return;
+    }
     // Number buttons on the remote type straight into the PIN box.
     if (state.staff && !state.staff.ok && ((k >= 48 && k <= 57) || (k >= 96 && k <= 105))) {
       pinKey(String(k >= 96 ? k - 96 : k - 48)); e.preventDefault(); return;
@@ -852,7 +878,7 @@
       if (k === K.up || k === 427) zap(-1);
       else if (k === K.down || k === 428) zap(1);
       else if (K.back.indexOf(k) !== -1) back();
-      else if (k === K.enter) { var b = document.querySelector('.player-banner'); if (b) b.className = 'player-banner'; }
+      else if (k === K.enter || k === 10252 || k === 179) { toggleLivePause(); }
       else return;
       e.preventDefault(); return;
     }

@@ -1,103 +1,103 @@
 {
-  "generated": "2026-12-26T16:53:53Z",
+  "generated": "2026-12-27T14:31:19Z",
+  "timezone": "Asia/Bangkok",
   "source": "dp247/Freeview-EPG (filtered)",
   "channels": {
-    "BBCOneLondonHD.uk": {
-      "now": "The Sound of Music",
-      "until": "18:15",
-      "desc": "Classic film version of the Rodgers and Hammerstein musical in which a novice nun leaves her convent to accept a position as governess to a large family. [1965]",
-      "next": "BBC News",
-      "nextAt": "18:15"
-    },
-    "BBCTwoHD.uk": {
-      "now": "Final Score",
-      "until": "17:20",
-      "desc": "The latest news and analysis from a packed afternoon of Boxing Day football action.",
-      "next": "Dad's Army: The Love of Three Oranges",
-      "nextAt": "17:20"
-    },
-    "BBCFourHD.uk": {
-      "now": "..programmes start at 7.00pm",
-      "until": "17:30",
-      "next": "..programmes start at 7.00pm",
-      "nextAt": "17:30"
-    },
-    "ITV1London.uk": {
-      "now": "Harry Potter and the Chamber of Secrets",
-      "until": "18:30",
-      "desc": "Fantasy film sequel starring Daniel Radcliffe, 2002. Harry Potter begins his second year at Hogwarts School of Wizardry, but danger is predicted to await him there...",
-      "next": "New: The Masked Singer Christmas Special",
-      "nextAt": "18:30"
+    "ITV2.uk": {
+      "now": "Peter Pan",
+      "until": "22:20",
+      "next": "FYI Daily",
+      "nextAt": "22:20"
     },
     "Channel4London.uk": {
-      "now": "Channel 4 News",
-      "until": "16:55",
-      "desc": "Channel 4's flagship news programme. Including the weather.",
-      "next": "Mulan",
-      "nextAt": "16:55"
+      "now": "Twister",
+      "until": "22:10",
+      "next": "Channel 4 News",
+      "nextAt": "22:10"
+    },
+    "France24English.fr": {
+      "now": "News",
+      "until": "21:46",
+      "next": "Reporters",
+      "nextAt": "21:46"
     },
     "E4.uk": {
       "now": "The Simpsons",
-      "until": "17:00",
-      "desc": "To Cur with Love: Homer loses Santa's Little Helper but doesn't seem to care, until Grampa tells the story of Homer's long-lost childhood pup Bongo.",
+      "until": "21:55",
       "next": "The Simpsons",
-      "nextAt": "17:00"
-    },
-    "Film4.uk": {
-      "now": "Goosebumps",
-      "until": "18:50",
-      "desc": "(2015) Riotous comedy. Teenager Zach (Dylan Minnette) moves next door to eccentric writer R.L. Stine (Jack Black). And then the monsters in Stine's books start to escape...",
-      "next": "The Devil Wears Prada",
-      "nextAt": "18:50"
-    },
-    "5.uk": {
-      "now": "The Second Best Exotic Marigold Hotel",
-      "until": "16:55",
-      "desc": "Starring Judi Dench, Dev Patel and Maggie Smith. As the Best Exotic Marigold Hotel only has one remaining vacancy, Sonny pursues his expansionist dream of opening another hotel. (2",
-      "next": "Crocodile Dundee II",
-      "nextAt": "16:55"
-    },
-    "GBNews.uk": {
-      "now": "Nana Akua",
-      "until": "18:00",
-      "desc": "Join Nana Akua for a fun and feisty romp through the news. She'll be getting the inside scoop on the stories that matter to you and she'll be taking on the big debates of the day.",
-      "next": "The Saturday Five Christmas Special",
-      "nextAt": "18:00"
-    },
-    "BBCNews.uk": {
-      "now": "Talking Movies",
-      "until": "17:00",
-      "desc": "Talking Movies looks back at the year's cinematic trends and assesses how the industry has responded to the challenges of artificial intelligence and increased studio consolidation",
-      "next": "BBC News",
-      "nextAt": "17:00"
-    },
-    "AlJazeeraEnglish.qa": {
-      "now": "People and Power",
-      "until": "17:00",
-      "desc": "Forever Chemicals - A Toxic Legacy: Pervasive and permanent, Forever Chemicals have poisoned the planet. We meet those fighting to hold someone to account.",
-      "next": "News Live",
-      "nextAt": "17:00"
-    },
-    "France24English.fr": {
-      "now": "Tete a tete",
-      "until": "17:00",
-      "desc": "An interview with a personality from the world of economics politics culture or diplomacy.",
-      "next": "News",
-      "nextAt": "17:00"
+      "nextAt": "21:55"
     },
     "EuronewsEnglish.fr": {
-      "now": "Made in europe",
-      "until": "17:00",
-      "desc": "'Made in Europe' asks if European firms still lead the world - going inside the factories to find out.",
-      "next": "5 Minutes",
-      "nextAt": "17:00"
+      "now": "5 Minutes",
+      "until": "21:35",
+      "next": "The Ring",
+      "nextAt": "21:35"
     },
     "NHKWorldJapan.jp": {
-      "now": "My Street Piano",
-      "until": "17:00",
-      "desc": "In Sendai, Tohoku's largest city, a piano sits along a tree-lined avenue for a jazz festival, where passersby stop to play from the hear.",
-      "next": "NHK Newsline",
-      "nextAt": "17:00"
+      "now": "Cycle Around Japan Highlights",
+      "until": "21:40",
+      "next": "I Love 'Mee'",
+      "nextAt": "21:40"
+    },
+    "5.uk": {
+      "now": "Live Snooker: British Seniors Open",
+      "until": "00:05",
+      "next": "Ant & Dec's 30 Greatest Moments",
+      "nextAt": "00:05"
+    },
+    "BBCOneLondonHD.uk": {
+      "now": "Cracking Job Gromit: Aardman at 50",
+      "until": "22:15",
+      "next": "Wallace & Gromit: The Curse of the Were-Rabbit",
+      "nextAt": "22:15"
+    },
+    "ITV1London.uk": {
+      "now": "Migration",
+      "until": "22:05",
+      "next": "Bullseye Christmas Special",
+      "nextAt": "22:05"
+    },
+    "BBCNews.uk": {
+      "now": "Review 2026: We Remember",
+      "until": "22:00",
+      "next": "BBC News",
+      "nextAt": "22:00"
+    },
+    "ITV3.uk": {
+      "now": "Carry On Cruising",
+      "until": "23:05",
+      "next": "Carry On Matron",
+      "nextAt": "23:05"
+    },
+    "AlJazeeraEnglish.qa": {
+      "now": "Al Jazeera Untangles",
+      "until": "22:00",
+      "next": "Newshour",
+      "nextAt": "22:00"
+    },
+    "BBCTwoHD.uk": {
+      "now": "The Magnificent Seven",
+      "until": "22:15",
+      "next": "The Great Escape",
+      "nextAt": "22:15"
+    },
+    "CNBCEurope.uk": {
+      "now": "Longines FEI Jumping World Cup...",
+      "until": "22:00",
+      "next": "Managing Middle East",
+      "nextAt": "22:00"
+    },
+    "ITV4.uk": {
+      "now": "ITV Racing: Live from Kempton",
+      "until": "23:00",
+      "next": "The Spy Who Loved Me",
+      "nextAt": "23:00"
+    },
+    "BBCFourHD.uk": {
+      "now": "..programmes start at 7.00pm",
+      "until": "00:30",
+      "next": "..programmes start at 7.00pm",
+      "nextAt": "00:30"
     }
   }
 }
