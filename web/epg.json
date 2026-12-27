@@ -1,103 +1,103 @@
 {
-  "generated": "2026-12-27T14:31:19Z",
+  "generated": "2026-12-27T19:42:13Z",
   "timezone": "Asia/Bangkok",
   "source": "dp247/Freeview-EPG (filtered)",
   "channels": {
-    "ITV2.uk": {
-      "now": "Peter Pan",
-      "until": "22:20",
-      "next": "FYI Daily",
-      "nextAt": "22:20"
-    },
-    "Channel4London.uk": {
-      "now": "Twister",
-      "until": "22:10",
-      "next": "Channel 4 News",
-      "nextAt": "22:10"
+    "ITV1London.uk": {
+      "now": "Harry Potter and the Prisoner of Azkaban",
+      "until": "03:00",
+      "next": "Emmerdale",
+      "nextAt": "03:00"
     },
     "France24English.fr": {
       "now": "News",
-      "until": "21:46",
-      "next": "Reporters",
-      "nextAt": "21:46"
-    },
-    "E4.uk": {
-      "now": "The Simpsons",
-      "until": "21:55",
-      "next": "The Simpsons",
-      "nextAt": "21:55"
+      "until": "03:00",
+      "next": "News",
+      "nextAt": "03:00"
     },
     "EuronewsEnglish.fr": {
-      "now": "5 Minutes",
-      "until": "21:35",
-      "next": "The Ring",
-      "nextAt": "21:35"
-    },
-    "NHKWorldJapan.jp": {
-      "now": "Cycle Around Japan Highlights",
-      "until": "21:40",
-      "next": "I Love 'Mee'",
-      "nextAt": "21:40"
-    },
-    "5.uk": {
-      "now": "Live Snooker: British Seniors Open",
-      "until": "00:05",
-      "next": "Ant & Dec's 30 Greatest Moments",
-      "nextAt": "00:05"
-    },
-    "BBCOneLondonHD.uk": {
-      "now": "Cracking Job Gromit: Aardman at 50",
-      "until": "22:15",
-      "next": "Wallace & Gromit: The Curse of the Were-Rabbit",
-      "nextAt": "22:15"
-    },
-    "ITV1London.uk": {
-      "now": "Migration",
-      "until": "22:05",
-      "next": "Bullseye Christmas Special",
-      "nextAt": "22:05"
+      "now": "News",
+      "until": "02:47",
+      "next": "Made in europe",
+      "nextAt": "02:47"
     },
     "BBCNews.uk": {
-      "now": "Review 2026: We Remember",
-      "until": "22:00",
+      "now": "BBC News including Sport",
+      "until": "03:00",
       "next": "BBC News",
-      "nextAt": "22:00"
-    },
-    "ITV3.uk": {
-      "now": "Carry On Cruising",
-      "until": "23:05",
-      "next": "Carry On Matron",
-      "nextAt": "23:05"
-    },
-    "AlJazeeraEnglish.qa": {
-      "now": "Al Jazeera Untangles",
-      "until": "22:00",
-      "next": "Newshour",
-      "nextAt": "22:00"
-    },
-    "BBCTwoHD.uk": {
-      "now": "The Magnificent Seven",
-      "until": "22:15",
-      "next": "The Great Escape",
-      "nextAt": "22:15"
-    },
-    "CNBCEurope.uk": {
-      "now": "Longines FEI Jumping World Cup...",
-      "until": "22:00",
-      "next": "Managing Middle East",
-      "nextAt": "22:00"
-    },
-    "ITV4.uk": {
-      "now": "ITV Racing: Live from Kempton",
-      "until": "23:00",
-      "next": "The Spy Who Loved Me",
-      "nextAt": "23:00"
+      "nextAt": "03:00"
     },
     "BBCFourHD.uk": {
-      "now": "..programmes start at 7.00pm",
-      "until": "00:30",
-      "next": "..programmes start at 7.00pm",
-      "nextAt": "00:30"
+      "now": "Royal Institution Christmas Lectures 2026",
+      "until": "03:00",
+      "next": "All About The Good Life",
+      "nextAt": "03:00"
+    },
+    "5.uk": {
+      "now": "New: World's Strongest Man 2026",
+      "until": "03:00",
+      "next": "New: Agatha Christie's Tommy & Tuppence",
+      "nextAt": "03:00"
+    },
+    "Channel4London.uk": {
+      "now": "Uncharted",
+      "until": "03:00",
+      "next": "Kingdom of the Planet of the Apes",
+      "nextAt": "03:00"
+    },
+    "ITV4.uk": {
+      "now": "Licence to Kill",
+      "until": "04:10",
+      "next": "Casino Royale",
+      "nextAt": "04:10"
+    },
+    "BBCOneLondonHD.uk": {
+      "now": "Antiques Roadshow: Unseen Treasures",
+      "until": "03:00",
+      "next": "Call the Midwife: Sisters in Arms",
+      "nextAt": "03:00"
+    },
+    "E4.uk": {
+      "now": "The Great New Year Bake Off",
+      "until": "04:00",
+      "next": "Gogglebox Festive Special",
+      "nextAt": "04:00"
+    },
+    "NHKWorldJapan.jp": {
+      "now": "Masterpieces performed by NSO 12",
+      "until": "03:00",
+      "next": "NHK Newsline",
+      "nextAt": "03:00"
+    },
+    "ITV2.uk": {
+      "now": "Mission: Impossible - Rogue Nation",
+      "until": "04:00",
+      "next": "The Dark Knight Rises",
+      "nextAt": "04:00"
+    },
+    "ITV3.uk": {
+      "now": "Goodbye, Mr. Chips",
+      "until": "03:00",
+      "next": "Vera",
+      "nextAt": "03:00"
+    },
+    "CNBCEurope.uk": {
+      "now": "American Greed",
+      "until": "03:00",
+      "next": "Executive Decisions",
+      "nextAt": "03:00"
+    },
+    "BBCTwoHD.uk": {
+      "now": "Celebrity Mastermind",
+      "until": "03:00",
+      "next": "Only Connect Christmas Special",
+      "nextAt": "03:00"
+    },
+    "AlJazeeraEnglish.qa": {
+      "now": "Talk to Al Jazeera",
+      "until": "03:00",
+      "next": "Nuked",
+      "nextAt": "03:00"
     }
   }
 }
