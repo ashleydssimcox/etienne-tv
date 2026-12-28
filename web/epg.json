@@ -1,101 +1,101 @@
 {
-  "generated": "2026-12-28T07:27:12Z",
+  "generated": "2026-12-28T13:19:36Z",
   "timezone": "Asia/Bangkok",
-  "note": "until/nextAt and times inside titles are Asia/Bangkok (ICT)",
-  "source": "dp247/Freeview-EPG (filtered)",
+  "note": "ICT times",
+  "source": "dp247/Freeview-EPG",
   "channels": {
-    "BBCOneLondonHD.uk": {
-      "now": "Breakfast",
-      "until": "16:05",
-      "next": "Zog",
-      "nextAt": "16:05"
+    "ITV4.uk": {
+      "now": "Sharpe",
+      "until": "21:15",
+      "next": "Sharpe",
+      "nextAt": "21:15"
     },
-    "EuronewsEnglish.fr": {
-      "now": "Europe Today",
-      "until": "14:30",
-      "next": "Wake Up Europe",
-      "nextAt": "14:30"
+    "NHKWorldJapan.jp": {
+      "now": "The World Heritage Sites in Japan",
+      "until": "20:25",
+      "next": "Japan From Above: Up Close",
+      "nextAt": "20:25"
+    },
+    "CNBCEurope.uk": {
+      "now": "US Squawk Box",
+      "until": "20:30",
+      "next": "US Squawk Box",
+      "nextAt": "20:30"
+    },
+    "5.uk": {
+      "now": "Live Snooker: British Seniors Open Semi-Finals",
+      "until": "00:00",
+      "next": "The TV Rich List 2026: Who...",
+      "nextAt": "00:00"
+    },
+    "ITV3.uk": {
+      "now": "Carry on Laughing",
+      "until": "20:40",
+      "next": "Carry on Laughing",
+      "nextAt": "20:40"
+    },
+    "France24English.fr": {
+      "now": "Revisited",
+      "until": "20:30",
+      "next": "News",
+      "nextAt": "20:30"
+    },
+    "Channel4London.uk": {
+      "now": "Steel Magnolias",
+      "until": "21:20",
+      "next": "Four in a Bed",
+      "nextAt": "21:20"
     },
     "ITV2.uk": {
-      "now": "In for a Penny",
-      "until": "14:35",
-      "next": "In for a Penny",
-      "nextAt": "14:35"
+      "now": "The LEGO Batman Movie",
+      "until": "20:20",
+      "next": "FYI Daily",
+      "nextAt": "20:20"
     },
-    "ITV1London.uk": {
-      "now": "Good Morning Britain",
-      "until": "17:00",
-      "next": "This Morning",
-      "nextAt": "17:00"
+    "BBCTwoHD.uk": {
+      "now": "Festive House of Games",
+      "until": "20:30",
+      "next": "Planet Earth II: A World of Wonder",
+      "nextAt": "20:30"
+    },
+    "EuronewsEnglish.fr": {
+      "now": "Made in europe",
+      "until": "20:20",
+      "next": "Made in europe",
+      "nextAt": "20:20"
+    },
+    "BBCOneLondonHD.uk": {
+      "now": "BBC News at One including BBC London News",
+      "until": "20:30",
+      "next": "Wallace & Gromit: A Grand Day Out",
+      "nextAt": "20:30"
+    },
+    "BBCNews.uk": {
+      "now": "Signed: BBC News",
+      "until": "20:30",
+      "next": "What Happened?",
+      "nextAt": "20:30"
     },
     "BBCFourHD.uk": {
       "now": "Programmes start at 2:00am"
     },
-    "ITV3.uk": {
-      "now": "Agatha Christie's Poirot",
-      "until": "16:05",
-      "next": "The Darling Buds of May",
-      "nextAt": "16:05"
-    },
-    "France24English.fr": {
-      "now": "France In Focus",
-      "until": "14:30",
-      "next": "News",
-      "nextAt": "14:30"
-    },
-    "NHKWorldJapan.jp": {
-      "now": "One in Every Japanese",
-      "until": "14:30",
-      "next": "Seasoning the Seasons",
-      "nextAt": "14:30"
-    },
-    "CNBCEurope.uk": {
-      "now": "Executive Decisions",
-      "until": "14:30",
-      "next": "Executive Decisions",
-      "nextAt": "14:30"
-    },
-    "AlJazeeraEnglish.qa": {
-      "now": "Newshour",
-      "until": "15:00",
-      "next": "News Live",
-      "nextAt": "15:00"
-    },
-    "5.uk": {
-      "now": "Rubble & Crew",
-      "until": "14:35",
-      "next": "Peppa Pig",
-      "nextAt": "14:35"
-    },
-    "BBCNews.uk": {
-      "now": "BBC News",
-      "until": "14:30",
-      "next": "What Happened?",
-      "nextAt": "14:30"
+    "ITV1London.uk": {
+      "now": "ITV Racing Live: Chepstow",
+      "until": "22:50",
+      "next": "ITV Evening News",
+      "nextAt": "22:50"
     },
     "E4.uk": {
-      "now": "Couples Come Dine with Me",
-      "until": "15:00",
-      "next": "Ramsay's Kitchen Nightmares USA",
-      "nextAt": "15:00"
+      "now": "The Simpsons",
+      "until": "20:30",
+      "next": "The Simpsons",
+      "nextAt": "20:30"
     },
-    "Channel4London.uk": {
-      "now": "Everybody Loves Raymond",
-      "until": "14:35",
-      "next": "Everybody Loves Raymond",
-      "nextAt": "14:35"
-    },
-    "ITV4.uk": {
-      "now": "The Persuaders!",
-      "until": "14:45",
-      "next": "Sharpe",
-      "nextAt": "14:45"
-    },
-    "BBCTwoHD.uk": {
-      "now": "Festive House of Games",
-      "until": "14:50",
-      "next": "Clive Myrie's Caribbean Adventure",
-      "nextAt": "14:50"
+    "AlJazeeraEnglish.qa": {
+      "now": "NEWSHOUR: The World Now",
+      "until": "21:00",
+      "next": "News Live",
+      "nextAt": "21:00"
     }
   }
 }

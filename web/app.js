@@ -516,6 +516,8 @@
   // ---------- rendering and focus ----------
   var focused = null;
   function render(screen, focusId) {
+    // Always refresh guide when opening Live TV list
+    if (screen === 'tv') loadEpg(true);
     if (screen !== state.screen) document.getElementById('toast').className = '';
     stopHls();
     state.screen = screen;
@@ -990,6 +992,14 @@
     if (state.staff) return;
     showStart();
     loadGuest();
+    // After TV sleep / app resume: refresh guide and restart live stream so it is not stuck on old content
+    loadEpg(true);
+    if (state.screen === 'player') openPlayer();
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    loadEpg(true);
+    if (state.screen === 'player' && !state.staff) openPlayer();
   });
 
   Platform.registerKeys();

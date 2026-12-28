@@ -81,13 +81,13 @@ var ETIENNE_CONFIG = {
       { name: 'E4', detail: 'Entertainment · UK (Home test)', short: 'E4', epgId: 'E4.uk', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/E4/index.m3u8' }
       ] },
-      { name: 'Channel 5', detail: 'General entertainment · UK (Home test)', short: 'C5', epgId: '5.uk', streams: [
+      { name: 'Channel 5', detail: 'General entertainment · UK (Home test)', short: 'C5', epgId: '5.uk', preferNative: true, streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Channel-5/index.m3u8' }
       ] },
       { name: 'CNBC UK', detail: 'Business news · UK', short: 'CNBC', epgId: 'CNBCEurope.uk', streams: [
         { type: 'hls', url: 'https://amg01079-nbcuuk-amg01079c2-samsung-gb-1258.playouts.now.amagi.tv/playlist.m3u8' }
       ] },
-      { name: 'Comedy Central', detail: 'Comedy · UK', short: 'CC', streams: [
+      { name: 'Comedy Central', detail: 'Comedy · UK', short: 'CC', preferNative: true, streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Comedy-Central-HD/index.m3u8' }
       ] },
       { name: 'MTV', detail: 'Music & entertainment · UK', short: 'MTV', streams: [
@@ -103,8 +103,10 @@ var ETIENNE_CONFIG = {
         { type: 'hls', url: 'https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8' }
       ] },
       // --- Documentaries ---
-      { name: 'Discovery Channel', detail: 'Documentaries · UK', short: 'DISC', streams: [
-        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Discovery-Channel/index.m3u8' }
+      { name: 'Discovery Channel', detail: 'Documentaries · UK', short: 'DISC', preferNative: true, streams: [
+        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Discovery-Channel/index.m3u8' },
+        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Discovery-Science/index.m3u8' },
+        { type: 'hls', url: 'http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8' }
       ] },
       { name: 'Animal Planet', detail: 'Nature · UK', short: 'AP', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Animal-Planet-HD/index.m3u8' }
@@ -129,7 +131,9 @@ var ETIENNE_CONFIG = {
         { type: 'hls', url: 'https://jmp2.uk/plu-685041d936c9361b1921c26c.m3u8' }
       ] },
       { name: 'Pluto Sitcoms', detail: 'Classic sitcoms', short: 'PSIT', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-62f53dc6ee9a0400071dc22b.m3u8' }
+        { type: 'hls', url: 'https://jmp2.uk/plu-633354b63df9700007f6a1b7.m3u8' },
+        { type: 'hls', url: 'https://jmp2.uk/plu-5c2d64ffbdf11b71587184b8.m3u8' },
+        { type: 'hls', url: 'https://jmp2.uk/plu-6132619f9ddaa50007e7dd86.m3u8' }
       ] },
       { name: 'Pluto Classic TV', detail: 'Classic series', short: 'PCLA', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5d134a74ca91eedee1630faa.m3u8' }
@@ -155,9 +159,6 @@ var ETIENNE_CONFIG = {
       { name: 'Pluto Retro Toons', detail: 'Classic cartoons', short: 'PTOON', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5c5c2b9d8002db3c3e0b1c6d.m3u8' }
       ] },
-      { name: 'Pluto Britain at War', detail: 'History', short: 'PWAR', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-625e8cb585ef320007806caf.m3u8' }
-      ] },
       { name: 'Pluto Conspiracy', detail: 'Conspiracy docs', short: 'PCON', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5d4ae94ef1a1bbb350ca41bb.m3u8' }
       ] },
@@ -173,12 +174,6 @@ var ETIENNE_CONFIG = {
       { name: 'Pluto PetrolHeads', detail: 'Cars & motors', short: 'PCAR', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-65a7b0814a10d800085ff2df.m3u8' }
       ] },
-      { name: 'Pluto Tough Jobs', detail: 'Work & reality', short: 'PJOB', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-600acaff5f2d6e000745effb.m3u8' }
-      ] },
-      { name: 'Pluto Alien Invasion', detail: 'Sci-fi movies', short: 'PALI', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-6462190b7cb4b1000862dd60.m3u8' }
-      ] }
     ] },
 
     'Thailand': { note: 'Local & national', list: [
@@ -240,7 +235,9 @@ var ETIENNE_CONFIG = {
 
     'Entertainment': { note: 'Series, comedy & variety', list: [
       { name: 'Pluto Sitcoms', detail: 'Classic sitcoms', short: 'PSIT', streams: [
-        { type: 'hls', url: 'https://jmp2.uk/plu-62f53dc6ee9a0400071dc22b.m3u8' }
+        { type: 'hls', url: 'https://jmp2.uk/plu-633354b63df9700007f6a1b7.m3u8' },
+        { type: 'hls', url: 'https://jmp2.uk/plu-5c2d64ffbdf11b71587184b8.m3u8' },
+        { type: 'hls', url: 'https://jmp2.uk/plu-6132619f9ddaa50007e7dd86.m3u8' }
       ] },
       { name: 'Pluto Classic TV', detail: 'Classic series', short: 'PCLA', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5d134a74ca91eedee1630faa.m3u8' }
