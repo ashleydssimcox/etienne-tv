@@ -404,10 +404,45 @@ video.stream { object-fit: cover; }
 .tvx .channels .channel { -webkit-flex-shrink: 0; flex-shrink: 0; }
 
 
-/* Full-width channel list (no right-hand preview panel) */
-.tv-content-wide { display: -webkit-flex; display: flex; -webkit-flex: 1; flex: 1; min-height: 0; }
-.channels-wide { -webkit-flex: 1; flex: 1; margin-right: 0 !important; width: 100%; max-width: none; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-.channels-wide .channel { -webkit-flex: 0 0 auto; flex: 0 0 auto; min-height: 88px; }
+/* Full-width channel list — absolute scroll pane so old Samsung/Tizen can scroll all rows */
+.tv-content-wide {
+  display: block;
+  -webkit-flex: 1;
+  flex: 1;
+  min-height: 0;
+  height: 0; /* forces flex child to shrink so overflow works on old WebKit */
+  position: relative;
+  overflow: hidden;
+}
+.channels-wide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  margin-right: 0 !important;
+  width: auto;
+  max-width: none;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  -webkit-overflow-scrolling: touch;
+  display: block;
+}
+.channels-wide .channel {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex: none;
+  flex: none;
+  -webkit-box-flex: 0;
+  height: 100px;
+  min-height: 100px;
+  max-height: 100px;
+  margin-top: 0;
+  margin-bottom: 12px;
+  padding: 12px 22px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
 .channels-wide .channel.selected {
   border-color: rgba(214,196,165,.85);
   background: rgba(214,196,165,.14);
@@ -422,6 +457,7 @@ video.stream { object-fit: cover; }
   font-size: 28px;
   font-weight: 400;
   letter-spacing: -.01em;
+  margin-bottom: 4px;
 }
 .channels-wide .channel-copy small {
   font-size: 20px;
@@ -435,9 +471,4 @@ video.stream { object-fit: cover; }
   max-width: 1400px;
   display: block;
   margin-top: 4px;
-}
-.channels-wide .channel {
-  min-height: 100px;
-  padding-top: 12px;
-  padding-bottom: 12px;
 }
