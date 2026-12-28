@@ -46,7 +46,7 @@
     try { x.send(); } catch (e) { epgLoading = false; if (!epgCache) epgCache = {}; }
   }
   // Pull a fresh guide every 30 minutes while the app is open
-  setInterval(function () { loadEpg(true); }, 30 * 60 * 1000);
+  setInterval(function () { loadEpg(true); }, 15 * 60 * 1000);
 
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -562,6 +562,29 @@
   function centre(r) { return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
   function move(dir) {
     if (!focused) { focus(first()); return; }
+    // Live TV channel list: stay on first/last row; only Left leaves the list (to categories).
+    if (state.screen === 'tv' && !state.staff && focused.getAttribute('data-act') === 'channel') {
+      var idx = +focused.getAttribute('data-arg');
+      if (dir === 'down') {
+        var nch = document.getElementById('ch-' + (idx + 1));
+        if (nch) focus(nch); // else stay on last channel
+        return true;
+      }
+      if (dir === 'up') {
+        var pch = document.getElementById('ch-' + (idx - 1));
+        if (pch) focus(pch); // else stay on first channel
+        return true;
+      }
+      if (dir === 'left') {
+        var cats = document.querySelectorAll('.cat.focusable');
+        for (var ci = 0; ci < cats.length; ci++) {
+          if (/(^| )active( |$)/.test(cats[ci].className)) { focus(cats[ci]); return true; }
+        }
+        if (cats[0]) focus(cats[0]);
+        return true;
+      }
+      if (dir === 'right') return true;
+    }
     if (dir === 'right' && focused.getAttribute('data-act') === 'cat') { var c0 = document.getElementById('ch-0'); if (c0) { focus(c0); return true; } }
     // Dining: Right from a menu goes into a long menu; inside it Up / Down scroll and Left goes back to the menu.
     if ((state.screen === 'dining' || state.screen === 'guide') && !state.staff) {

@@ -1,9 +1,9 @@
-# Rebuilds web/epg.json several times a day so Live TV shows current programmes (Thailand time).
+# Rebuilds web/epg.json often so Live TV shows current programmes (Thailand / ICT time).
 name: Update EPG guide
 on:
   schedule:
-    # Every 3 hours (UTC)
-    - cron: '15 */3 * * *'
+    # Every hour at :20 UTC
+    - cron: '20 * * * *'
   workflow_dispatch:
 permissions:
   contents: write

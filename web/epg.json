@@ -1,103 +1,103 @@
 {
-  "generated": "2026-12-28T01:00:20Z",
+  "generated": "2026-12-28T07:22:56Z",
   "timezone": "Asia/Bangkok",
   "source": "dp247/Freeview-EPG (filtered)",
   "channels": {
-    "NHKWorldJapan.jp": {
-      "now": "NHK Newsline",
-      "until": "08:10",
-      "next": "The Seasons of Yamato",
-      "nextAt": "08:10"
+    "BBCTwoHD.uk": {
+      "now": "Festive House of Games",
+      "until": "14:50",
+      "next": "Clive Myrie's Caribbean Adventure",
+      "nextAt": "14:50"
+    },
+    "EuronewsEnglish.fr": {
+      "now": "Europe Today",
+      "until": "14:30",
+      "next": "Wake Up Europe",
+      "nextAt": "14:30"
+    },
+    "ITV4.uk": {
+      "now": "The Persuaders!",
+      "until": "14:45",
+      "next": "Sharpe",
+      "nextAt": "14:45"
+    },
+    "E4.uk": {
+      "now": "Couples Come Dine with Me",
+      "until": "15:00",
+      "next": "Ramsay's Kitchen Nightmares USA",
+      "nextAt": "15:00"
     },
     "BBCNews.uk": {
       "now": "BBC News",
-      "until": "08:30",
-      "next": "The President's Path",
-      "nextAt": "08:30"
+      "until": "14:30",
+      "next": "What Happened?",
+      "nextAt": "14:30"
+    },
+    "NHKWorldJapan.jp": {
+      "now": "NHK World-Japan Special Programme",
+      "until": "14:23",
+      "next": "One in Every Japanese",
+      "nextAt": "14:23"
     },
     "ITV3.uk": {
-      "now": "Midsomer Murders",
-      "until": "08:55",
-      "next": "Agatha Christie's Poirot",
-      "nextAt": "08:55"
-    },
-    "ITV2.uk": {
-      "now": "Family Guy",
-      "until": "08:15",
-      "next": "American Dad!",
-      "nextAt": "08:15"
-    },
-    "CNBCEurope.uk": {
-      "now": "Squawk Box Asia",
-      "until": "08:30",
-      "next": "Squawk Box Asia",
-      "nextAt": "08:30"
-    },
-    "BBCFourHD.uk": {
-      "now": "Kiss Me, Kate",
-      "until": "09:10",
-      "next": "Who Do You Think You Are?",
-      "nextAt": "09:10"
-    },
-    "EuronewsEnglish.fr": {
-      "now": "The European Debrief",
-      "until": "08:12",
-      "next": "The Ring",
-      "nextAt": "08:12"
+      "now": "Agatha Christie's Poirot",
+      "until": "16:05",
+      "next": "The Darling Buds of May",
+      "nextAt": "16:05"
     },
     "AlJazeeraEnglish.qa": {
-      "now": "Witness",
-      "until": "09:00",
-      "next": "Newshour",
-      "nextAt": "09:00"
-    },
-    "France24English.fr": {
-      "now": "News",
-      "until": "08:15",
-      "next": "The 51 Percent",
-      "nextAt": "08:15"
-    },
-    "5.uk": {
-      "now": "Must Have Ideas",
-      "until": "10:00",
-      "next": "The Yorkshire Vet",
-      "nextAt": "10:00"
-    },
-    "ITV4.uk": {
-      "now": "FYI Daily",
-      "until": "08:05",
-      "next": "The Gentlemen",
-      "nextAt": "08:05"
-    },
-    "E4.uk": {
-      "now": "The IT Crowd",
-      "until": "08:10",
-      "next": "Celebrity Gogglebox",
-      "nextAt": "08:10"
-    },
-    "ITV1London.uk": {
-      "now": "Shop on TV",
-      "until": "10:00",
-      "next": "Accidental Tourist",
-      "nextAt": "10:00"
+      "now": "Newshour",
+      "until": "15:00",
+      "next": "News Live",
+      "nextAt": "15:00"
     },
     "Channel4London.uk": {
-      "now": "First Dates at Christmas",
-      "until": "08:45",
-      "next": "Bill Bailey: Larks in Transit",
-      "nextAt": "08:45"
+      "now": "Everybody Loves Raymond",
+      "until": "14:35",
+      "next": "Everybody Loves Raymond",
+      "nextAt": "14:35"
     },
-    "BBCTwoHD.uk": {
-      "now": "The Elephant Man",
-      "until": "09:30",
-      "next": "Nosferatu",
-      "nextAt": "09:30"
+    "France24English.fr": {
+      "now": "France In Focus",
+      "until": "14:30",
+      "next": "News",
+      "nextAt": "14:30"
+    },
+    "BBCFourHD.uk": {
+      "now": "..programmes start at 7.00pm",
+      "until": "18:30",
+      "next": "..programmes start at 7.00pm",
+      "nextAt": "18:30"
+    },
+    "ITV2.uk": {
+      "now": "In for a Penny",
+      "until": "14:35",
+      "next": "In for a Penny",
+      "nextAt": "14:35"
+    },
+    "ITV1London.uk": {
+      "now": "Good Morning Britain",
+      "until": "17:00",
+      "next": "This Morning",
+      "nextAt": "17:00"
+    },
+    "CNBCEurope.uk": {
+      "now": "Executive Decisions",
+      "until": "14:30",
+      "next": "Executive Decisions",
+      "nextAt": "14:30"
     },
     "BBCOneLondonHD.uk": {
-      "now": "The Good, the Bad and the Ugly",
-      "until": "09:15",
-      "next": "Weather for the Week Ahead",
-      "nextAt": "09:15"
+      "now": "Breakfast",
+      "until": "16:05",
+      "next": "Zog",
+      "nextAt": "16:05"
+    },
+    "5.uk": {
+      "now": "PAW Patrol",
+      "until": "14:25",
+      "next": "Rubble & Crew",
+      "nextAt": "14:25"
     }
   }
 }
