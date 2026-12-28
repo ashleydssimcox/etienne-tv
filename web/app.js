@@ -533,10 +533,10 @@
       body.setAttribute('data-col', act0 === 'cat' || act0 === 'menu' || act0 === 'home' ? 'cats' : 'channels');
     }
     // Live TV: a long channel list scrolls so the focused channel stays in view.
-    if (/(^| )channel( |$)/.test(el.className) && el.parentNode && el.parentNode.className === 'channels') {
+    if (/(^| )channel( |$)/.test(el.className) && el.parentNode && /(^| )channels( |$)/.test(el.parentNode.className)) {
       var cl = el.parentNode, top = el.offsetTop - cl.offsetTop, bottom = top + el.offsetHeight;
-      if (top < cl.scrollTop) cl.scrollTop = top;
-      else if (bottom > cl.scrollTop + cl.clientHeight) cl.scrollTop = bottom - cl.clientHeight;
+      if (top < cl.scrollTop + 20) cl.scrollTop = Math.max(0, top - 20);
+      else if (bottom > cl.scrollTop + cl.clientHeight - 20) cl.scrollTop = bottom - cl.clientHeight + 20;
     }
     // Live TV: moving onto a channel updates "Now selected"; onto a category switches the list.
     if (state.screen === 'tv' && !state.staff) {
