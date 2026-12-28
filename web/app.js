@@ -17,10 +17,10 @@
     var title = String(ep.now).replace(/^\.+/, '').replace(/\s+/g, ' ').trim();
     // BBC Four-style placeholders: only show when programmes start, not until/next noise
     if (/programmes?\s+start/i.test(title)) return title;
-    var s = title + (ep.until ? ' - until ' + ep.until : '');
+    var s = title + (ep.until ? ' until ' + ep.until : '');
     if (ep.next) {
       var nt = String(ep.next).replace(/^\.+/, '').replace(/\s+/g, ' ').trim();
-      if (!/programmes?\s+start/i.test(nt)) s += ' | Next: ' + nt + (ep.nextAt ? ' - at ' + ep.nextAt : '');
+      if (!/programmes?\s+start/i.test(nt)) s += ' | Next: ' + nt + (ep.nextAt ? ' at ' + ep.nextAt : '');
     }
     return s;
   }
@@ -46,7 +46,7 @@
       if (state.screen === 'player') {
         var b = document.querySelector('.player-banner small');
         var ch = currentChannel();
-        if (b && ch) b.innerHTML = esc(epgLine(ch)) + ' · OK pause/resume · Up/Down channel · Back guide';
+        if (b && ch) b.innerHTML = esc(epgLine(ch)) + ' · OK pause · Up/Down or CH+/− change channel · Back guide';
       }
     };
     try { x.send(); } catch (e) { epgLoading = false; if (!epgCache) epgCache = {}; }
@@ -102,8 +102,11 @@
     var plan = [];
     for (var k = 0; k < ch.streams.length; k++) {
       var st0 = ch.streams[k];
-      if (st0.type === 'hls') { plan.push({ s: st0, how: 'hls.js' }); plan.push({ s: st0, how: 'tv' }); }
-      else plan.push({ s: st0, how: 'youtube' });
+      if (st0.type === 'hls') {
+        // Some feeds (e.g. ITV2 1080p) play audio-only in hls.js on Samsung — try the TV player first.
+        if (ch.preferNative) { plan.push({ s: st0, how: 'tv' }); plan.push({ s: st0, how: 'hls.js' }); }
+        else { plan.push({ s: st0, how: 'hls.js' }); plan.push({ s: st0, how: 'tv' }); }
+      } else plan.push({ s: st0, how: 'youtube' });
     }
     var i = 0;
     // What each stream attempt did goes to the console only (the red test box was removed 24-Dec-2026).
@@ -281,7 +284,7 @@
       var ch = currentChannel();
       var line = epgLine(ch);
       return '<div class="screen player"><div class="player-stream"></div><div class="player-banner"><span class="mark">' + esc(ch.short || '') + '</span>' +
-        '<span><strong>' + esc(ch.name) + '</strong><small>' + esc(line) + ' · OK pause/resume · Up/Down channel · Back guide</small></span></div></div>';
+        '<span><strong>' + esc(ch.name) + '</strong><small>' + esc(line) + ' · OK pause · Up/Down or CH+/− change channel · Back guide</small></span></div></div>';
     },
 
     // Villa Guide: the Guest Guide as text. Left: its sections. Right: the section, scrolled with Right then Up / Down.
@@ -811,9 +814,13 @@
   function zap(step) {
     var cats = channels(), flat = [], k, i;
     for (k in cats) if (cats.hasOwnProperty(k)) for (i = 0; i < cats[k].list.length; i++) if (cats[k].list[i].streams) flat.push([k, i]);
+    if (!flat.length) return;
     for (i = 0; i < flat.length; i++) if (flat[i][0] === state.category && flat[i][1] === state.channel) break;
+    if (i >= flat.length) i = 0;
     var n = flat[(i + step + flat.length) % flat.length];
     state.category = n[0]; state.channel = n[1];
+    var ch = cats[state.category].list[state.channel];
+    if (ch) toast(ch.name);
     openPlayer();
   }
   function indexOfTile(screen) { for (var i = 0; i < C.homeTiles.length; i++) if (C.homeTiles[i].screen === screen) return i; return 0; }
@@ -904,9 +911,9 @@
     }
     state.upCount = 0;
     if (state.screen === 'player' && !state.staff) {
-      // 427/428 = ChannelUp/Down (Samsung after registerKey); 33/34 = PageUp/Down on some remotes
-      if (k === K.up || k === 427 || k === 33 || k === 101) zap(-1);
-      else if (k === K.down || k === 428 || k === 34 || k === 102) zap(1);
+      // Channel change: arrows, CH+/− (427/428 after Samsung registerKey), PageUp/Down, Left/Right
+      if (k === K.up || k === K.left || k === 427 || k === 33 || k === 101 || k === 104 || k === 166) { zap(-1); }
+      else if (k === K.down || k === K.right || k === 428 || k === 34 || k === 102 || k === 105 || k === 167) { zap(1); }
       else if (K.back.indexOf(k) !== -1) back();
       else if (k === K.enter || k === 10252 || k === 179 || k === 415 || k === 19) { toggleLivePause(); }
       else return;

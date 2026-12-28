@@ -42,11 +42,21 @@ var Platform = (function () {
     keys: { left: 37, up: 38, right: 39, down: 40, enter: 13, back: [10009, 8, 27, 461] },
 
     registerKeys: function () {
-      if (kind !== 'tizen' || !tizen.tvinputdevice) return;
-      // Without registerKey, Samsung keeps Channel+/− for the tuner and the page never sees them.
-      var extra = ['MediaPlayPause', 'ChannelUp', 'ChannelDown', 'MediaPlay', 'MediaPause', 'MediaTrackPrevious', 'MediaTrackNext'];
-      for (var i = 0; i < extra.length; i++) { try { tizen.tvinputdevice.registerKey(extra[i]); } catch (e) {} }
-      for (var n = 0; n <= 9; n++) { try { tizen.tvinputdevice.registerKey(String(n)); } catch (e) {} }
+      // Use tizen API whenever it exists (real Tizen app or hybrid), not only when kind === tizen.
+      var tv = (window.tizen && window.tizen.tvinputdevice) ? window.tizen.tvinputdevice : null;
+      if (!tv) return;
+      // Without registerKey, Samsung keeps Channel+/− for the tuner and the web app never receives them.
+      var extra = [
+        'MediaPlayPause', 'MediaPlay', 'MediaPause', 'MediaStop',
+        'ChannelUp', 'ChannelDown',
+        'MediaTrackPrevious', 'MediaTrackNext',
+        'ColorF0Red', 'ColorF1Green', 'ColorF2Yellow', 'ColorF3Blue'
+      ];
+      for (var i = 0; i < extra.length; i++) {
+        try { tv.registerKey(extra[i]); } catch (e) {}
+        try { if (tv.registerKeyBatch) tv.registerKeyBatch([extra[i]]); } catch (e2) {}
+      }
+      for (var n = 0; n <= 9; n++) { try { tv.registerKey(String(n)); } catch (e) {} }
     },
 
     // Opens a streaming app. done(true) when it opened.

@@ -63,16 +63,16 @@ var ETIENNE_CONFIG = {
       { name: 'BBC Four', detail: 'Culture & documentaries · UK', short: 'BBC4', epgId: 'BBCFourHD.uk', streams: [
         { type: 'hls', url: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_four/live.livx/playlist.m3u8' }
       ] },
-      { name: 'ITV1', detail: 'General entertainment · UK', short: 'ITV', epgId: 'ITV1London.uk', streams: [
+      { name: 'ITV1', detail: 'General entertainment · UK', short: 'ITV', epgId: 'ITV1London.uk', preferNative: true, streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/ITV-1/index.m3u8' }
       ] },
-      { name: 'ITV2', detail: 'Entertainment · UK', short: 'ITV2', epgId: 'ITV2.uk', streams: [
+      { name: 'ITV2', detail: 'Entertainment · UK', short: 'ITV2', epgId: 'ITV2.uk', preferNative: true, streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/ITV-2/index.m3u8' }
       ] },
-      { name: 'ITV3', detail: 'Drama & entertainment · UK', short: 'ITV3', epgId: 'ITV3.uk', streams: [
+      { name: 'ITV3', detail: 'Drama & entertainment · UK', short: 'ITV3', epgId: 'ITV3.uk', preferNative: true, streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/ITV-3/index.m3u8' }
       ] },
-      { name: 'ITV4', detail: 'Sport & entertainment · UK', short: 'ITV4', epgId: 'ITV4.uk', streams: [
+      { name: 'ITV4', detail: 'Sport & entertainment · UK', short: 'ITV4', epgId: 'ITV4.uk', preferNative: true, streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/ITV-4/index.m3u8' }
       ] },
       { name: 'Channel 4', detail: 'General entertainment · UK', short: 'C4', epgId: 'Channel4London.uk', streams: [
