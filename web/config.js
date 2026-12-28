@@ -78,7 +78,7 @@ var ETIENNE_CONFIG = {
       { name: 'Channel 4', detail: 'General entertainment · UK', short: 'C4', epgId: 'Channel4London.uk', streams: [
         { type: 'hls', url: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/channel_4/live.livx/playlist.m3u8' }
       ] },
-      { name: 'E4', detail: 'Entertainment · UK (Home test)', short: 'E4', epgId: 'E4.uk', streams: [
+      { name: 'E4', detail: 'Entertainment · UK (Home test)', short: 'E4', epgId: 'E4.uk', preferNative: true, streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/E4/index.m3u8' }
       ] },
       { name: 'Channel 5', detail: 'General entertainment · UK (Home test)', short: 'C5', epgId: '5.uk', preferNative: true, streams: [
