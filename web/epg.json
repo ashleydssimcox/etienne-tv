@@ -1,103 +1,103 @@
 {
-  "generated": "2026-12-27T19:42:13Z",
+  "generated": "2026-12-28T01:00:20Z",
   "timezone": "Asia/Bangkok",
   "source": "dp247/Freeview-EPG (filtered)",
   "channels": {
-    "ITV1London.uk": {
-      "now": "Harry Potter and the Prisoner of Azkaban",
-      "until": "03:00",
-      "next": "Emmerdale",
-      "nextAt": "03:00"
+    "NHKWorldJapan.jp": {
+      "now": "NHK Newsline",
+      "until": "08:10",
+      "next": "The Seasons of Yamato",
+      "nextAt": "08:10"
+    },
+    "BBCNews.uk": {
+      "now": "BBC News",
+      "until": "08:30",
+      "next": "The President's Path",
+      "nextAt": "08:30"
+    },
+    "ITV3.uk": {
+      "now": "Midsomer Murders",
+      "until": "08:55",
+      "next": "Agatha Christie's Poirot",
+      "nextAt": "08:55"
+    },
+    "ITV2.uk": {
+      "now": "Family Guy",
+      "until": "08:15",
+      "next": "American Dad!",
+      "nextAt": "08:15"
+    },
+    "CNBCEurope.uk": {
+      "now": "Squawk Box Asia",
+      "until": "08:30",
+      "next": "Squawk Box Asia",
+      "nextAt": "08:30"
+    },
+    "BBCFourHD.uk": {
+      "now": "Kiss Me, Kate",
+      "until": "09:10",
+      "next": "Who Do You Think You Are?",
+      "nextAt": "09:10"
+    },
+    "EuronewsEnglish.fr": {
+      "now": "The European Debrief",
+      "until": "08:12",
+      "next": "The Ring",
+      "nextAt": "08:12"
+    },
+    "AlJazeeraEnglish.qa": {
+      "now": "Witness",
+      "until": "09:00",
+      "next": "Newshour",
+      "nextAt": "09:00"
     },
     "France24English.fr": {
       "now": "News",
-      "until": "03:00",
-      "next": "News",
-      "nextAt": "03:00"
-    },
-    "EuronewsEnglish.fr": {
-      "now": "News",
-      "until": "02:47",
-      "next": "Made in europe",
-      "nextAt": "02:47"
-    },
-    "BBCNews.uk": {
-      "now": "BBC News including Sport",
-      "until": "03:00",
-      "next": "BBC News",
-      "nextAt": "03:00"
-    },
-    "BBCFourHD.uk": {
-      "now": "Royal Institution Christmas Lectures 2026",
-      "until": "03:00",
-      "next": "All About The Good Life",
-      "nextAt": "03:00"
+      "until": "08:15",
+      "next": "The 51 Percent",
+      "nextAt": "08:15"
     },
     "5.uk": {
-      "now": "New: World's Strongest Man 2026",
-      "until": "03:00",
-      "next": "New: Agatha Christie's Tommy & Tuppence",
-      "nextAt": "03:00"
-    },
-    "Channel4London.uk": {
-      "now": "Uncharted",
-      "until": "03:00",
-      "next": "Kingdom of the Planet of the Apes",
-      "nextAt": "03:00"
+      "now": "Must Have Ideas",
+      "until": "10:00",
+      "next": "The Yorkshire Vet",
+      "nextAt": "10:00"
     },
     "ITV4.uk": {
-      "now": "Licence to Kill",
-      "until": "04:10",
-      "next": "Casino Royale",
-      "nextAt": "04:10"
-    },
-    "BBCOneLondonHD.uk": {
-      "now": "Antiques Roadshow: Unseen Treasures",
-      "until": "03:00",
-      "next": "Call the Midwife: Sisters in Arms",
-      "nextAt": "03:00"
+      "now": "FYI Daily",
+      "until": "08:05",
+      "next": "The Gentlemen",
+      "nextAt": "08:05"
     },
     "E4.uk": {
-      "now": "The Great New Year Bake Off",
-      "until": "04:00",
-      "next": "Gogglebox Festive Special",
-      "nextAt": "04:00"
+      "now": "The IT Crowd",
+      "until": "08:10",
+      "next": "Celebrity Gogglebox",
+      "nextAt": "08:10"
     },
-    "NHKWorldJapan.jp": {
-      "now": "Masterpieces performed by NSO 12",
-      "until": "03:00",
-      "next": "NHK Newsline",
-      "nextAt": "03:00"
+    "ITV1London.uk": {
+      "now": "Shop on TV",
+      "until": "10:00",
+      "next": "Accidental Tourist",
+      "nextAt": "10:00"
     },
-    "ITV2.uk": {
-      "now": "Mission: Impossible - Rogue Nation",
-      "until": "04:00",
-      "next": "The Dark Knight Rises",
-      "nextAt": "04:00"
-    },
-    "ITV3.uk": {
-      "now": "Goodbye, Mr. Chips",
-      "until": "03:00",
-      "next": "Vera",
-      "nextAt": "03:00"
-    },
-    "CNBCEurope.uk": {
-      "now": "American Greed",
-      "until": "03:00",
-      "next": "Executive Decisions",
-      "nextAt": "03:00"
+    "Channel4London.uk": {
+      "now": "First Dates at Christmas",
+      "until": "08:45",
+      "next": "Bill Bailey: Larks in Transit",
+      "nextAt": "08:45"
     },
     "BBCTwoHD.uk": {
-      "now": "Celebrity Mastermind",
-      "until": "03:00",
-      "next": "Only Connect Christmas Special",
-      "nextAt": "03:00"
+      "now": "The Elephant Man",
+      "until": "09:30",
+      "next": "Nosferatu",
+      "nextAt": "09:30"
     },
-    "AlJazeeraEnglish.qa": {
-      "now": "Talk to Al Jazeera",
-      "until": "03:00",
-      "next": "Nuked",
-      "nextAt": "03:00"
+    "BBCOneLondonHD.uk": {
+      "now": "The Good, the Bad and the Ugly",
+      "until": "09:15",
+      "next": "Weather for the Week Ahead",
+      "nextAt": "09:15"
     }
   }
 }
