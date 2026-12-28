@@ -1,6 +1,7 @@
 {
-  "generated": "2026-12-28T07:22:56Z",
+  "generated": "2026-12-28T07:24:54Z",
   "timezone": "Asia/Bangkok",
+  "note": "until/nextAt and times inside titles are Asia/Bangkok (ICT)",
   "source": "dp247/Freeview-EPG (filtered)",
   "channels": {
     "BBCTwoHD.uk": {
@@ -9,77 +10,17 @@
       "next": "Clive Myrie's Caribbean Adventure",
       "nextAt": "14:50"
     },
-    "EuronewsEnglish.fr": {
-      "now": "Europe Today",
-      "until": "14:30",
-      "next": "Wake Up Europe",
-      "nextAt": "14:30"
-    },
-    "ITV4.uk": {
-      "now": "The Persuaders!",
-      "until": "14:45",
-      "next": "Sharpe",
-      "nextAt": "14:45"
-    },
-    "E4.uk": {
-      "now": "Couples Come Dine with Me",
-      "until": "15:00",
-      "next": "Ramsay's Kitchen Nightmares USA",
-      "nextAt": "15:00"
-    },
     "BBCNews.uk": {
       "now": "BBC News",
       "until": "14:30",
       "next": "What Happened?",
       "nextAt": "14:30"
     },
-    "NHKWorldJapan.jp": {
-      "now": "NHK World-Japan Special Programme",
-      "until": "14:23",
-      "next": "One in Every Japanese",
-      "nextAt": "14:23"
-    },
-    "ITV3.uk": {
-      "now": "Agatha Christie's Poirot",
-      "until": "16:05",
-      "next": "The Darling Buds of May",
-      "nextAt": "16:05"
-    },
-    "AlJazeeraEnglish.qa": {
-      "now": "Newshour",
-      "until": "15:00",
-      "next": "News Live",
-      "nextAt": "15:00"
-    },
-    "Channel4London.uk": {
-      "now": "Everybody Loves Raymond",
-      "until": "14:35",
-      "next": "Everybody Loves Raymond",
-      "nextAt": "14:35"
-    },
-    "France24English.fr": {
-      "now": "France In Focus",
-      "until": "14:30",
-      "next": "News",
-      "nextAt": "14:30"
-    },
     "BBCFourHD.uk": {
-      "now": "..programmes start at 7.00pm",
+      "now": "..programmes start at 2:00am",
       "until": "18:30",
-      "next": "..programmes start at 7.00pm",
+      "next": "..programmes start at 2:00am",
       "nextAt": "18:30"
-    },
-    "ITV2.uk": {
-      "now": "In for a Penny",
-      "until": "14:35",
-      "next": "In for a Penny",
-      "nextAt": "14:35"
-    },
-    "ITV1London.uk": {
-      "now": "Good Morning Britain",
-      "until": "17:00",
-      "next": "This Morning",
-      "nextAt": "17:00"
     },
     "CNBCEurope.uk": {
       "now": "Executive Decisions",
@@ -87,17 +28,77 @@
       "next": "Executive Decisions",
       "nextAt": "14:30"
     },
-    "BBCOneLondonHD.uk": {
-      "now": "Breakfast",
-      "until": "16:05",
-      "next": "Zog",
-      "nextAt": "16:05"
+    "ITV2.uk": {
+      "now": "In for a Penny",
+      "until": "14:35",
+      "next": "In for a Penny",
+      "nextAt": "14:35"
+    },
+    "E4.uk": {
+      "now": "Couples Come Dine with Me",
+      "until": "15:00",
+      "next": "Ramsay's Kitchen Nightmares USA",
+      "nextAt": "15:00"
+    },
+    "AlJazeeraEnglish.qa": {
+      "now": "Newshour",
+      "until": "15:00",
+      "next": "News Live",
+      "nextAt": "15:00"
+    },
+    "France24English.fr": {
+      "now": "France In Focus",
+      "until": "14:30",
+      "next": "News",
+      "nextAt": "14:30"
     },
     "5.uk": {
       "now": "PAW Patrol",
       "until": "14:25",
       "next": "Rubble & Crew",
       "nextAt": "14:25"
+    },
+    "EuronewsEnglish.fr": {
+      "now": "Europe Today",
+      "until": "14:30",
+      "next": "Wake Up Europe",
+      "nextAt": "14:30"
+    },
+    "ITV3.uk": {
+      "now": "Agatha Christie's Poirot",
+      "until": "16:05",
+      "next": "The Darling Buds of May",
+      "nextAt": "16:05"
+    },
+    "ITV1London.uk": {
+      "now": "Good Morning Britain",
+      "until": "17:00",
+      "next": "This Morning",
+      "nextAt": "17:00"
+    },
+    "BBCOneLondonHD.uk": {
+      "now": "Breakfast",
+      "until": "16:05",
+      "next": "Zog",
+      "nextAt": "16:05"
+    },
+    "Channel4London.uk": {
+      "now": "Everybody Loves Raymond",
+      "until": "14:35",
+      "next": "Everybody Loves Raymond",
+      "nextAt": "14:35"
+    },
+    "ITV4.uk": {
+      "now": "The Persuaders!",
+      "until": "14:45",
+      "next": "Sharpe",
+      "nextAt": "14:45"
+    },
+    "NHKWorldJapan.jp": {
+      "now": "One in Every Japanese",
+      "until": "14:30",
+      "next": "Seasoning the Seasons",
+      "nextAt": "14:30"
     }
   }
 }
