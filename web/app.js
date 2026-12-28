@@ -17,7 +17,8 @@
     var title = String(ep.now).replace(/^\.+/, '').replace(/\s+/g, ' ').trim();
     // BBC Four-style placeholders: only show when programmes start, not until/next noise
     if (/programmes?\s+start/i.test(title)) return title;
-    var s = title + (ep.until ? ' until ' + ep.until : '');
+    if (/programmes?\s+start/i.test(title)) return title;
+    var s = 'Now: ' + title + (ep.until ? ' until ' + ep.until : '');
     if (ep.next) {
       var nt = String(ep.next).replace(/^\.+/, '').replace(/\s+/g, ' ').trim();
       if (!/programmes?\s+start/i.test(nt)) s += ' | Next: ' + nt + (ep.nextAt ? ' at ' + ep.nextAt : '');

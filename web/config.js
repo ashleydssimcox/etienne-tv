@@ -93,10 +93,10 @@ var ETIENNE_CONFIG = {
       { name: 'MTV', detail: 'Music & entertainment · UK', short: 'MTV', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/MTV-Music/index.m3u8' }
       ] },
-      { name: 'GREAT! movies', detail: 'Movies · UK', short: 'GMOV', streams: [
+      { name: 'GREAT! movies', detail: 'Movies · UK', short: 'GMOV', epgId: 'GreatAction.uk', streams: [
         { type: 'hls', url: 'https://amg01753-narrativeentert-greatmovies-samsunguk-7z6eh.amagi.tv/playlist/amg01753-narrativeentert-greatmovies-samsunguk/playlist.m3u8' }
       ] },
-      { name: 'GREAT! romance', detail: 'Romance movies · UK', short: 'GROM', streams: [
+      { name: 'GREAT! romance', detail: 'Romance movies · UK', short: 'GROM', epgId: 'GreatMystery.uk', streams: [
         { type: 'hls', url: 'https://amg01753-narrativeentert-greatchristmas-samsunguk-8atls.amagi.tv/playlist/amg01753-narrativeentert-greatchristmas-samsunguk/playlist.m3u8' }
       ] },
       { name: 'Horse & Country', detail: 'Equestrian & rural · UK', short: 'H&C', streams: [
@@ -118,60 +118,60 @@ var ETIENNE_CONFIG = {
         { type: 'hls', url: 'https://cb0c87cc605942ff9766a4e6744bbadc.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticTravel/playlist.m3u8' }
       ] },
       // --- Pluto TV ---
-      { name: 'Pluto Movies', detail: 'Movies', short: 'PMOV', streams: [
+      { name: 'Pluto Movies', detail: 'Movies', short: 'PMOV', epgId: '561c5b0dada51f8004c4d855', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5ad8d3a31b95267e225e4e09.m3u8' }
       ] },
-      { name: 'Pluto Cult Films', detail: 'Cult movies', short: 'PCUL', streams: [
+      { name: 'Pluto Cult Films', detail: 'Cult movies', short: 'PCUL', epgId: '5c665db3e6c01b72c4977bc2', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5c5c31f2f21b553c1f673fb0.m3u8' }
       ] },
-      { name: 'Pluto Family Movies', detail: 'Family films', short: 'PFAM', streams: [
+      { name: 'Pluto Family Movies', detail: 'Family films', short: 'PFAM', epgId: '5db0ad56edc89300090d2ebb', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5dc3fc6b9133f500099c7d98.m3u8' }
       ] },
-      { name: 'Pluto Fantasy & Horror', detail: 'Fantasy & horror', short: 'PHOR', streams: [
+      { name: 'Pluto Fantasy & Horror', detail: 'Fantasy & horror', short: 'PHOR', epgId: '569546031a619b8f07ce6e25', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-685041d936c9361b1921c26c.m3u8' }
       ] },
-      { name: 'Pluto Sitcoms', detail: 'Classic sitcoms', short: 'PSIT', streams: [
+      { name: 'Pluto Sitcoms', detail: 'Classic sitcoms', short: 'PSIT', epgId: '633354b63df9700007f6a1b7', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-633354b63df9700007f6a1b7.m3u8' },
         { type: 'hls', url: 'https://jmp2.uk/plu-5c2d64ffbdf11b71587184b8.m3u8' },
         { type: 'hls', url: 'https://jmp2.uk/plu-6132619f9ddaa50007e7dd86.m3u8' }
       ] },
-      { name: 'Pluto Classic TV', detail: 'Classic series', short: 'PCLA', streams: [
+      { name: 'Pluto Classic TV', detail: 'Classic series', short: 'PCLA', epgId: '5f15e32b297f96000768f928', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5d134a74ca91eedee1630faa.m3u8' }
       ] },
-      { name: 'Pluto Sherlock', detail: 'Sherlock Holmes', short: 'PSHE', streams: [
+      { name: 'Pluto Sherlock', detail: 'Sherlock Holmes', short: 'PSHE', epgId: '5ce4475cd43850831ca91ce7', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5dc2c00abfed110009d97243.m3u8' }
       ] },
-      { name: 'Pluto Crime', detail: 'Crime series', short: 'PCRI', streams: [
+      { name: 'Pluto Crime', detail: 'Crime series', short: 'PCRI', epgId: '5f31fd1b4c510e00071c3103', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5d767790d0438aceb41d03ae.m3u8' }
       ] },
-      { name: 'Pluto Investigation', detail: 'True investigation', short: 'PINV', streams: [
+      { name: 'Pluto Investigation', detail: 'True investigation', short: 'PINV', epgId: '6000a5a9e767980007b497ca', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-63808dc806aa4700075f319a.m3u8' }
       ] },
-      { name: 'Pluto True Crime', detail: 'American true crime', short: 'PTRU', streams: [
+      { name: 'Pluto True Crime', detail: 'American true crime', short: 'PTRU', epgId: '5812be1c249444e05d09cc50', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-692ebafce72f03e07e7df985.m3u8' }
       ] },
-      { name: 'Pluto Sci-fi', detail: 'Sci-fi series', short: 'PSCI', streams: [
+      { name: 'Pluto Sci-fi', detail: 'Sci-fi series', short: 'PSCI', epgId: '5b4fc274694c027be6ed3eea', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-619247c34a270700077c8415.m3u8' }
       ] },
-      { name: 'Pluto Animation', detail: 'Animation', short: 'PANI', streams: [
+      { name: 'Pluto Animation', detail: 'Animation', short: 'PANI', epgId: '60fb040d4795a6000762fe8f', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-612f761008a9e50007984ba0.m3u8' }
       ] },
-      { name: 'Pluto Retro Toons', detail: 'Classic cartoons', short: 'PTOON', streams: [
+      { name: 'Pluto Retro Toons', detail: 'Classic cartoons', short: 'PTOON', epgId: '60fb040d4795a6000762fe8f', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5c5c2b9d8002db3c3e0b1c6d.m3u8' }
       ] },
-      { name: 'Pluto Conspiracy', detail: 'Conspiracy docs', short: 'PCON', streams: [
+      { name: 'Pluto Conspiracy', detail: 'Conspiracy docs', short: 'PCON', epgId: '6887a8fd8e92b5e0a7244e88', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5d4ae94ef1a1bbb350ca41bb.m3u8' }
       ] },
-      { name: 'Pluto Animals', detail: 'Nature', short: 'PANIM', streams: [
+      { name: 'Pluto Animals', detail: 'Nature', short: 'PANIM', epgId: '66df8a29b25d2b0008fc5fe0', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5ddf8ea0d000120009bcad83.m3u8' }
       ] },
-      { name: 'Pluto Space', detail: 'Space & science', short: 'PSPC', streams: [
+      { name: 'Pluto Space', detail: 'Space & science', short: 'PSPC', epgId: '65c69bbfd77d450008c7ffee', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5dbc2f98777f2e0009934ae7.m3u8' }
       ] },
-      { name: 'Pluto Food', detail: 'Food & cooking', short: 'PFOOD', streams: [
+      { name: 'Pluto Food', detail: 'Food & cooking', short: 'PFOOD', epgId: '5877ac8cb791f4eb4a140d81', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5ddf930548ff9b00090d5686.m3u8' }
       ] },
-      { name: 'Pluto PetrolHeads', detail: 'Cars & motors', short: 'PCAR', streams: [
+      { name: 'Pluto PetrolHeads', detail: 'Cars & motors', short: 'PCAR', epgId: '5812b3a4249444e05d09cc46', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-65a7b0814a10d800085ff2df.m3u8' }
       ] },
     ] },
@@ -206,20 +206,20 @@ var ETIENNE_CONFIG = {
         { type: 'hls', url: 'https://france24.lls.pbs.org/index.m3u8' },
         { type: 'youtube', channel: 'UCQfwfsi5VrQ8yKZ-UWmAEFg' }
       ] },
-      { name: 'DW News', detail: 'International news · Germany', short: 'DW', streams: [
+      { name: 'DW News', detail: 'International news · Germany', short: 'DW', epgId: 'GB1300001RX', streams: [
         { type: 'hls', url: 'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8' },
         { type: 'youtube', channel: 'UCknLrEdhRCp1aegoMqRaCZg' }
       ] },
       { name: 'Euronews English', detail: 'European news', short: 'EN', epgId: 'EuronewsEnglish.fr', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-61de96114757070008d33cae.m3u8' }
       ] },
-      { name: 'ABC News Live', detail: 'US news', short: 'ABC', streams: [
+      { name: 'ABC News Live', detail: 'US news', short: 'ABC', epgId: 'USBC39000171G', streams: [
         { type: 'hls', url: 'https://abcnews-livestreams.akamaized.net/out/v1/42a9b78d0a1f4b6599bbdfb1ae512bc4/abcn-live-01-cmaf-manifest/abcn-live-01-index.m3u8' }
       ] },
       { name: 'ABC News Australia', detail: 'Australian news', short: 'ABCA', streams: [
         { type: 'hls', url: 'https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8' }
       ] },
-      { name: 'CBS News 24/7', detail: 'US news', short: 'CBS', streams: [
+      { name: 'CBS News 24/7', detail: 'US news', short: 'CBS', epgId: 'USBA370000104', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-6350fdd266e9ea0007bedec5.m3u8' }
       ] },
       { name: 'CGTN', detail: 'Chinese international news', short: 'CGTN', streams: [
@@ -228,36 +228,36 @@ var ETIENNE_CONFIG = {
       { name: 'Al Arabiya English', detail: 'Middle East news', short: 'AA', streams: [
         { type: 'hls', url: 'https://live.alarabiya.net/alarabiapublish/english/playlist_dvr.m3u8' }
       ] },
-      { name: 'Bloomberg TV Asia', detail: 'Business news', short: 'BBG', streams: [
+      { name: 'Bloomberg TV Asia', detail: 'Business news', short: 'BBG', epgId: 'BloombergTVEurope.uk', streams: [
         { type: 'hls', url: 'https://bloomberg.com/media-manifest/streams/asia.m3u8' }
       ] }
     ] },
 
     'Entertainment': { note: 'Series, comedy & variety', list: [
-      { name: 'Pluto Sitcoms', detail: 'Classic sitcoms', short: 'PSIT', streams: [
+      { name: 'Pluto Sitcoms', detail: 'Classic sitcoms', short: 'PSIT', epgId: '633354b63df9700007f6a1b7', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-633354b63df9700007f6a1b7.m3u8' },
         { type: 'hls', url: 'https://jmp2.uk/plu-5c2d64ffbdf11b71587184b8.m3u8' },
         { type: 'hls', url: 'https://jmp2.uk/plu-6132619f9ddaa50007e7dd86.m3u8' }
       ] },
-      { name: 'Pluto Classic TV', detail: 'Classic series', short: 'PCLA', streams: [
+      { name: 'Pluto Classic TV', detail: 'Classic series', short: 'PCLA', epgId: '5f15e32b297f96000768f928', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5d134a74ca91eedee1630faa.m3u8' }
       ] },
-      { name: 'Pluto Sherlock', detail: 'Sherlock Holmes', short: 'PSHE', streams: [
+      { name: 'Pluto Sherlock', detail: 'Sherlock Holmes', short: 'PSHE', epgId: '5ce4475cd43850831ca91ce7', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5dc2c00abfed110009d97243.m3u8' }
       ] },
-      { name: 'Pluto Crime', detail: 'Crime series', short: 'PCRI', streams: [
+      { name: 'Pluto Crime', detail: 'Crime series', short: 'PCRI', epgId: '5f31fd1b4c510e00071c3103', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5d767790d0438aceb41d03ae.m3u8' }
       ] },
-      { name: 'Pluto Investigation', detail: 'True investigation', short: 'PINV', streams: [
+      { name: 'Pluto Investigation', detail: 'True investigation', short: 'PINV', epgId: '6000a5a9e767980007b497ca', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-63808dc806aa4700075f319a.m3u8' }
       ] },
-      { name: 'Pluto Sci-fi', detail: 'Sci-fi series', short: 'PSCI', streams: [
+      { name: 'Pluto Sci-fi', detail: 'Sci-fi series', short: 'PSCI', epgId: '5b4fc274694c027be6ed3eea', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-619247c34a270700077c8415.m3u8' }
       ] },
-      { name: 'Pluto Animation', detail: 'Animation', short: 'PANI', streams: [
+      { name: 'Pluto Animation', detail: 'Animation', short: 'PANI', epgId: '60fb040d4795a6000762fe8f', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-612f761008a9e50007984ba0.m3u8' }
       ] },
-      { name: 'Pluto Retro Toons', detail: 'Classic cartoons', short: 'PTOON', streams: [
+      { name: 'Pluto Retro Toons', detail: 'Classic cartoons', short: 'PTOON', epgId: '60fb040d4795a6000762fe8f', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5c5c2b9d8002db3c3e0b1c6d.m3u8' }
       ] }
     ] },
@@ -272,16 +272,16 @@ var ETIENNE_CONFIG = {
       { name: 'Horse & Country', detail: 'Equestrian & rural', short: 'H&C', streams: [
         { type: 'hls', url: 'https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8' }
       ] },
-      { name: 'Pluto Food', detail: 'Food & cooking', short: 'PFOOD', streams: [
+      { name: 'Pluto Food', detail: 'Food & cooking', short: 'PFOOD', epgId: '5877ac8cb791f4eb4a140d81', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5ddf930548ff9b00090d5686.m3u8' }
       ] },
-      { name: 'Pluto Animals', detail: 'Nature', short: 'PANIM', streams: [
+      { name: 'Pluto Animals', detail: 'Nature', short: 'PANIM', epgId: '66df8a29b25d2b0008fc5fe0', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5ddf8ea0d000120009bcad83.m3u8' }
       ] },
       { name: 'Pluto Britain at War', detail: 'History', short: 'PWAR', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-625e8cb585ef320007806caf.m3u8' }
       ] },
-      { name: 'Pluto Space', detail: 'Space & science', short: 'PSPC', streams: [
+      { name: 'Pluto Space', detail: 'Space & science', short: 'PSPC', epgId: '65c69bbfd77d450008c7ffee', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5dbc2f98777f2e0009934ae7.m3u8' }
       ] },
       { name: 'NHK World', detail: 'Japan · culture & news', short: 'NHK', epgId: 'NHKWorldJapan.jp', streams: [
@@ -294,22 +294,22 @@ var ETIENNE_CONFIG = {
     ] },
 
     'Movies': { note: 'Films & cinema', list: [
-      { name: 'GREAT! movies', detail: 'Movies', short: 'GMOV', streams: [
+      { name: 'GREAT! movies', detail: 'Movies', short: 'GMOV', epgId: 'GreatAction.uk', streams: [
         { type: 'hls', url: 'https://amg01753-narrativeentert-greatmovies-samsunguk-7z6eh.amagi.tv/playlist/amg01753-narrativeentert-greatmovies-samsunguk/playlist.m3u8' }
       ] },
-      { name: 'GREAT! romance', detail: 'Romance movies', short: 'GROM', streams: [
+      { name: 'GREAT! romance', detail: 'Romance movies', short: 'GROM', epgId: 'GreatMystery.uk', streams: [
         { type: 'hls', url: 'https://amg01753-narrativeentert-greatchristmas-samsunguk-8atls.amagi.tv/playlist/amg01753-narrativeentert-greatchristmas-samsunguk/playlist.m3u8' }
       ] },
-      { name: 'Pluto Movies', detail: 'Movies', short: 'PMOV', streams: [
+      { name: 'Pluto Movies', detail: 'Movies', short: 'PMOV', epgId: '561c5b0dada51f8004c4d855', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5ad8d3a31b95267e225e4e09.m3u8' }
       ] },
-      { name: 'Pluto Cult Films', detail: 'Cult movies', short: 'PCUL', streams: [
+      { name: 'Pluto Cult Films', detail: 'Cult movies', short: 'PCUL', epgId: '5c665db3e6c01b72c4977bc2', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5c5c31f2f21b553c1f673fb0.m3u8' }
       ] },
-      { name: 'Pluto Family Movies', detail: 'Family films', short: 'PFAM', streams: [
+      { name: 'Pluto Family Movies', detail: 'Family films', short: 'PFAM', epgId: '5db0ad56edc89300090d2ebb', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-5dc3fc6b9133f500099c7d98.m3u8' }
       ] },
-      { name: 'Pluto Fantasy & Horror', detail: 'Fantasy & horror', short: 'PHOR', streams: [
+      { name: 'Pluto Fantasy & Horror', detail: 'Fantasy & horror', short: 'PHOR', epgId: '569546031a619b8f07ce6e25', streams: [
         { type: 'hls', url: 'https://jmp2.uk/plu-685041d936c9361b1921c26c.m3u8' }
       ] },
       { name: 'Pluto Alien Invasion', detail: 'Sci-fi movies', short: 'PALI', streams: [

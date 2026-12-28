@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build slim web/epg.json. All times are Asia/Bangkok (ICT)."""
+"""Build web/epg.json from Freeview + Pluto TV + Samsung TV Plus (all times Asia/Bangkok)."""
 from __future__ import annotations
 import json, re, urllib.request
 from datetime import datetime, timezone, timedelta
@@ -8,8 +8,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "web" / "config.js"
 OUT = ROOT / "web" / "epg.json"
-SOURCE = "https://raw.githubusercontent.com/dp247/Freeview-EPG/master/epg.xml"
+SOURCES = [
+    ("freeview", "https://raw.githubusercontent.com/dp247/Freeview-EPG/master/epg.xml"),
+    ("pluto", "https://i.mjh.nz/PlutoTV/us.xml"),
+    ("samsung_us", "https://i.mjh.nz/SamsungTVPlus/us.xml"),
+    ("samsung_gb", "https://i.mjh.nz/SamsungTVPlus/gb.xml"),
+]
 TIME_RE = re.compile(r"\b(\d{1,2})(?:[.:](\d{2}))?\s*(am|pm|AM|PM)\b")
+PROG_RE = re.compile(r"<programme\s+([^>]*?)>(.*?)</programme>", re.S)
+ATTR_RE = re.compile(r'(\w+)="([^"]*)"')
+TITLE_RE = re.compile(r"<title[^>]*>([^<]*)</title>")
 
 def uk_text_times_to_ict(text: str) -> str:
     def repl(m: re.Match) -> str:
@@ -22,9 +30,7 @@ def uk_text_times_to_ict(text: str) -> str:
             h = 0
         total = (h * 60 + mins + 7 * 60) % (24 * 60)
         nh, nm = divmod(total, 60)
-        suffix = "am" if nh < 12 else "pm"
-        disp = nh % 12 or 12
-        return f"{disp}:{nm:02d}{suffix}"
+        return f"{(nh % 12 or 12)}:{nm:02d}{'am' if nh < 12 else 'pm'}"
     return TIME_RE.sub(repl, text)
 
 def clean_title(title: str) -> str:
@@ -37,7 +43,8 @@ def clean_title(title: str) -> str:
     return title
 
 def parse_ts(s: str, offset: str):
-    dt = datetime.strptime(s, "%Y%m%d%H%M%S")
+    dt = datetime.strptime(s[:14], "%Y%m%d%H%M%S")
+    offset = (offset or "+0000").strip()
     sign = 1 if offset[0] == "+" else -1
     oh, om = int(offset[1:3]), int(offset[3:5])
     utc = dt - timedelta(hours=sign * oh, minutes=sign * om)
@@ -47,29 +54,43 @@ def main() -> None:
     cfg = CONFIG.read_text(encoding="utf-8")
     ids = set(re.findall(r"epgId:\s*'([^']+)'", cfg))
     if not ids:
-        raise SystemExit("No epgId values found in config.js")
-    print(f"Fetching {SOURCE} ...")
-    xml = urllib.request.urlopen(SOURCE, timeout=180).read().decode("utf-8", "ignore")
-    prog_re = re.compile(
-        r'<programme\s+channel="([^"]+)"\s+start="(\d{14})\s+([+-]\d{4})"\s+stop="(\d{14})\s+([+-]\d{4})"[^>]*>\s*<title[^>]*>([^<]*)</title>',
-        re.S,
-    )
-    now_utc = datetime.now(timezone.utc).replace(tzinfo=None)
-    by_ch = {k: [] for k in ids}
-    for m in prog_re.finditer(xml):
-        ch, start, so, stop, zo, title = m.groups()
-        if ch not in by_ch:
-            continue
+        raise SystemExit("No epgId values in config.js")
+    by = {k: [] for k in ids}
+    for src_name, url in SOURCES:
+        print(f"Fetching {src_name} ...")
         try:
-            st_utc, st_ict = parse_ts(start, so)
-            en_utc, en_ict = parse_ts(stop, zo)
-        except Exception:
+            xml = urllib.request.urlopen(url, timeout=180).read().decode("utf-8", "ignore")
+        except Exception as e:
+            print(f"  FAIL {e}")
             continue
-        by_ch[ch].append(
-            {"su": st_utc, "eu": en_utc, "si": st_ict, "ei": en_ict, "title": clean_title(title)}
-        )
+        print(f"  {len(xml)} bytes")
+        n = 0
+        for m in PROG_RE.finditer(xml):
+            attrs = dict(ATTR_RE.findall(m.group(1)))
+            ch = attrs.get("channel")
+            if not ch or ch not in by:
+                continue
+            sm = re.match(r"(\d{14})\s*([+-]\d{4})?", attrs.get("start", ""))
+            em = re.match(r"(\d{14})\s*([+-]\d{4})?", attrs.get("stop", ""))
+            if not sm or not em:
+                continue
+            try:
+                su, si = parse_ts(sm.group(1), sm.group(2) or "+0000")
+                eu, ei = parse_ts(em.group(1), em.group(2) or "+0000")
+            except Exception:
+                continue
+            tm = TITLE_RE.search(m.group(2))
+            if not tm:
+                continue
+            by[ch].append(
+                {"su": su, "eu": eu, "si": si, "ei": ei, "title": clean_title(tm.group(1))}
+            )
+            n += 1
+        print(f"  programmes matched: {n}")
+
+    now_utc = datetime.now(timezone.utc).replace(tzinfo=None)
     channels = {}
-    for ch, progs in by_ch.items():
+    for ch, progs in by.items():
         progs.sort(key=lambda p: p["su"])
         current = nxt = None
         for p in progs:
@@ -86,16 +107,14 @@ def main() -> None:
             if nxt and not re.search(r"programmes?\s+start", nxt["title"], re.I):
                 entry["next"] = nxt["title"]
                 entry["nextAt"] = nxt["si"].strftime("%H:%M")
-            elif nxt and not is_ph:
-                entry["next"] = nxt["title"]
-                entry["nextAt"] = nxt["si"].strftime("%H:%M")
         channels[ch] = entry
         print(f"  {ch}: {entry.get('now', '—')}")
+
     out = {
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "timezone": "Asia/Bangkok",
-        "note": "until/nextAt and times inside titles are Asia/Bangkok (ICT)",
-        "source": "dp247/Freeview-EPG (filtered)",
+        "note": "ICT times; Freeview + Pluto TV + Samsung TV Plus",
+        "source": "freeview+pluto+samsung",
         "channels": channels,
     }
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
