@@ -1,135 +1,20 @@
 {
-  "generated": "2026-12-28T13:34:50Z",
+  "generated": "2026-12-28T13:38:20Z",
   "timezone": "Asia/Bangkok",
-  "note": "ICT; Freeview+Pluto+Samsung",
-  "source": "freeview+pluto+samsung",
+  "note": "ICT multi-source",
+  "source": "multi",
   "channels": {
-    "6887a8fd8e92b5e0a7244e88": {
-      "now": "Ancient Aliens",
-      "until": "21:21",
-      "next": "Ancient Aliens",
-      "nextAt": "21:21"
+    "France24English.fr": {
+      "now": "News",
+      "until": "20:43",
+      "next": "Paris des Arts",
+      "nextAt": "20:43"
     },
-    "E4.uk": {
-      "now": "The Simpsons",
+    "CNBCEurope.uk": {
+      "now": "US Squawk Box",
       "until": "21:00",
-      "next": "The Goldbergs",
+      "next": "Squawk on the Street",
       "nextAt": "21:00"
-    },
-    "569546031a619b8f07ce6e25": {
-      "now": "Blood and Chocolate",
-      "until": "22:00",
-      "next": "Dead End",
-      "nextAt": "22:00"
-    },
-    "561c5b0dada51f8004c4d855": {
-      "now": "The Rainmaker",
-      "until": "22:30",
-      "next": "Boeing-Boeing",
-      "nextAt": "22:30"
-    },
-    "EuronewsEnglish.fr": {
-      "now": "Euronews Now",
-      "until": "20:42",
-      "next": "News",
-      "nextAt": "20:42"
-    },
-    "6000a5a9e767980007b497ca": {
-      "now": "Live PD: Police Patrol",
-      "until": "21:01",
-      "next": "Live PD: Police Patrol",
-      "nextAt": "21:01"
-    },
-    "5f15e32b297f96000768f928": {
-      "now": "Taxi",
-      "until": "21:00",
-      "next": "The Odd Couple",
-      "nextAt": "21:00"
-    },
-    "65c69bbfd77d450008c7ffee": {
-      "now": "Star Trek: Deep Space Nine",
-      "until": "21:00",
-      "next": "Star Trek: Deep Space Nine",
-      "nextAt": "21:00"
-    },
-    "ITV4.uk": {
-      "now": "Sharpe",
-      "until": "21:15",
-      "next": "Sharpe",
-      "nextAt": "21:15"
-    },
-    "BBCNews.uk": {
-      "now": "What Happened?",
-      "until": "21:00",
-      "next": "BBC News",
-      "nextAt": "21:00"
-    },
-    "BBCTwoHD.uk": {
-      "now": "Planet Earth II: A World of Wonder",
-      "until": "21:30",
-      "next": "Lawrence of Arabia",
-      "nextAt": "21:30"
-    },
-    "633354b63df9700007f6a1b7": {
-      "now": "The King of Queens",
-      "until": "21:00",
-      "next": "The King of Queens",
-      "nextAt": "21:00"
-    },
-    "NHKWorldJapan.jp": {
-      "now": "Seasoning the Seasons",
-      "until": "21:00",
-      "next": "NHK Newsline",
-      "nextAt": "21:00"
-    },
-    "ITV2.uk": {
-      "now": "The LEGO Batman Movie",
-      "until": "21:25",
-      "next": "Ice Age: Continental Drift",
-      "nextAt": "21:25"
-    },
-    "BloombergTVEurope.uk": {
-      "now": "Bloomberg Surveillance",
-      "until": "21:00",
-      "next": "Bloomberg Markets",
-      "nextAt": "21:00"
-    },
-    "5ce4475cd43850831ca91ce7": {
-      "now": "Classic Doctor Who",
-      "until": "20:47",
-      "next": "Classic Doctor Who",
-      "nextAt": "20:47"
-    },
-    "GreatMystery.uk": {
-      "now": "Murder, She Baked: Just Desserts",
-      "until": "20:50",
-      "next": "Good News on GREAT! Extra",
-      "nextAt": "20:50"
-    },
-    "5ddf8ea0d000120009bcad83": {},
-    "60fb040d4795a6000762fe8f": {
-      "now": "Pac-Man and the Ghostly Adventures",
-      "until": "21:00",
-      "next": "Pac-Man and the Ghostly Adventures",
-      "nextAt": "21:00"
-    },
-    "5877ac8cb791f4eb4a140d81": {
-      "now": "Yes Chef",
-      "until": "21:00",
-      "next": "Hotel Hell",
-      "nextAt": "21:00"
-    },
-    "5b4fc274694c027be6ed3eea": {
-      "now": "Fringe",
-      "until": "21:30",
-      "next": "Fringe",
-      "nextAt": "21:30"
-    },
-    "BBCOneLondonHD.uk": {
-      "now": "Wallace & Gromit: A Grand Day Out",
-      "until": "20:55",
-      "next": "Miss Potter",
-      "nextAt": "20:55"
     },
     "5db0ad56edc89300090d2ebb": {
       "now": "Igor",
@@ -137,10 +22,59 @@
       "next": "Rock Dog",
       "nextAt": "21:45"
     },
-    "CNBCEurope.uk": {
-      "now": "US Squawk Box",
+    "ThaiPBS.th": {},
+    "ITV1London.uk": {
+      "now": "ITV Racing Live: Chepstow",
+      "until": "22:50",
+      "next": "ITV Evening News",
+      "nextAt": "22:50"
+    },
+    "ITV2.uk": {
+      "now": "The LEGO Batman Movie",
+      "until": "21:25",
+      "next": "Ice Age: Continental Drift",
+      "nextAt": "21:25"
+    },
+    "AlJazeeraEnglish.qa": {
+      "now": "NEWSHOUR: The World Now",
       "until": "21:00",
-      "next": "Squawk on the Street",
+      "next": "News Live",
+      "nextAt": "21:00"
+    },
+    "ComedyCentral.uk": {
+      "now": "Friends",
+      "until": "20:55",
+      "next": "Friends",
+      "nextAt": "20:55"
+    },
+    "5877ac8cb791f4eb4a140d81": {
+      "now": "Yes Chef",
+      "until": "21:00",
+      "next": "Hotel Hell",
+      "nextAt": "21:00"
+    },
+    "66df8a29b25d2b0008fc5fe0": {
+      "now": "Great Blue Wild",
+      "until": "20:53",
+      "next": "Galapagos",
+      "nextAt": "20:53"
+    },
+    "GreatAction.uk": {
+      "now": "Force 10 From Navarone",
+      "until": "20:56",
+      "next": "This Week Back Then",
+      "nextAt": "20:56"
+    },
+    "5812be1c249444e05d09cc50": {
+      "now": "Killer Mysteries",
+      "until": "21:00",
+      "next": "World's Most Evil Killers",
+      "nextAt": "21:00"
+    },
+    "BloombergTVEurope.uk": {
+      "now": "Bloomberg Surveillance",
+      "until": "21:00",
+      "next": "Bloomberg Markets",
       "nextAt": "21:00"
     },
     "5.uk": {
@@ -149,74 +83,11 @@
       "next": "The TV Rich List 2026: Who...",
       "nextAt": "00:00"
     },
-    "GB1300001RX": {
-      "now": "The 77 Percent",
+    "DiscoveryChannel.uk": {
+      "now": "Lone Star Law",
       "until": "21:00",
-      "next": "DW",
+      "next": "Lone Star Law",
       "nextAt": "21:00"
-    },
-    "ITV1London.uk": {
-      "now": "ITV Racing Live: Chepstow",
-      "until": "22:50",
-      "next": "ITV Evening News",
-      "nextAt": "22:50"
-    },
-    "5812b3a4249444e05d09cc46": {
-      "now": "Operation Repo",
-      "until": "21:00",
-      "next": "Operation Repo",
-      "nextAt": "21:00"
-    },
-    "AlJazeeraEnglish.qa": {
-      "now": "NEWSHOUR: The World Now",
-      "until": "21:00",
-      "next": "News Live",
-      "nextAt": "21:00"
-    },
-    "USBA370000104": {
-      "now": "CBS Mornings",
-      "until": "21:00",
-      "next": "CBS News 24/7",
-      "nextAt": "21:00"
-    },
-    "5812be1c249444e05d09cc50": {
-      "now": "Killer Mysteries",
-      "until": "21:00",
-      "next": "World's Most Evil Killers",
-      "nextAt": "21:00"
-    },
-    "France24English.fr": {
-      "now": "News",
-      "until": "20:43",
-      "next": "Paris des Arts",
-      "nextAt": "20:43"
-    },
-    "USBC39000171G": {
-      "now": "ABC News Live",
-      "until": "21:30",
-      "next": "ABC News Live",
-      "nextAt": "21:30"
-    },
-    "BBCFourHD.uk": {
-      "now": "Programmes start at 2:00am"
-    },
-    "Channel4London.uk": {
-      "now": "Steel Magnolias",
-      "until": "21:20",
-      "next": "Four in a Bed",
-      "nextAt": "21:20"
-    },
-    "5c665db3e6c01b72c4977bc2": {
-      "now": "The Running Man",
-      "until": "22:00",
-      "next": "Cyborg",
-      "nextAt": "22:00"
-    },
-    "GreatAction.uk": {
-      "now": "Force 10 From Navarone",
-      "until": "20:56",
-      "next": "This Week Back Then",
-      "nextAt": "20:56"
     },
     "5f31fd1b4c510e00071c3103": {
       "now": "The Closer",
@@ -224,11 +95,187 @@
       "next": "The Closer",
       "nextAt": "20:45"
     },
+    "MCOT HD.th": {},
+    "BBCOneLondonHD.uk": {
+      "now": "Wallace & Gromit: A Grand Day Out",
+      "until": "20:55",
+      "next": "Miss Potter",
+      "nextAt": "20:55"
+    },
+    "HorseandCountry.uk": {},
+    "561c5b0dada51f8004c4d855": {
+      "now": "The Rainmaker",
+      "until": "22:30",
+      "next": "Boeing-Boeing",
+      "nextAt": "22:30"
+    },
+    "Channel4London.uk": {
+      "now": "Steel Magnolias",
+      "until": "21:20",
+      "next": "Four in a Bed",
+      "nextAt": "21:20"
+    },
+    "GB1300001RX": {
+      "now": "The 77 Percent",
+      "until": "21:00",
+      "next": "DW",
+      "nextAt": "21:00"
+    },
+    "7HD.th": {
+      "now": "พายุเทวดา (Rerun)",
+      "until": "22:20",
+      "next": "ชิดจอรอดู",
+      "nextAt": "22:20"
+    },
+    "5c665db3e6c01b72c4977bc2": {
+      "now": "The Running Man",
+      "until": "22:00",
+      "next": "Cyborg",
+      "nextAt": "22:00"
+    },
+    "5ce4475cd43850831ca91ce7": {
+      "now": "Classic Doctor Who",
+      "until": "20:47",
+      "next": "Classic Doctor Who",
+      "nextAt": "20:47"
+    },
+    "AnimalPlanet.uk": {
+      "now": "Crikey! It's the Irwins",
+      "until": "21:00",
+      "next": "Pit Bulls & Parolees",
+      "nextAt": "21:00"
+    },
+    "6887a8fd8e92b5e0a7244e88": {
+      "now": "Ancient Aliens",
+      "until": "21:21",
+      "next": "Ancient Aliens",
+      "nextAt": "21:21"
+    },
+    "633354b63df9700007f6a1b7": {
+      "now": "The King of Queens",
+      "until": "21:00",
+      "next": "The King of Queens",
+      "nextAt": "21:00"
+    },
+    "USBC39000171G": {
+      "now": "ABC News Live",
+      "until": "21:30",
+      "next": "ABC News Live",
+      "nextAt": "21:30"
+    },
+    "6000a5a9e767980007b497ca": {
+      "now": "Live PD: Police Patrol",
+      "until": "21:01",
+      "next": "Live PD: Police Patrol",
+      "nextAt": "21:01"
+    },
+    "NHKWorldJapan.jp": {
+      "now": "Seasoning the Seasons",
+      "until": "21:00",
+      "next": "NHK Newsline",
+      "nextAt": "21:00"
+    },
+    "E4.uk": {
+      "now": "The Simpsons",
+      "until": "21:00",
+      "next": "The Goldbergs",
+      "nextAt": "21:00"
+    },
+    "CH5 HD.th": {},
     "ITV3.uk": {
       "now": "Carry on Laughing",
       "until": "20:40",
       "next": "Carry on Laughing",
       "nextAt": "20:40"
+    },
+    "5b4fc274694c027be6ed3eea": {
+      "now": "Fringe",
+      "until": "21:30",
+      "next": "Fringe",
+      "nextAt": "21:30"
+    },
+    "EuronewsEnglish.fr": {
+      "now": "Euronews Now",
+      "until": "20:42",
+      "next": "News",
+      "nextAt": "20:42"
+    },
+    "USBA370000104": {
+      "now": "CBS Mornings",
+      "until": "21:00",
+      "next": "CBS News 24/7",
+      "nextAt": "21:00"
+    },
+    "BBCFourHD.uk": {
+      "now": "Programmes start at 2:00am"
+    },
+    "MTV.uk": {
+      "now": "Beauty and the Geek Australia",
+      "until": "22:00",
+      "next": "Charmed",
+      "nextAt": "22:00"
+    },
+    "5f15e32b297f96000768f928": {
+      "now": "Taxi",
+      "until": "21:00",
+      "next": "The Odd Couple",
+      "nextAt": "21:00"
+    },
+    "5812b3a4249444e05d09cc46": {
+      "now": "Operation Repo",
+      "until": "21:00",
+      "next": "Operation Repo",
+      "nextAt": "21:00"
+    },
+    "BBCTwoHD.uk": {
+      "now": "Planet Earth II: A World of Wonder",
+      "until": "21:30",
+      "next": "Lawrence of Arabia",
+      "nextAt": "21:30"
+    },
+    "BBCNews.uk": {
+      "now": "What Happened?",
+      "until": "21:00",
+      "next": "BBC News",
+      "nextAt": "21:00"
+    },
+    "GreatMystery.uk": {
+      "now": "Murder, She Baked: Just Desserts",
+      "until": "20:50",
+      "next": "Good News on GREAT! Extra",
+      "nextAt": "20:50"
+    },
+    "60fb040d4795a6000762fe8f": {
+      "now": "Pac-Man and the Ghostly Adventures",
+      "until": "21:00",
+      "next": "Pac-Man and the Ghostly Adventures",
+      "nextAt": "21:00"
+    },
+    "TNN24.th": {
+      "now": "TNN เวิลด์ ทูเดย์",
+      "until": "21:15",
+      "next": "TNN บิซนิวส์",
+      "nextAt": "21:15"
+    },
+    "65c69bbfd77d450008c7ffee": {
+      "now": "Star Trek: Deep Space Nine",
+      "until": "21:00",
+      "next": "Star Trek: Deep Space Nine",
+      "nextAt": "21:00"
+    },
+    "Parliament.th": {},
+    "ITV4.uk": {
+      "now": "Sharpe",
+      "until": "21:15",
+      "next": "Sharpe",
+      "nextAt": "21:15"
+    },
+    "TNN.th": {},
+    "569546031a619b8f07ce6e25": {
+      "now": "Blood and Chocolate",
+      "until": "22:00",
+      "next": "Dead End",
+      "nextAt": "22:00"
     }
   }
 }

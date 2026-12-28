@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build web/epg.json from Freeview + Pluto TV + Samsung TV Plus (all times Asia/Bangkok)."""
+"""Build web/epg.json from multiple free XMLTV sources (all times Asia/Bangkok)."""
 from __future__ import annotations
-import json, re, urllib.request
+import gzip, io, json, re, urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -10,6 +10,10 @@ CONFIG = ROOT / "web" / "config.js"
 OUT = ROOT / "web" / "epg.json"
 SOURCES = [
     ("freeview", "https://raw.githubusercontent.com/dp247/Freeview-EPG/master/epg.xml"),
+    ("openepg_uk", "https://www.open-epg.com/files/unitedkingdom.xml"),
+    ("openepg_th", "https://www.open-epg.com/files/thailand.xml"),
+    ("playid_th", "https://playidturl1.github.io/epgtv/thailand.xml"),
+    ("iptv36_th", "https://iptv36.vercel.app/epg.xml"),
     ("pluto", "https://i.mjh.nz/PlutoTV/us.xml"),
     ("samsung_us", "https://i.mjh.nz/SamsungTVPlus/us.xml"),
     ("samsung_gb", "https://i.mjh.nz/SamsungTVPlus/gb.xml"),
@@ -21,13 +25,9 @@ TITLE_RE = re.compile(r"<title[^>]*>([^<]*)</title>")
 
 def uk_text_times_to_ict(text: str) -> str:
     def repl(m: re.Match) -> str:
-        h = int(m.group(1))
-        mins = int(m.group(2) or "0")
-        ap = m.group(3).lower()
-        if ap == "pm" and h != 12:
-            h += 12
-        if ap == "am" and h == 12:
-            h = 0
+        h = int(m.group(1)); mins = int(m.group(2) or "0"); ap = m.group(3).lower()
+        if ap == "pm" and h != 12: h += 12
+        if ap == "am" and h == 12: h = 0
         total = (h * 60 + mins + 7 * 60) % (24 * 60)
         nh, nm = divmod(total, 60)
         return f"{(nh % 12 or 12)}:{nm:02d}{'am' if nh < 12 else 'pm'}"
@@ -38,8 +38,7 @@ def clean_title(title: str) -> str:
     title = re.sub(r"^\.+", "", title).strip()
     title = uk_text_times_to_ict(title)
     m = re.search(r"programmes?\s+start\s+at\s+(\d{1,2}:\d{2}(?:am|pm))", title, re.I)
-    if m:
-        return "Programmes start at " + m.group(1)
+    if m: return "Programmes start at " + m.group(1)
     return title
 
 def parse_ts(s: str, offset: str):
@@ -50,20 +49,24 @@ def parse_ts(s: str, offset: str):
     utc = dt - timedelta(hours=sign * oh, minutes=sign * om)
     return utc, utc + timedelta(hours=7)
 
+def fetch(url: str) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    data = urllib.request.urlopen(req, timeout=180).read()
+    if data[:2] == b"\x1f\x8b":
+        data = gzip.GzipFile(fileobj=io.BytesIO(data)).read()
+    return data.decode("utf-8", "ignore")
+
 def main() -> None:
     cfg = CONFIG.read_text(encoding="utf-8")
     ids = set(re.findall(r"epgId:\s*'([^']+)'", cfg))
-    if not ids:
-        raise SystemExit("No epgId values in config.js")
     by = {k: [] for k in ids}
     for src_name, url in SOURCES:
         print(f"Fetching {src_name} ...")
         try:
-            xml = urllib.request.urlopen(url, timeout=180).read().decode("utf-8", "ignore")
+            xml = fetch(url)
         except Exception as e:
             print(f"  FAIL {e}")
             continue
-        print(f"  {len(xml)} bytes")
         n = 0
         for m in PROG_RE.finditer(xml):
             attrs = dict(ATTR_RE.findall(m.group(1)))
@@ -82,9 +85,7 @@ def main() -> None:
             tm = TITLE_RE.search(m.group(2))
             if not tm:
                 continue
-            by[ch].append(
-                {"su": su, "eu": eu, "si": si, "ei": ei, "title": clean_title(tm.group(1))}
-            )
+            by[ch].append({"su": su, "eu": eu, "si": si, "ei": ei, "title": clean_title(tm.group(1))})
             n += 1
         print(f"  programmes matched: {n}")
 
@@ -101,8 +102,7 @@ def main() -> None:
         entry = {}
         if current:
             entry["now"] = current["title"]
-            is_ph = bool(re.search(r"programmes?\s+start", current["title"], re.I))
-            if not is_ph:
+            if not re.search(r"programmes?\s+start", current["title"], re.I):
                 entry["until"] = current["ei"].strftime("%H:%M")
             if nxt and not re.search(r"programmes?\s+start", nxt["title"], re.I):
                 entry["next"] = nxt["title"]
@@ -113,8 +113,8 @@ def main() -> None:
     out = {
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "timezone": "Asia/Bangkok",
-        "note": "ICT times; Freeview + Pluto TV + Samsung TV Plus",
-        "source": "freeview+pluto+samsung",
+        "note": "ICT; Freeview + Open-EPG + Pluto + Samsung + Thai IPTV",
+        "source": "multi",
         "channels": channels,
     }
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

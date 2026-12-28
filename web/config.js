@@ -87,10 +87,10 @@ var ETIENNE_CONFIG = {
       { name: 'CNBC UK', detail: 'Business news · UK', short: 'CNBC', epgId: 'CNBCEurope.uk', streams: [
         { type: 'hls', url: 'https://amg01079-nbcuuk-amg01079c2-samsung-gb-1258.playouts.now.amagi.tv/playlist.m3u8' }
       ] },
-      { name: 'Comedy Central', detail: 'Comedy · UK', short: 'CC', preferNative: true, streams: [
+      { name: 'Comedy Central', detail: 'Comedy · UK', short: 'CC', preferNative: true, epgId: 'ComedyCentral.uk', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Comedy-Central-HD/index.m3u8' }
       ] },
-      { name: 'MTV', detail: 'Music & entertainment · UK', short: 'MTV', streams: [
+      { name: 'MTV', detail: 'Music & entertainment · UK', short: 'MTV', epgId: 'MTV.uk', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/MTV-Music/index.m3u8' }
       ] },
       { name: 'GREAT! movies', detail: 'Movies · UK', short: 'GMOV', epgId: 'GreatAction.uk', streams: [
@@ -99,16 +99,16 @@ var ETIENNE_CONFIG = {
       { name: 'GREAT! romance', detail: 'Romance movies · UK', short: 'GROM', epgId: 'GreatMystery.uk', streams: [
         { type: 'hls', url: 'https://amg01753-narrativeentert-greatchristmas-samsunguk-8atls.amagi.tv/playlist/amg01753-narrativeentert-greatchristmas-samsunguk/playlist.m3u8' }
       ] },
-      { name: 'Horse & Country', detail: 'Equestrian & rural · UK', short: 'H&C', streams: [
+      { name: 'Horse & Country', detail: 'Equestrian & rural · UK', short: 'H&C', epgId: 'HorseandCountry.uk', streams: [
         { type: 'hls', url: 'https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8' }
       ] },
       // --- Documentaries ---
-      { name: 'Discovery Channel', detail: 'Documentaries · UK', short: 'DISC', preferNative: true, streams: [
+      { name: 'Discovery Channel', detail: 'Documentaries · UK', short: 'DISC', preferNative: true, epgId: 'DiscoveryChannel.uk', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Discovery-Channel/index.m3u8' },
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Discovery-Science/index.m3u8' },
         { type: 'hls', url: 'http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8' }
       ] },
-      { name: 'Animal Planet', detail: 'Nature · UK', short: 'AP', streams: [
+      { name: 'Animal Planet', detail: 'Nature · UK', short: 'AP', epgId: 'AnimalPlanet.uk', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Animal-Planet-HD/index.m3u8' }
       ] },
       { name: 'Autentic History', detail: 'History documentaries', short: 'AUTH', streams: [
@@ -177,19 +177,19 @@ var ETIENNE_CONFIG = {
     ] },
 
     'Thailand': { note: 'Local & national', list: [
-      { name: 'Thai PBS', detail: 'Public service · News & documentary', short: 'TP', streams: [
+      { name: 'Thai PBS', detail: 'Public service · News & documentary', short: 'TP', epgId: 'ThaiPBS.th', streams: [
         { type: 'hls', url: 'https://thaipbs-live.cdn.byteark.com/live/playlist.m3u8' },
         { type: 'youtube', channel: 'UC5TOFhyb_LxL2VG_Zenhpzw' } ] },
-      { name: 'MCOT HD', detail: 'News & entertainment', short: 'MC', streams: [
+      { name: 'MCOT HD', detail: 'News & entertainment', short: 'MC', epgId: 'MCOT HD.th', streams: [
         { type: 'hls', url: 'https://mcothd-streaming-edge-cdn.mcot.net/tencentmcot/smil:tencentmcot.smil/playlist.m3u8' } ] },
-      { name: 'TNN 16', detail: '24-hour news', short: 'TNN', streams: [{ type: 'youtube', channel: 'UCN-5TkXd9PVabsRecrMSfWg' }] },
-      { name: 'Channel 5', detail: 'News & general', short: '5', streams: [
+      { name: 'TNN 16', detail: '24-hour news', short: 'TNN', epgId: 'TNN.th', streams: [{ type: 'youtube', channel: 'UCN-5TkXd9PVabsRecrMSfWg' }] },
+      { name: 'Channel 5', detail: 'News & general', short: '5', epgId: 'CH5 HD.th', streams: [
         { type: 'hls', url: 'https://nodelive.thaitv5hd.com/hls/tv5hdlive-for-thaitv5hdcom/master.m3u8' } ] },
-      { name: 'Channel 7', detail: 'Drama & entertainment', short: '7', streams: [
+      { name: 'Channel 7', detail: 'Drama & entertainment', short: '7', epgId: '7HD.th', streams: [
         { type: 'hls', url: 'https://live-cdn.ch7.com/out/v1/eafeb02c55b64a15b278b1e66c7fc776/playlist_10.m3u8' } ] },
-      { name: 'Top News', detail: '24-hour news', short: 'TOP', streams: [
+      { name: 'Top News', detail: '24-hour news', short: 'TOP', epgId: 'TNN24.th', streams: [
         { type: 'hls', url: 'https://live.topnews.co.th/hls/topnews_a_720.m3u8' } ] },
-      { name: 'Thai Parliament TV', detail: 'Parliament live', short: 'TPC', streams: [
+      { name: 'Thai Parliament TV', detail: 'Parliament live', short: 'TPC', epgId: 'Parliament.th', streams: [
         { type: 'hls', url: 'https://tv-live.tpchannel.org/live/tv.m3u8' } ] } ] },
 
     'News': { note: 'World news', list: [
@@ -269,7 +269,7 @@ var ETIENNE_CONFIG = {
       { name: 'Autentic History', detail: 'History documentaries', short: 'AUTH', streams: [
         { type: 'hls', url: 'https://9e754fa707344ccca6d84955c8fcaf36.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticHistory/playlist.m3u8' }
       ] },
-      { name: 'Horse & Country', detail: 'Equestrian & rural', short: 'H&C', streams: [
+      { name: 'Horse & Country', detail: 'Equestrian & rural', short: 'H&C', epgId: 'HorseandCountry.uk', streams: [
         { type: 'hls', url: 'https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8' }
       ] },
       { name: 'Pluto Food', detail: 'Food & cooking', short: 'PFOOD', epgId: '5877ac8cb791f4eb4a140d81', streams: [
