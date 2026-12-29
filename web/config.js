@@ -84,8 +84,10 @@ var ETIENNE_CONFIG = {
       { name: 'Channel 5', detail: 'General entertainment · UK (Home test)', short: 'C5', epgId: '5.uk', preferNative: true, streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Channel-5/index.m3u8' }
       ] },
-      { name: 'BBC Three', detail: 'Entertainment · UK (Home test)', short: 'BBC3', epgId: 'BBCThree.uk', streams: [
-        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/BBC-Three-HD/index.m3u8' }
+      { name: 'BBC Three', detail: 'Entertainment · UK (Home test)', short: 'BBC3', epgId: 'BBCThree.uk', preferNative: true, streams: [
+        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/BBC-Three-HD/index.m3u8' },
+        { type: 'hls', url: 'http://94.130.33.171:8089/3/index.m3u8' },
+        { type: 'hls', url: 'https://vs-hls-pushb-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_three_hd/mobile_wifi_main_sd_abr_v2.m3u8' }
       ] },
       { name: 'More4', detail: 'Entertainment · UK (Home test)', short: 'M4', epgId: 'More4.uk', streams: [
         { type: 'hls', url: 'http://94.130.33.171:8089/28/index.m3u8' }
@@ -93,8 +95,10 @@ var ETIENNE_CONFIG = {
       { name: '4seven', detail: 'Entertainment · UK (Home test)', short: '4S', epgId: '4seven.uk', streams: [
         { type: 'hls', url: 'http://94.130.33.171:8089/29/index.m3u8' }
       ] },
-      { name: '5STAR', detail: 'Entertainment · UK (Home test)', short: '5*', epgId: '5STAR.uk', preferNative: true, streams: [
-        { type: 'hls', url: 'http://94.130.33.171:8089/31/index.m3u8' }
+      { name: '5STAR', detail: 'Entertainment · UK (Home test)', short: '5*', epgId: '5Star.uk', preferNative: true, streams: [
+        { type: 'hls', url: 'http://94.130.33.171:8089/31/index.m3u8' },
+        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/5STAR/index.m3u8' },
+        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/5Star-HD/index.m3u8' }
       ] },
       { name: '5USA', detail: 'Entertainment · UK (Home test)', short: '5USA', epgId: '5USA.uk', preferNative: true, streams: [
         { type: 'hls', url: 'http://94.130.33.171:8089/32/index.m3u8' }
@@ -102,13 +106,13 @@ var ETIENNE_CONFIG = {
       { name: '5Action', detail: 'Entertainment · UK (Home test)', short: '5Act', epgId: '5Action.uk', preferNative: true, streams: [
         { type: 'hls', url: 'http://94.130.33.171:8089/54/index.m3u8' }
       ] },
-      { name: 'U&Dave', detail: 'Entertainment · UK (Home test)', short: 'Dave', epgId: 'UDave.uk', streams: [
+      { name: 'U&Dave', detail: 'Entertainment · UK (Home test)', short: 'Dave', epgId: 'UAndDave.uk', streams: [
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Dave-HD/index.m3u8' }
       ] },
-      { name: 'U&Yesterday', detail: 'Documentary · UK (Home test)', short: 'Yest', epgId: 'UYesterday.uk', streams: [
+      { name: 'U&Yesterday', detail: 'Documentary · UK (Home test)', short: 'Yest', epgId: 'UAndYesterday.uk', streams: [
         { type: 'hls', url: 'http://94.130.33.171:8089/44/index.m3u8' }
       ] },
-      { name: 'U&Drama', detail: 'Entertainment · UK (Home test)', short: 'Drama', epgId: 'UDrama.uk', streams: [
+      { name: 'U&Drama', detail: 'Entertainment · UK (Home test)', short: 'Drama', epgId: 'UAndDrama.uk', streams: [
         { type: 'hls', url: 'http://94.130.33.171:8089/61/index.m3u8' }
       ] },
       { name: 'Really', detail: 'Lifestyle · UK (Home test)', short: 'Really', epgId: 'Really.uk', streams: [
@@ -117,10 +121,10 @@ var ETIENNE_CONFIG = {
       { name: 'Challenge', detail: 'Entertainment · UK (Home test)', short: 'Chal', epgId: 'Challenge.uk', streams: [
         { type: 'hls', url: 'http://94.130.33.171:8089/56/index.m3u8' }
       ] },
-      { name: 'GREAT! tv', detail: 'Entertainment · UK (Home test)', short: 'GRtv', epgId: 'GREATtv.uk', streams: [
+      { name: 'GREAT! tv', detail: 'Entertainment · UK (Home test)', short: 'GRtv', epgId: 'GreatTV.uk', streams: [
         { type: 'hls', url: 'http://94.130.33.171:8089/60/index.m3u8' }
       ] },
-      { name: 'TalkTV', detail: 'News · UK (Home test)', short: 'Talk', epgId: 'TalkTV.uk', streams: [
+      { name: 'TalkTV', detail: 'News · UK (Home test)', short: 'Talk', epgId: 'Talk.uk', streams: [
         { type: 'hls', url: 'https://488f4ce4.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfVGFsa19ITFM/playlist.m3u8' }
       ] },
       { name: 'Sky Arts', detail: 'Culture · UK (Home test)', short: 'Arts', epgId: 'SkyArts.uk', streams: [
