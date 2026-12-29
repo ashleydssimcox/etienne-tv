@@ -1,271 +1,271 @@
 {
-  "generated": "2026-12-29T11:21:22Z",
+  "generated": "2026-12-29T15:10:31Z",
   "timezone": "Asia/Bangkok",
-  "note": "ICT; Freeview + Open-EPG + Pluto + Samsung + Thai IPTV",
+  "note": "ICT multi-source",
   "source": "multi",
   "channels": {
-    "561c5b0dada51f8004c4d855": {
-      "now": "How to Stuff a Wild Bikini",
-      "until": "20:15",
-      "next": "Tower of London",
-      "nextAt": "20:15"
-    },
-    "France24English.fr": {
-      "now": "Arts24",
-      "until": "18:30",
-      "next": "News",
-      "nextAt": "18:30"
-    },
-    "GreatMystery.uk": {
-      "now": "Murder, She Wrote",
-      "until": "19:00",
-      "next": "Murder, She Baked: A Deadly Recipe",
-      "nextAt": "19:00"
-    },
-    "5877ac8cb791f4eb4a140d81": {
-      "now": "Yes Chef",
-      "until": "19:00",
-      "next": "Yes Chef",
-      "nextAt": "19:00"
-    },
-    "ITV3.uk": {
-      "now": "Carry On Screaming",
-      "until": "19:00",
-      "next": "Carry On Up the Khyber",
-      "nextAt": "19:00"
-    },
-    "HorseandCountry.uk": {
-      "now": "Mustangs&apos; Corral",
-      "until": "19:00",
-      "next": "Megan&apos;s Ride to Win",
-      "nextAt": "19:00"
-    },
-    "BBCTwoHD.uk": {
-      "now": "All about Eve",
-      "until": "19:30",
-      "next": "Best of Seven Worlds, One Planet",
-      "nextAt": "19:30"
-    },
-    "5db0ad56edc89300090d2ebb": {
-      "now": "Rocka-A-Doodle",
-      "until": "19:39",
-      "next": "The Secret of N.I.M.H. 2: Timmy to the Rescue",
-      "nextAt": "19:39"
+    "5f15e32b297f96000768f928": {
+      "now": "The Odd Couple",
+      "until": "22:30",
+      "next": "The Odd Couple",
+      "nextAt": "22:30"
     },
     "5ce4475cd43850831ca91ce7": {
       "now": "Classic Doctor Who",
-      "until": "18:37",
+      "until": "22:24",
       "next": "Classic Doctor Who",
-      "nextAt": "18:37"
-    },
-    "5c665db3e6c01b72c4977bc2": {
-      "now": "Zodiac",
-      "until": "20:45",
-      "next": "Bad Ass",
-      "nextAt": "20:45"
-    },
-    "569546031a619b8f07ce6e25": {
-      "now": "Rosario",
-      "until": "18:45",
-      "next": "May",
-      "nextAt": "18:45"
+      "nextAt": "22:24"
     },
     "NHKWorldJapan.jp": {
-      "now": "Sweet Family Secret",
-      "until": "18:28",
-      "next": "Direct Talk",
-      "nextAt": "18:28"
-    },
-    "DiscoveryChannel.uk": {
-      "now": "Alaskan Bush People",
-      "until": "19:00",
-      "next": "Deadliest Catch",
-      "nextAt": "19:00"
-    },
-    "EuronewsEnglish.fr": {
-      "now": "News",
-      "until": "18:30",
-      "next": "Euronews Now",
-      "nextAt": "18:30"
-    },
-    "USBA370000104": {},
-    "USBC39000171G": {
-      "now": "Good Morning America First Look",
-      "until": "18:30",
-      "next": "Good Morning America First Look",
-      "nextAt": "18:30"
-    },
-    "7HD.th": {},
-    "TNN24.th": {},
-    "BloombergTVEurope.uk": {
-      "now": "Bloomberg Surveillance",
-      "until": "21:00",
-      "next": "Bloomberg Markets",
-      "nextAt": "21:00"
+      "now": "Matsuri: The Heartbeat of Japan",
+      "until": "22:20",
+      "next": "Nun's Seasonal Calendar",
+      "nextAt": "22:20"
     },
     "5b4fc274694c027be6ed3eea": {
       "now": "Fringe",
-      "until": "18:30",
+      "until": "22:30",
       "next": "Fringe",
-      "nextAt": "18:30"
-    },
-    "6887a8fd8e92b5e0a7244e88": {
-      "now": "Ancient Aliens",
-      "until": "18:50",
-      "next": "Ancient Aliens",
-      "nextAt": "18:50"
-    },
-    "ITV2.uk": {
-      "now": "Wheel of Fortune",
-      "until": "19:10",
-      "next": "Celebrity Catchphrase",
-      "nextAt": "19:10"
-    },
-    "MTV.uk": {
-      "now": "Beauty and the Geek Australia",
-      "until": "19:00",
-      "next": "Beauty and the Geek Australia",
-      "nextAt": "19:00"
-    },
-    "MCOT HD.th": {},
-    "AnimalPlanet.uk": {
-      "now": "Animal Cops San Francisco",
-      "until": "19:00",
-      "next": "Animal Cops San Francisco",
-      "nextAt": "19:00"
-    },
-    "GreatAction.uk": {
-      "now": "Burn Notice",
-      "until": "19:00",
-      "next": "Knight Rider",
-      "nextAt": "19:00"
-    },
-    "5f31fd1b4c510e00071c3103": {
-      "now": "Rookie Blue",
-      "until": "18:45",
-      "next": "The Closer",
-      "nextAt": "18:45"
+      "nextAt": "22:30"
     },
     "Parliament.th": {},
-    "60fb040d4795a6000762fe8f": {
-      "now": "The Adventures of Super Mario Bros. 3",
-      "until": "18:30",
-      "next": "The Adventures of Super Mario Bros. 3",
-      "nextAt": "18:30"
-    },
-    "AlJazeeraEnglish.qa": {
-      "now": "News Live",
-      "until": "18:30",
-      "next": "Inside Story",
-      "nextAt": "18:30"
-    },
+    "MCOT HD.th": {},
     "ITV4.uk": {
-      "now": "Sharpe",
-      "until": "20:30",
-      "next": "ITV Racing: Live from Newbury",
-      "nextAt": "20:30"
+      "now": "ITV Racing: Live from Newbury",
+      "until": "22:50",
+      "next": "Guns of the Magnificent Seven",
+      "nextAt": "22:50"
     },
-    "5.uk": {
-      "now": "The Railway Children Return",
-      "until": "19:00",
-      "next": "5 News at Lunchtime",
-      "nextAt": "19:00"
-    },
-    "Channel4London.uk": {
-      "now": "Next Goal Wins",
-      "until": "20:15",
-      "next": "Channel 4 News Summary",
-      "nextAt": "20:15"
-    },
-    "ThaiPBS.th": {},
-    "CH5 HD.th": {},
-    "BBCNews.uk": {
-      "now": "BBC News",
-      "until": "18:30",
-      "next": "Talking Movies",
-      "nextAt": "18:30"
+    "ComedyCentral.uk": {
+      "now": "Friends",
+      "until": "22:15",
+      "next": "Friends",
+      "nextAt": "22:15"
     },
     "BBCFourHD.uk": {
       "now": "Programmes start at 2:00am"
     },
-    "5812b3a4249444e05d09cc46": {
-      "now": "Operation Repo",
-      "until": "18:30",
-      "next": "Operation Repo",
-      "nextAt": "18:30"
+    "CNBCEurope.uk": {
+      "now": "Squawk on the Street",
+      "until": "22:30",
+      "next": "Squawk on the Street",
+      "nextAt": "22:30"
+    },
+    "TNN24.th": {},
+    "5812be1c249444e05d09cc50": {
+      "now": "World's Most Evil Killers",
+      "until": "23:00",
+      "next": "World's Most Evil Killers",
+      "nextAt": "23:00"
+    },
+    "EuronewsEnglish.fr": {
+      "now": "The European Debrief",
+      "until": "22:12",
+      "next": "News",
+      "nextAt": "22:12"
+    },
+    "561c5b0dada51f8004c4d855": {
+      "now": "The Hound Of The Baskervilles",
+      "until": "00:00",
+      "next": "Come Back, Little Sheba",
+      "nextAt": "00:00"
+    },
+    "BloombergTVEurope.uk": {
+      "now": "Bloomberg Markets",
+      "until": "05:00",
+      "next": "Bloomberg Chief Future Officer",
+      "nextAt": "05:00"
+    },
+    "CH5 HD.th": {},
+    "7HD.th": {},
+    "GreatAction.uk": {
+      "now": "Lawman",
+      "until": "23:06",
+      "next": "This Week Back Then",
+      "nextAt": "23:06"
+    },
+    "HorseandCountry.uk": {
+      "now": "SICAB",
+      "until": "22:45",
+      "next": "SICAB",
+      "nextAt": "22:45"
+    },
+    "GB1300001RX": {
+      "now": "DW News",
+      "until": "22:15",
+      "next": "Shift",
+      "nextAt": "22:15"
+    },
+    "BBCTwoHD.uk": {
+      "now": "Ben-Hur",
+      "until": "00:25",
+      "next": "Whisky Galore!",
+      "nextAt": "00:25"
     },
     "65c69bbfd77d450008c7ffee": {
       "now": "Star Trek: Deep Space Nine",
-      "until": "19:00",
+      "until": "23:00",
       "next": "Star Trek: Deep Space Nine",
-      "nextAt": "19:00"
-    },
-    "5f15e32b297f96000768f928": {
-      "now": "Maude",
-      "until": "18:30",
-      "next": "Maude",
-      "nextAt": "18:30"
-    },
-    "TNN.th": {},
-    "633354b63df9700007f6a1b7": {
-      "now": "Rules of Engagement",
-      "until": "18:30",
-      "next": "Rules of Engagement",
-      "nextAt": "18:30"
+      "nextAt": "23:00"
     },
     "BBCOneLondonHD.uk": {
-      "now": "Lyle, Lyle, Crocodile",
-      "until": "18:35",
-      "next": "Homes Under the Hammer",
-      "nextAt": "18:35"
+      "now": "Chicken Run",
+      "until": "22:40",
+      "next": "How to Train Your Dragon",
+      "nextAt": "22:40"
     },
-    "66df8a29b25d2b0008fc5fe0": {
-      "now": "Loons: A Cry From the Mist",
-      "until": "19:01",
-      "next": "Mama Twiga: In the Garden of Eden",
-      "nextAt": "19:01"
+    "5812b3a4249444e05d09cc46": {
+      "now": "Operation Repo",
+      "until": "22:30",
+      "next": "Operation Repo",
+      "nextAt": "22:30"
     },
-    "ComedyCentral.uk": {
-      "now": "Gnomeo And Juliet",
-      "until": "19:40",
-      "next": "Friends",
-      "nextAt": "19:40"
+    "USBC39000171G": {
+      "now": "ABC News Live First",
+      "until": "22:30",
+      "next": "ABC News Live First",
+      "nextAt": "22:30"
     },
-    "ITV1London.uk": {
-      "now": "This Morning",
-      "until": "19:30",
-      "next": "ITV Lunchtime News",
-      "nextAt": "19:30"
+    "E4.uk": {
+      "now": "Modern Family",
+      "until": "22:30",
+      "next": "Modern Family",
+      "nextAt": "22:30"
+    },
+    "5c665db3e6c01b72c4977bc2": {
+      "now": "Bad Ass",
+      "until": "22:45",
+      "next": "Coherence",
+      "nextAt": "22:45"
+    },
+    "Channel4London.uk": {
+      "now": "The Poseidon Adventure",
+      "until": "23:25",
+      "next": "Men in Black: International",
+      "nextAt": "23:25"
+    },
+    "AnimalPlanet.uk": {
+      "now": "The Zoo",
+      "until": "23:00",
+      "next": "The Zoo",
+      "nextAt": "23:00"
     },
     "6000a5a9e767980007b497ca": {
       "now": "The First 48",
-      "until": "18:58",
+      "until": "23:00",
       "next": "The First 48",
-      "nextAt": "18:58"
+      "nextAt": "23:00"
     },
-    "GB1300001RX": {
-      "now": "Tomorrow Today",
-      "until": "18:30",
-      "next": "In Good Shape",
-      "nextAt": "18:30"
+    "France24English.fr": {
+      "now": "News",
+      "until": "22:15",
+      "next": "The 51 Percent",
+      "nextAt": "22:15"
     },
-    "5812be1c249444e05d09cc50": {
-      "now": "Killer Mysteries",
-      "until": "18:30",
-      "next": "Killer Mysteries",
-      "nextAt": "18:30"
+    "MTV.uk": {
+      "now": "Charmed",
+      "until": "23:00",
+      "next": "Charmed",
+      "nextAt": "23:00"
     },
-    "CNBCEurope.uk": {
-      "now": "US Squawk Box",
-      "until": "18:30",
-      "next": "US Squawk Box",
-      "nextAt": "18:30"
+    "ITV2.uk": {
+      "now": "Night at the Museum: Battle of the Smithsonian",
+      "until": "22:15",
+      "next": "FYI Daily",
+      "nextAt": "22:15"
     },
-    "E4.uk": {
-      "now": "The Fresh Prince of Bel-Air",
-      "until": "18:30",
-      "next": "The Fresh Prince of Bel-Air",
-      "nextAt": "18:30"
-    }
+    "66df8a29b25d2b0008fc5fe0": {
+      "now": "To Be Announced",
+      "until": "23:06",
+      "next": "Wild Rockies",
+      "nextAt": "23:06"
+    },
+    "AlJazeeraEnglish.qa": {
+      "now": "Newshour",
+      "until": "23:00",
+      "next": "News Live",
+      "nextAt": "23:00"
+    },
+    "USBA370000104": {},
+    "ITV1London.uk": {
+      "now": "Tipping Point: Lucky Stars",
+      "until": "22:35",
+      "next": "The Chase",
+      "nextAt": "22:35"
+    },
+    "5877ac8cb791f4eb4a140d81": {
+      "now": "Hotel Hell",
+      "until": "23:00",
+      "next": "Hotel Hell",
+      "nextAt": "23:00"
+    },
+    "5f31fd1b4c510e00071c3103": {
+      "now": "The Closer",
+      "until": "22:45",
+      "next": "The Closer",
+      "nextAt": "22:45"
+    },
+    "60fb040d4795a6000762fe8f": {
+      "now": "He-Man and the Masters of the Universe",
+      "until": "22:30",
+      "next": "He-Man and the Masters of the Universe",
+      "nextAt": "22:30"
+    },
+    "5.uk": {
+      "now": "The Young Victoria",
+      "until": "22:35",
+      "next": "Entertainment News on 5",
+      "nextAt": "22:35"
+    },
+    "569546031a619b8f07ce6e25": {
+      "now": "Dead End",
+      "until": "22:30",
+      "next": "Scream",
+      "nextAt": "22:30"
+    },
+    "DiscoveryChannel.uk": {
+      "now": "How It's Made",
+      "until": "22:30",
+      "next": "How It's Made",
+      "nextAt": "22:30"
+    },
+    "633354b63df9700007f6a1b7": {
+      "now": "Two and a Half Men",
+      "until": "22:30",
+      "next": "Two and a Half Men",
+      "nextAt": "22:30"
+    },
+    "GreatMystery.uk": {
+      "now": "Diagnosis Murder",
+      "until": "23:00",
+      "next": "Diagnosis Murder",
+      "nextAt": "23:00"
+    },
+    "ITV3.uk": {
+      "now": "Midsomer Murders",
+      "until": "23:00",
+      "next": "Midsomer Murders",
+      "nextAt": "23:00"
+    },
+    "6887a8fd8e92b5e0a7244e88": {
+      "now": "Ancient Aliens",
+      "until": "22:16",
+      "next": "Ancient Aliens",
+      "nextAt": "22:16"
+    },
+    "5db0ad56edc89300090d2ebb": {
+      "now": "Pebble And The Penguin",
+      "until": "22:23",
+      "next": "BLURT!",
+      "nextAt": "22:23"
+    },
+    "BBCNews.uk": {
+      "now": "BBC News",
+      "until": "22:30",
+      "next": "The President's Path",
+      "nextAt": "22:30"
+    },
+    "ThaiPBS.th": {},
+    "TNN.th": {}
   }
 }

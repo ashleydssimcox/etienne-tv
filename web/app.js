@@ -31,7 +31,7 @@
     epgLoading = true;
     var x = new XMLHttpRequest();
     // Cache-bust so the TV does not keep last night's guide after GitHub updates epg.json
-    x.open('GET', (C.assetBase || '') + 'epg.json?t=' + new Date().getTime(), true);
+    x.open('GET', (C.assetBase || '') + 'epg.json?t=' + new Date().getTime() + '&r=' + Math.random().toString(36).slice(2), true);
     x.onreadystatechange = function () {
       if (x.readyState !== 4) return;
       epgLoading = false;
@@ -43,7 +43,8 @@
           epgCache = {};
         }
       } catch (e) { if (!epgCache) epgCache = {}; }
-      if (state.screen === 'tv') render('tv', focused && focused.id);
+      // Redraw list with new guide text; skipEpg avoids a fetch loop
+      if (state.screen === 'tv') render('tv', focused && focused.id, { skipEpg: true });
       if (state.screen === 'player') {
         var b = document.querySelector('.player-banner small');
         var ch = currentChannel();
@@ -516,9 +517,10 @@
 
   // ---------- rendering and focus ----------
   var focused = null;
-  function render(screen, focusId) {
-    // Always refresh guide when opening Live TV list
-    if (screen === 'tv') loadEpg(true);
+  function render(screen, focusId, opts) {
+    opts = opts || {};
+    // Refresh guide whenever Live TV list is shown (not when only re-drawing after EPG arrives)
+    if (screen === 'tv' && !opts.skipEpg) loadEpg(true);
     if (screen !== state.screen) document.getElementById('toast').className = '';
     stopHls();
     state.screen = screen;
