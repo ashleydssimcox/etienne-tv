@@ -73,10 +73,10 @@ body { font-family: Arial, Helvetica, sans-serif; }
 .channel-copy strong { display: block; font-size: 24px; font-weight: 400; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .channel-copy .epg { display: block; }
 .channel-copy .epg-now,
-.channel-copy .epg-next { display: block; font-size: 16px; line-height: 1.35; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.channel-copy .epg-now { color: rgba(244,242,237,.88); }
-.channel-copy .epg-next { color: rgba(244,242,237,.55); margin-top: 2px; }
-.channel-copy .epg em { font-style: normal; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; margin-right: 10px; color: #d6c4a5; }
+.channel-copy .epg-next { display: block; font-size: 20px; line-height: 1.4; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400; }
+.channel-copy .epg-now { color: #f4f2ed; }
+.channel-copy .epg-next { color: rgba(244,242,237,.78); margin-top: 4px; }
+.channel-copy .epg em { font-style: normal; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 14px; margin-right: 12px; color: #e8d5b0; }
 .channel-copy small { font-size: 12px; letter-spacing: .08em; color: rgba(244,242,237,.62); }
 .play { color: #d6c4a5; font-size: 14px; }
 /* Slightly taller rows so two guide lines fit comfortably */
@@ -442,12 +442,12 @@ video.stream { object-fit: cover; }
   -webkit-flex: none;
   flex: none;
   -webkit-box-flex: 0;
-  height: 118px;
-  min-height: 118px;
-  max-height: 118px;
+  height: 128px;
+  min-height: 128px;
+  max-height: 128px;
   margin-top: 0;
   margin-bottom: 12px;
-  padding: 14px 22px;
+  padding: 16px 22px;
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
 }
@@ -469,15 +469,20 @@ video.stream { object-fit: cover; }
 }
 .channels-wide .channel-copy .epg-now,
 .channels-wide .channel-copy .epg-next {
-  font-size: 18px;
-  line-height: 1.35;
-  letter-spacing: .02em;
+  font-size: 22px;
+  line-height: 1.4;
+  letter-spacing: .01em;
   max-width: 1400px;
+  font-weight: 400;
 }
+.channels-wide .channel-copy .epg-now { color: #f4f2ed; }
+.channels-wide .channel-copy .epg-next { color: rgba(244,242,237,.8); }
 .channels-wide .channel-copy .epg em {
-  font-size: 13px;
-  letter-spacing: .16em;
-  margin-right: 12px;
+  font-size: 15px;
+  letter-spacing: .14em;
+  margin-right: 14px;
+  color: #e8d5b0;
+  font-weight: 600;
 }
 .channels-wide .channel-copy small {
   font-size: 18px;
