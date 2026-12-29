@@ -11,19 +11,23 @@
     return epgCache[ch.epgId] || null;
   }
   // One line under the channel name: "Title - until HH:MM | Next: Title - at HH:MM" (Thailand times from epg.json)
-  function epgLine(ch) {
+  function epgParts(ch) {
     var ep = epgFor(ch);
-    if (!ep || !ep.now) return 'No guide information available';
+    if (!ep || !ep.now) return { now: 'No guide information available', next: '' };
     var title = String(ep.now).replace(/^\.+/, '').replace(/\s+/g, ' ').trim();
-    // BBC Four-style placeholders: only show when programmes start, not until/next noise
-    if (/programmes?\s+start/i.test(title)) return title;
-    if (/programmes?\s+start/i.test(title)) return title;
-    var s = 'Now: ' + title + (ep.until ? ' until ' + ep.until : '');
+    if (/programmes?\s+start/i.test(title)) return { now: title, next: '' };
+    var nowLine = title + (ep.until ? ' · until ' + ep.until : '');
+    var nextLine = '';
     if (ep.next) {
       var nt = String(ep.next).replace(/^\.+/, '').replace(/\s+/g, ' ').trim();
-      if (!/programmes?\s+start/i.test(nt)) s += ' | Next: ' + nt + (ep.nextAt ? ' at ' + ep.nextAt : '');
+      if (!/programmes?\s+start/i.test(nt)) nextLine = nt + (ep.nextAt ? ' · at ' + ep.nextAt : '');
     }
-    return s;
+    return { now: nowLine, next: nextLine };
+  }
+  function epgLine(ch) {
+    var p = epgParts(ch);
+    if (!p.next) return p.now.indexOf('No guide') === 0 || /programmes?\s+start/i.test(p.now) ? p.now : ('Now: ' + p.now);
+    return 'Now: ' + p.now + ' | Next: ' + p.next;
   }
   function loadEpg(force) {
     if (epgLoading) return;
@@ -234,9 +238,11 @@
       var rows = '<div class="channels channels-wide">';
       for (var j = 0; j < list.length; j++) {
         var ch = list[j];
-        var line = epgLine(ch);
+        var p = epgParts(ch);
+        var guide = '<span class="epg-now"><em>Now</em> ' + esc(p.now) + '</span>';
+        if (p.next) guide += '<span class="epg-next"><em>Next</em> ' + esc(p.next) + '</span>';
         rows += '<div class="channel focusable' + (j === state.channel ? ' selected' : '') + '" id="ch-' + j + '" data-act="channel" data-arg="' + j + '">' +
-          '<span class="mark">' + esc(ch.short || '') + '</span><span class="channel-copy"><strong>' + esc(ch.name) + '</strong><small>' + esc(line) + '</small></span><span class="play">' + (ch.streams ? '▶' : '') + '</span></div>';
+          '<span class="mark">' + esc(ch.short || '') + '</span><span class="channel-copy"><strong>' + esc(ch.name) + '</strong><span class="epg">' + guide + '</span></span><span class="play">' + (ch.streams ? '▶' : '') + '</span></div>';
       }
       rows += '</div>';
       var main = '<div class="tv-main"><div class="tv-top"><div><p class="kicker">' + esc(cats[state.category].note) + '</p><h2 class="cat-title">' + esc(state.category) +

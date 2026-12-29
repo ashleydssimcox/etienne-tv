@@ -67,12 +67,20 @@ body { font-family: Arial, Helvetica, sans-serif; }
 .cat.active .cat-number, .cat.active .cat-arrow { color: #d6c4a5; opacity: 1; }
 .cat.focused { outline: 2px solid #d6c4a5; color: #fff; }
 .channels { -webkit-flex: 1; flex: 1; margin-right: 48px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
-.channel { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-top: 10px; padding: 0 22px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.17); }
+.channel { -webkit-flex: 0 0 auto; flex: 0 0 auto; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-top: 10px; min-height: 88px; padding: 12px 22px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.17); }
 .mark { width: 64px; height: 64px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; font-size: 15px; font-weight: 700; letter-spacing: -.03em; margin-right: 20px; -webkit-flex-shrink: 0; flex-shrink: 0; }
 .channel-copy { -webkit-flex: 1; flex: 1; min-width: 0; }
-.channel-copy strong { display: block; font-size: 22px; font-weight: 400; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.channel-copy strong { display: block; font-size: 24px; font-weight: 400; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.channel-copy .epg { display: block; }
+.channel-copy .epg-now,
+.channel-copy .epg-next { display: block; font-size: 16px; line-height: 1.35; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.channel-copy .epg-now { color: rgba(244,242,237,.88); }
+.channel-copy .epg-next { color: rgba(244,242,237,.55); margin-top: 2px; }
+.channel-copy .epg em { font-style: normal; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; margin-right: 10px; color: #d6c4a5; }
 .channel-copy small { font-size: 12px; letter-spacing: .08em; color: rgba(244,242,237,.62); }
 .play { color: #d6c4a5; font-size: 14px; }
+/* Slightly taller rows so two guide lines fit comfortably */
+.channel { min-height: 88px; padding: 12px 22px; }
 .channel.selected { border-color: rgba(214,196,165,.6); background: rgba(214,196,165,.07); }
 .channel.focused { border-color: #d6c4a5; background: rgba(214,196,165,.13); outline: 1px solid #d6c4a5; }
 .now { width: 560px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
@@ -434,12 +442,12 @@ video.stream { object-fit: cover; }
   -webkit-flex: none;
   flex: none;
   -webkit-box-flex: 0;
-  height: 100px;
-  min-height: 100px;
-  max-height: 100px;
+  height: 118px;
+  min-height: 118px;
+  max-height: 118px;
   margin-top: 0;
   margin-bottom: 12px;
-  padding: 12px 22px;
+  padding: 14px 22px;
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
 }
@@ -457,10 +465,22 @@ video.stream { object-fit: cover; }
   font-size: 28px;
   font-weight: 400;
   letter-spacing: -.01em;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+}
+.channels-wide .channel-copy .epg-now,
+.channels-wide .channel-copy .epg-next {
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: .02em;
+  max-width: 1400px;
+}
+.channels-wide .channel-copy .epg em {
+  font-size: 13px;
+  letter-spacing: .16em;
+  margin-right: 12px;
 }
 .channels-wide .channel-copy small {
-  font-size: 20px;
+  font-size: 18px;
   letter-spacing: .02em;
   line-height: 1.35;
   text-transform: none;
