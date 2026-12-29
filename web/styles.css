@@ -136,6 +136,8 @@ body { font-family: Arial, Helvetica, sans-serif; }
 .preview.playing .preview-mark, .preview.playing .preview-label { display: none; }
 .stream { width: 100%; height: 100%; border: 0; background: #000; display: block; }
 video.stream { object-fit: contain; background: #000; }
+video.stream.stream-fill { object-fit: fill; }
+video.stream.stream-cover { object-fit: cover; }
 .stream-msg { position: absolute; left: 0; right: 0; top: 50%; text-align: center; color: rgba(244,242,237,.62); font-size: 18px; }
 
 /* Stream loading spinner */

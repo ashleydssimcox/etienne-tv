@@ -85,9 +85,14 @@ var ETIENNE_CONFIG = {
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/Channel-5/index.m3u8' }
       ] },
       { name: 'BBC Three', detail: 'Entertainment · UK (Home test)', short: 'BBC3', epgId: 'BBCThree.uk', preferNative: true, streams: [
-        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/BBC-Three-HD/index.m3u8' },
-        { type: 'hls', url: 'http://94.130.33.171:8089/3/index.m3u8' },
-        { type: 'hls', url: 'https://vs-hls-pushb-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_three_hd/mobile_wifi_main_sd_abr_v2.m3u8' }
+        { type: 'hls', url: 'https://vs-hls-pushb-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_three_hd/mobile_wifi_main_sd_abr_v2.m3u8' },
+        { type: 'hls', url: 'https://vs-hls-pushb-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_three_hd/mobile_wifi_main_hd_abr_v2.m3u8' },
+        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/BBC-Three-HD/index.m3u8' }
+      ] },
+      { name: 'CBBC', detail: 'Kids · UK (Home test)', short: 'CBBC', epgId: 'CBBC.uk', preferNative: true, streams: [
+        { type: 'hls', url: 'http://41.180.140.146:4202/bysid/6972' },
+        { type: 'hls', url: 'https://vs-hls-pushb-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:cbbc_hd/mobile_wifi_main_hd_abr_v2.m3u8' },
+        { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/CBBC-HD/index.m3u8' }
       ] },
       { name: 'More4', detail: 'Entertainment · UK (Home test)', short: 'M4', epgId: 'More4.uk', streams: [
         { type: 'hls', url: 'http://94.130.33.171:8089/28/index.m3u8' }
@@ -95,7 +100,7 @@ var ETIENNE_CONFIG = {
       { name: '4seven', detail: 'Entertainment · UK (Home test)', short: '4S', epgId: '4seven.uk', streams: [
         { type: 'hls', url: 'http://94.130.33.171:8089/29/index.m3u8' }
       ] },
-      { name: '5STAR', detail: 'Entertainment · UK (Home test)', short: '5*', epgId: '5Star.uk', preferNative: true, streams: [
+      { name: '5STAR', detail: 'Entertainment · UK (Home test)', short: '5*', epgId: '5Star.uk', preferNative: true, videoFit: 'fill', streams: [
         { type: 'hls', url: 'http://94.130.33.171:8089/31/index.m3u8' },
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/5STAR/index.m3u8' },
         { type: 'hls', url: 'http://85.237.89.70:9590/uk-s/5Star-HD/index.m3u8' }
@@ -103,7 +108,7 @@ var ETIENNE_CONFIG = {
       { name: '5USA', detail: 'Entertainment · UK (Home test)', short: '5USA', epgId: '5USA.uk', preferNative: true, streams: [
         { type: 'hls', url: 'http://94.130.33.171:8089/32/index.m3u8' }
       ] },
-      { name: '5Action', detail: 'Entertainment · UK (Home test)', short: '5Act', epgId: '5Action.uk', preferNative: true, streams: [
+      { name: '5Action', detail: 'Entertainment · UK (Home test)', short: '5Act', epgId: '5Action.uk', preferNative: true, videoFit: 'fill', streams: [
         { type: 'hls', url: 'http://94.130.33.171:8089/54/index.m3u8' }
       ] },
       { name: 'U&Dave', detail: 'Entertainment · UK (Home test)', short: 'Dave', epgId: 'UAndDave.uk', streams: [

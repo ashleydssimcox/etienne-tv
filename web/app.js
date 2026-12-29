@@ -133,7 +133,8 @@
       var step = plan[i++], tries = i, label = ch.name + ' · try ' + tries + ' (' + step.how + ') ';
       if (step.how === 'hls.js' && !hlsReady) { attempt(); return; }
       if (step.how === 'youtube') { el.innerHTML = streamHtml(step.s, muted); status(label + 'loading'); return; }
-      el.innerHTML = '<div class="stream-loader"><div class="stream-spinner"></div><span>Loading…</span></div><video class="stream" autoplay playsinline' + (muted ? ' muted' : '') + '></video>';
+      var fitClass = (ch.videoFit === 'fill') ? ' stream-fill' : (ch.videoFit === 'cover' ? ' stream-cover' : '');
+      el.innerHTML = '<div class="stream-loader"><div class="stream-spinner"></div><span>Loading…</span></div><video class="stream' + fitClass + '" autoplay playsinline' + (muted ? ' muted' : '') + '></video>';
       var v = el.querySelector('video'), playing = false, done = false;
       function hideLoader() {
         var ldr = el.querySelector('.stream-loader');
