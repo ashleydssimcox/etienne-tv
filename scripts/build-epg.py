@@ -93,13 +93,24 @@ def main() -> None:
     channels = {}
     for ch, progs in by.items():
         progs.sort(key=lambda p: p["su"])
+        # Keep a rolling window for the client to compute Now/Next itself
+        window = [p for p in progs if p["eu"] >= now_utc - timedelta(hours=2) and p["su"] <= now_utc + timedelta(hours=18)]
+        if not window:
+            window = progs[:12]
+        schedule = []
+        for p in window[:40]:
+            schedule.append({
+                "title": p["title"],
+                "start": p["su"].strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "stop": p["eu"].strftime("%Y-%m-%dT%H:%M:%SZ"),
+            })
         current = nxt = None
         for p in progs:
             if p["su"] <= now_utc < p["eu"]:
                 current = p
             elif p["su"] > now_utc and nxt is None:
                 nxt = p
-        entry = {}
+        entry = {"programmes": schedule}
         if current:
             entry["now"] = current["title"]
             if not re.search(r"programmes?\s+start", current["title"], re.I):
@@ -108,12 +119,12 @@ def main() -> None:
                 entry["next"] = nxt["title"]
                 entry["nextAt"] = nxt["si"].strftime("%H:%M")
         channels[ch] = entry
-        print(f"  {ch}: {entry.get('now', '—')}")
+        print(f"  {ch}: {entry.get('now', '—')} ({len(schedule)} slots)")
 
     out = {
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "timezone": "Asia/Bangkok",
-        "note": "ICT; Freeview + Open-EPG + Pluto + Samsung + Thai IPTV",
+        "note": "ICT; schedule-based; Freeview + Open-EPG + Pluto + Samsung + Thai",
         "source": "multi",
         "channels": channels,
     }

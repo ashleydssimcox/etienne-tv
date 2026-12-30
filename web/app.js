@@ -11,59 +11,52 @@
     return epgCache[ch.epgId] || null;
   }
   // One line under the channel name: "Title - until HH:MM | Next: Title - at HH:MM" (Thailand times from epg.json)
-  // Thailand local HH:MM as minutes since midnight
-  function ictMinutesNow() {
+  function parseIso(s) {
+    if (!s) return null;
+    // Support 2026-12-30T14:00:00Z
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(s);
+    if (!m) return null;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], 0);
+  }
+  function fmtIctHm(ms) {
     try {
-      var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', hour12: false });
-      var parts = fmt.formatToParts(new Date());
-      var hh = 0, mm = 0, i;
-      for (i = 0; i < parts.length; i++) {
-        if (parts[i].type === 'hour') hh = parseInt(parts[i].value, 10);
-        if (parts[i].type === 'minute') mm = parseInt(parts[i].value, 10);
-      }
-      return hh * 60 + mm;
+      return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms));
     } catch (e) {
-      var d = new Date();
-      return d.getHours() * 60 + d.getMinutes();
+      var d = new Date(ms); return (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes();
     }
   }
-  function hhmmToMinutes(s) {
-    if (!s || !/^\d{1,2}:\d{2}$/.test(s)) return null;
-    var p = s.split(':');
-    return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
-  }
-  // If "until" is in the past, promote Next → Now so the list is not stuck on a finished programme
-  function liveEpg(ep) {
-    if (!ep || !ep.now) return ep;
-    var untilM = hhmmToMinutes(ep.until);
-    if (untilM == null) return ep;
-    var nowM = ictMinutesNow();
-    // Handle overnight (e.g. until 01:00 while now is 23:00): until in the past only if within ~12h window
-    var past = (nowM >= untilM) && ((nowM - untilM) < 12 * 60);
-    // Morning after overnight show: now 08:00, until was 01:00 → difference large; treat as past if now past until and nextAt also past or equal until
-    if (!past && nowM < untilM && (untilM - nowM) > 12 * 60) past = true; // until "later" but actually yesterday evening encoded wrong — skip
-    // Simpler rule: if until is more than 2 minutes behind current ICT time (same day sense)
-    // Use: past if nowM > untilM + 1 (1 min grace), OR if nextAt exists and nowM >= nextAt minutes
-    var nextM = hhmmToMinutes(ep.nextAt);
-    if (nextM != null && nowM >= nextM) past = true;
-    else if (nowM > untilM + 1) past = true;
-    // Overnight: until 01:58, now 21:26 → nowM > untilM is true but programme might still be "tonight's late show" from file built at night... 
-    // For snapshot EPG, until times are absolute ICT for the current programme. If clock is past until, it ended.
-    // Overnight edge: programme until 01:00, at 23:00 it's NOT past. Condition nowM > untilM would wrongly say past.
-    // Fix overnight: only "past" if nowM > untilM AND (nowM - untilM) < 6 hours OR nextAt has been reached
-    past = false;
-    if (nextM != null && nowM >= nextM) past = true;
-    else if (untilM != null) {
-      if (nowM > untilM + 1 && (nowM - untilM) < 8 * 60) past = true;
+  // Prefer full schedule (UTC start/stop). Fall back to snapshot now/next from epg.json.
+  function resolveEpg(ch) {
+    var ep = epgFor(ch);
+    if (!ep) return null;
+    var list = ep.programmes;
+    if (list && list.length) {
+      var now = Date.now(), cur = null, nxt = null, i, p, a, b;
+      for (i = 0; i < list.length; i++) {
+        p = list[i];
+        a = parseIso(p.start); b = parseIso(p.stop);
+        if (a == null || b == null) continue;
+        if (a <= now && now < b) cur = p;
+        else if (a > now && !nxt) nxt = p;
+      }
+      if (cur) {
+        return {
+          now: cur.title,
+          until: fmtIctHm(parseIso(cur.stop)),
+          next: nxt ? nxt.title : null,
+          nextAt: nxt ? fmtIctHm(parseIso(nxt.start)) : null
+        };
+      }
+      if (nxt) {
+        return { now: nxt.title, until: null, next: null, nextAt: fmtIctHm(parseIso(nxt.start)) };
+      }
     }
-    if (!past) return ep;
-    if (ep.next) {
-      return { now: ep.next, until: null, next: null, nextAt: null, rolled: true };
-    }
-    return { now: ep.now, until: null, next: null, nextAt: null, rolled: true };
+    // Snapshot fallback
+    if (!ep.now) return null;
+    return { now: ep.now, until: ep.until || null, next: ep.next || null, nextAt: ep.nextAt || null };
   }
   function epgParts(ch) {
-    var ep = liveEpg(epgFor(ch));
+    var ep = resolveEpg(ch);
     if (!ep || !ep.now) return { now: 'No guide information available', next: '' };
     var title = String(ep.now).replace(/^\.+/, '').replace(/\s+/g, ' ').trim();
     if (/programmes?\s+start/i.test(title)) return { now: title, next: '' };
