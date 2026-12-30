@@ -58,7 +58,7 @@
     try { x.send(); } catch (e) { epgLoading = false; if (!epgCache) epgCache = {}; }
   }
   // Pull a fresh guide every 30 minutes while the app is open
-  setInterval(function () { loadEpg(true); }, 15 * 60 * 1000);
+  setInterval(function () { loadEpg(true); }, 5 * 60 * 1000);
 
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -101,6 +101,16 @@
     document.getElementsByTagName('head')[0].appendChild(sc);
   })();
   function stopHls() { if (activeHls) { try { activeHls.destroy(); } catch (e) {} activeHls = null; } }
+  // Fully release live video so resume is not stuck on an old buffer
+  function stopLivePlayback() {
+    stopHls();
+    try {
+      var vids = document.querySelectorAll('video.stream');
+      for (var i = 0; i < vids.length; i++) {
+        try { vids[i].pause(); vids[i].removeAttribute('src'); vids[i].load(); } catch (e1) {}
+      }
+    } catch (e2) {}
+  }
 
   // Puts the first working stream into el. Each direct stream is tried with hls.js first, then the TV's own player.
   function playInto(el, ch, muted) {
@@ -997,20 +1007,37 @@
     if (!r) { render('home'); return; }
     if (r.to === 'music') { render('music', r.f || 'mcar'); loadMusic(false); } else render('streaming', r.f);
   }
+  // TV sleep / app background: drop the stream so we do not resume a stale buffer
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { hideOpening(); return; }
-    if (state.staff) return;
-    showStart();
+    if (document.hidden) {
+      hideOpening();
+      stopLivePlayback();
+      return;
+    }
+    onAppResume('visibility');
+  });
+  // Some TVs fire pageshow/focus instead of visibilitychange after power on
+  window.addEventListener('pageshow', function () { onAppResume('pageshow'); });
+  window.addEventListener('focus', function () { onAppResume('focus'); });
+  function onAppResume(why) {
+    if (document.hidden || state.staff) return;
+    // Avoid tight loops if several events fire at once
+    var now = new Date().getTime();
+    if (onAppResume._at && now - onAppResume._at < 1500) return;
+    onAppResume._at = now;
     loadGuest();
-    // After TV sleep / app resume: refresh guide and restart live stream so it is not stuck on old content
     loadEpg(true);
-    if (state.screen === 'player') openPlayer();
-  });
-  window.addEventListener('pageshow', function (e) {
-    if (!e.persisted) return;
-    loadEpg(true);
-    if (state.screen === 'player' && !state.staff) openPlayer();
-  });
+    if (state.screen === 'player') {
+      // Restart from the live edge
+      openPlayer();
+    } else if (state.screen === 'tv') {
+      // Stay on the guide; redraw with fresh Now/Next
+      render('tv', focused && focused.id);
+    } else if (why === 'visibility') {
+      // Returning from an external app (Netflix etc.): home, or music/streaming if marked
+      showStart();
+    }
+  }
 
   Platform.registerKeys();
   fit();
