@@ -11,8 +11,59 @@
     return epgCache[ch.epgId] || null;
   }
   // One line under the channel name: "Title - until HH:MM | Next: Title - at HH:MM" (Thailand times from epg.json)
+  // Thailand local HH:MM as minutes since midnight
+  function ictMinutesNow() {
+    try {
+      var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', hour12: false });
+      var parts = fmt.formatToParts(new Date());
+      var hh = 0, mm = 0, i;
+      for (i = 0; i < parts.length; i++) {
+        if (parts[i].type === 'hour') hh = parseInt(parts[i].value, 10);
+        if (parts[i].type === 'minute') mm = parseInt(parts[i].value, 10);
+      }
+      return hh * 60 + mm;
+    } catch (e) {
+      var d = new Date();
+      return d.getHours() * 60 + d.getMinutes();
+    }
+  }
+  function hhmmToMinutes(s) {
+    if (!s || !/^\d{1,2}:\d{2}$/.test(s)) return null;
+    var p = s.split(':');
+    return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
+  }
+  // If "until" is in the past, promote Next → Now so the list is not stuck on a finished programme
+  function liveEpg(ep) {
+    if (!ep || !ep.now) return ep;
+    var untilM = hhmmToMinutes(ep.until);
+    if (untilM == null) return ep;
+    var nowM = ictMinutesNow();
+    // Handle overnight (e.g. until 01:00 while now is 23:00): until in the past only if within ~12h window
+    var past = (nowM >= untilM) && ((nowM - untilM) < 12 * 60);
+    // Morning after overnight show: now 08:00, until was 01:00 → difference large; treat as past if now past until and nextAt also past or equal until
+    if (!past && nowM < untilM && (untilM - nowM) > 12 * 60) past = true; // until "later" but actually yesterday evening encoded wrong — skip
+    // Simpler rule: if until is more than 2 minutes behind current ICT time (same day sense)
+    // Use: past if nowM > untilM + 1 (1 min grace), OR if nextAt exists and nowM >= nextAt minutes
+    var nextM = hhmmToMinutes(ep.nextAt);
+    if (nextM != null && nowM >= nextM) past = true;
+    else if (nowM > untilM + 1) past = true;
+    // Overnight: until 01:58, now 21:26 → nowM > untilM is true but programme might still be "tonight's late show" from file built at night... 
+    // For snapshot EPG, until times are absolute ICT for the current programme. If clock is past until, it ended.
+    // Overnight edge: programme until 01:00, at 23:00 it's NOT past. Condition nowM > untilM would wrongly say past.
+    // Fix overnight: only "past" if nowM > untilM AND (nowM - untilM) < 6 hours OR nextAt has been reached
+    past = false;
+    if (nextM != null && nowM >= nextM) past = true;
+    else if (untilM != null) {
+      if (nowM > untilM + 1 && (nowM - untilM) < 8 * 60) past = true;
+    }
+    if (!past) return ep;
+    if (ep.next) {
+      return { now: ep.next, until: null, next: null, nextAt: null, rolled: true };
+    }
+    return { now: ep.now, until: null, next: null, nextAt: null, rolled: true };
+  }
   function epgParts(ch) {
-    var ep = epgFor(ch);
+    var ep = liveEpg(epgFor(ch));
     if (!ep || !ep.now) return { now: 'No guide information available', next: '' };
     var title = String(ep.now).replace(/^\.+/, '').replace(/\s+/g, ' ').trim();
     if (/programmes?\s+start/i.test(title)) return { now: title, next: '' };
@@ -58,7 +109,13 @@
     try { x.send(); } catch (e) { epgLoading = false; if (!epgCache) epgCache = {}; }
   }
   // Pull a fresh guide every 30 minutes while the app is open
-  setInterval(function () { loadEpg(true); }, 5 * 60 * 1000);
+  setInterval(function () { loadEpg(true); }, 2 * 60 * 1000);
+  // While the guide is open, redraw every minute so Now/Next rolls over without leaving the page
+  setInterval(function () {
+    if (state.screen === 'tv' && !state.staff) {
+      render('tv', focused && focused.id, { skipEpg: true });
+    }
+  }, 60 * 1000);
 
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
